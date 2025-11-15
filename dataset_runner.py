@@ -353,7 +353,7 @@ class DatasetRunner:
     
     # ==================== API 配置 ====================
     # 在这里配置你的 OpenAI API 密钥和地址
-    DEFAULT_API_KEY = "sk-2SBFDzG4FmfRMqi3555w4WOZH6JuugOhjsVBqGbiUqzpWMc5"
+    DEFAULT_API_KEY = "your api key"
     DEFAULT_API_BASE = "https://api.chatanywhere.tech/v1"
     # =================================================
     
