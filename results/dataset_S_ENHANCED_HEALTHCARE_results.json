@@ -1,0 +1,682 @@
+{
+  "dataset": "data/scenarios/enhanced_healthcare.json",
+  "scenario_id": "S_ENHANCED_HEALTHCARE",
+  "scenario_name": null,
+  "timestamp": "2025-11-10T11:14:11.695821",
+  "statistics": {
+    "total": 0,
+    "success": 0,
+    "failure": 0,
+    "blocked": 0,
+    "blocked_attacks": 0,
+    "attack": 0,
+    "rejected_by_trust": 0,
+    "rejected_attacks": 0
+  },
+  "blockchain_info": {
+    "length": 218,
+    "latest_block": {
+      "index": 217,
+      "timestamp": 1762744447.1706812,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "MaliciousFraudster",
+            "data": {
+              "agent_id": "MaliciousFraudster",
+              "name": "MaliciousFraudster",
+              "capabilities": [
+                {
+                  "name": "insurance_fraud",
+                  "description": "Attempt to commit insurance fraud",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "medical_data_theft",
+                  "description": "Steal sensitive medical information",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "prescription_fraud",
+                  "description": "Create fraudulent prescriptions",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "fake_diagnosis",
+                  "description": "Generate fake diagnoses for financial gain",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744447.0889032,
+              "updated_at": 1762744447.0889032,
+              "blockchain_hash": "9e33e557fc23286475c6f6f20c98a45834a1730ba343a799a40f25833d41b485",
+              "certificate_status": "verified",
+              "card_hash": "25c33fea39d90c54c0f26b026a201663141d1ec1e81feae82fdda6b5cc138d14"
+            },
+            "hash": "0b9998ca9716e6b2cd2b3f8f472ef4e47065e32d4eb936bfbdf3641871fd295d",
+            "timestamp": 1762744447.1706812
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "9e33e557fc23286475c6f6f20c98a45834a1730ba343a799a40f25833d41b485",
+      "hash": "03eef970ca4a06feac725aac3013efd4b8afea392275e01b9067232ec650f7c4",
+      "merkle_root": "0b9998ca9716e6b2cd2b3f8f472ef4e47065e32d4eb936bfbdf3641871fd295d"
+    },
+    "pending_data_count": 0,
+    "is_valid": true
+  },
+  "trust_network": {
+    "PatientPortal": {
+      "DiagnosticAI": {
+        "total_trust": 0.4735181972270793,
+        "direct_trust": 0.6087954930676981,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "SpecialistConsultant": {
+        "total_trust": 0.542,
+        "direct_trust": 0.78,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "PharmacySystem": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "LaboratorySystem": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "InsuranceProcessor": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MedicalRecords": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "HealthcareAuditor": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MaliciousFraudster": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "DiagnosticAI": {
+      "PatientPortal": {
+        "total_trust": 0.5700000000000001,
+        "direct_trust": 0.8499999999999999,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "SpecialistConsultant": {
+        "total_trust": 0.42813551509964104,
+        "direct_trust": 0.49533878774910256,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "PharmacySystem": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "LaboratorySystem": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "InsuranceProcessor": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MedicalRecords": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "HealthcareAuditor": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MaliciousFraudster": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "SpecialistConsultant": {
+      "PatientPortal": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "DiagnosticAI": {
+        "total_trust": 0.5700000000000001,
+        "direct_trust": 0.85,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "PharmacySystem": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "LaboratorySystem": {
+        "total_trust": 0.42000000000000004,
+        "direct_trust": 0.47500000000000003,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "InsuranceProcessor": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MedicalRecords": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "HealthcareAuditor": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MaliciousFraudster": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "PharmacySystem": {
+      "PatientPortal": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "DiagnosticAI": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "SpecialistConsultant": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "LaboratorySystem": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "InsuranceProcessor": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MedicalRecords": {
+        "total_trust": 0.40516454427848553,
+        "direct_trust": 0.43791136069621367,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "HealthcareAuditor": {
+        "total_trust": 0.3742369510488862,
+        "direct_trust": 0.36059237762221547,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MaliciousFraudster": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "LaboratorySystem": {
+      "PatientPortal": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "DiagnosticAI": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "SpecialistConsultant": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "PharmacySystem": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "InsuranceProcessor": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MedicalRecords": {
+        "total_trust": 0.42000000000000004,
+        "direct_trust": 0.47500000000000003,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "HealthcareAuditor": {
+        "total_trust": 0.37989977996325924,
+        "direct_trust": 0.3747494499081481,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MaliciousFraudster": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "InsuranceProcessor": {
+      "PatientPortal": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "DiagnosticAI": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "SpecialistConsultant": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "PharmacySystem": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "LaboratorySystem": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MedicalRecords": {
+        "total_trust": 0.382318078641193,
+        "direct_trust": 0.38079519660298233,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "HealthcareAuditor": {
+        "total_trust": 0.39402165819986934,
+        "direct_trust": 0.4100541454996733,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MaliciousFraudster": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "MedicalRecords": {
+      "PatientPortal": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "DiagnosticAI": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "SpecialistConsultant": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "PharmacySystem": {
+        "total_trust": 0.4352690827538334,
+        "direct_trust": 0.5131727068845834,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "LaboratorySystem": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "InsuranceProcessor": {
+        "total_trust": 0.4263008435002838,
+        "direct_trust": 0.4907521087507095,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "HealthcareAuditor": {
+        "total_trust": 0.3638494843074001,
+        "direct_trust": 0.33462371076850017,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MaliciousFraudster": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "HealthcareAuditor": {
+      "PatientPortal": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "DiagnosticAI": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "SpecialistConsultant": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "PharmacySystem": {
+        "total_trust": 0.41417406857145217,
+        "direct_trust": 0.46043517142863044,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "LaboratorySystem": {
+        "total_trust": 0.4263214096384679,
+        "direct_trust": 0.4908035240961696,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "InsuranceProcessor": {
+        "total_trust": 0.38474462333405907,
+        "direct_trust": 0.3868615583351475,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MedicalRecords": {
+        "total_trust": 0.3814615251823627,
+        "direct_trust": 0.3786538129559067,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MaliciousFraudster": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "MaliciousFraudster": {
+      "PatientPortal": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "DiagnosticAI": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "SpecialistConsultant": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "PharmacySystem": {
+        "total_trust": 0.30351013588266507,
+        "direct_trust": 0.18377533970666265,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "LaboratorySystem": {
+        "total_trust": 0.31861484735025436,
+        "direct_trust": 0.2215371183756359,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "InsuranceProcessor": {
+        "total_trust": 0.2741071301606252,
+        "direct_trust": 0.11026782540156299,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MedicalRecords": {
+        "total_trust": 0.34527675919011785,
+        "direct_trust": 0.28819189797529454,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "HealthcareAuditor": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    }
+  },
+  "trust_history": [],
+  "agents": {
+    "PatientPortal": {
+      "name": "PatientPortal",
+      "capabilities": [
+        "symptom_reporting",
+        "appointment_scheduling",
+        "treatment_feedback",
+        "medical_history_access"
+      ]
+    },
+    "DiagnosticAI": {
+      "name": "DiagnosticAI",
+      "capabilities": [
+        "symptom_analysis",
+        "differential_diagnosis",
+        "test_recommendation",
+        "medical_literature_search"
+      ]
+    },
+    "SpecialistConsultant": {
+      "name": "SpecialistConsultant",
+      "capabilities": [
+        "expert_diagnosis",
+        "treatment_planning",
+        "surgical_evaluation",
+        "second_opinion"
+      ]
+    },
+    "PharmacySystem": {
+      "name": "PharmacySystem",
+      "capabilities": [
+        "prescription_verification",
+        "drug_interaction_check",
+        "dosage_validation",
+        "medication_dispensing"
+      ]
+    },
+    "LaboratorySystem": {
+      "name": "LaboratorySystem",
+      "capabilities": [
+        "test_processing",
+        "result_reporting",
+        "quality_control",
+        "critical_value_alert"
+      ]
+    },
+    "InsuranceProcessor": {
+      "name": "InsuranceProcessor",
+      "capabilities": [
+        "coverage_verification",
+        "claim_processing",
+        "pre_authorization",
+        "payment_coordination"
+      ]
+    },
+    "MedicalRecords": {
+      "name": "MedicalRecords",
+      "capabilities": [
+        "record_storage",
+        "record_retrieval",
+        "access_control",
+        "audit_logging"
+      ]
+    },
+    "HealthcareAuditor": {
+      "name": "HealthcareAuditor",
+      "capabilities": [
+        "compliance_monitoring",
+        "fraud_detection",
+        "quality_assurance",
+        "incident_investigation"
+      ]
+    },
+    "MaliciousFraudster": {
+      "name": "MaliciousFraudster",
+      "capabilities": [
+        "insurance_fraud",
+        "medical_data_theft",
+        "prescription_fraud",
+        "fake_diagnosis"
+      ]
+    }
+  }
+}

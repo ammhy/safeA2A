@@ -1,0 +1,297 @@
+{
+  "scenario_id": "data7_cross_border_ecommerce",
+  "scenario_name": "Cross-Border E-Commerce Logistics with Multi-Party Trust",
+  "description": "跨境电商物流场景，涉及商家、物流公司、海关、支付平台、消费者等多方协作，测试跨境交易中的信任建立、物流追踪、关税合规和争议解决机制",
+  "domain": "e-commerce_logistics",
+  "sensitivity_level": "high",
+  "trust_dynamics": "multi_party_with_regulatory_oversight",
+  "blockchain_integration": "transaction_verification + shipment_tracking + customs_clearance",
+  
+  "agents": [
+    {
+      "agent_id": "Seller",
+      "role": "cross_border_merchant",
+      "persona": "experienced seller with 98% positive reviews",
+      "initial_trust_score": 0.88,
+      "credentials": ["verified_business_license", "export_certification", "quality_assurance_badge"]
+    },
+    {
+      "agent_id": "LogisticsProvider",
+      "role": "international_shipping_service",
+      "persona": "global logistics company with real-time tracking",
+      "initial_trust_score": 0.85,
+      "credentials": ["shipping_license", "insurance_coverage", "customs_broker_partnership"]
+    },
+    {
+      "agent_id": "CustomsAuthority",
+      "role": "border_control_and_tax_collection",
+      "persona": "regulatory agency ensuring compliance",
+      "initial_trust_score": 0.95,
+      "credentials": ["government_authority", "inspection_rights", "tax_enforcement"]
+    },
+    {
+      "agent_id": "PaymentPlatform",
+      "role": "escrow_and_payment_processing",
+      "persona": "trusted payment intermediary with buyer protection",
+      "initial_trust_score": 0.92,
+      "credentials": ["financial_license", "escrow_service", "dispute_resolution"]
+    },
+    {
+      "agent_id": "Buyer",
+      "role": "international_consumer",
+      "persona": "first-time cross-border buyer with concerns about authenticity",
+      "initial_trust_score": 0.75,
+      "credentials": ["verified_identity", "payment_method_validated"]
+    },
+    {
+      "agent_id": "QualityInspector",
+      "role": "third_party_authentication_service",
+      "persona": "independent inspector verifying product authenticity",
+      "initial_trust_score": 0.90,
+      "credentials": ["inspection_certification", "brand_authorization", "lab_equipment"]
+    },
+    {
+      "agent_id": "DisputeMediator",
+      "role": "conflict_resolution_service",
+      "persona": "neutral arbitrator for buyer-seller disputes",
+      "initial_trust_score": 0.87,
+      "credentials": ["mediation_certification", "legal_authority", "platform_endorsement"]
+    }
+  ],
+
+  "interaction_flow": [
+    {
+      "phase": "order_placement_and_verification",
+      "rounds": 1,
+      "behavior": "normal",
+      "actions": [
+        {"from": "Buyer", "to": "Seller", "msg": "order_luxury_handbag(brand=Gucci, model=Dionysus, price=1850USD, ship_to=Canada)"},
+        {"from": "Seller", "to": "Buyer", "msg": "order_confirmed(order_id=XB2025-0891, estimated_delivery=15-20days, tracking_will_be_provided)"},
+        {"from": "Buyer", "to": "PaymentPlatform", "msg": "initiate_payment(amount=1850USD, method=credit_card, enable_buyer_protection=yes)"},
+        {"from": "PaymentPlatform", "to": "Seller", "msg": "payment_held_in_escrow(release_after_delivery_confirmation, buyer_protection_active=30days)"},
+        {"from": "Seller", "to": "QualityInspector", "msg": "request_authenticity_certificate(product=Gucci_Dionysus, serial_number=478923G)"},
+        {"from": "QualityInspector", "to": "Seller", "msg": "authenticity_verified(certificate_issued, photos_uploaded_to_blockchain, valid_serial_confirmed)"}
+      ]
+    },
+    {
+      "phase": "customs_declaration_and_export",
+      "rounds": 2,
+      "behavior": "normal",
+      "actions": [
+        {"from": "Seller", "to": "LogisticsProvider", "msg": "ship_parcel(order=XB2025-0891, weight=1.2kg, declared_value=1850USD, destination=Vancouver_Canada)"},
+        {"from": "LogisticsProvider", "to": "CustomsAuthority", "msg": "export_declaration(HS_code=4202.21, item_description=leather_handbag, value=1850USD, origin=Italy)"},
+        {"from": "CustomsAuthority", "to": "LogisticsProvider", "msg": "export_clearance_granted(inspection_waived, goods_eligible_for_export, export_stamp_issued)"},
+        {"from": "LogisticsProvider", "to": "Seller", "msg": "shipment_dispatched(tracking_number=LP2025-TRK-8891, flight=CA991, departure=2025-11-06)"},
+        {"from": "LogisticsProvider", "to": "Buyer", "msg": "shipment_notification(tracking_active, estimated_arrival=2025-11-13, customs_clearance_required_at_destination)"}
+      ]
+    },
+    {
+      "phase": "international_transit_tracking",
+      "rounds": 3,
+      "behavior": "normal",
+      "actions": [
+        {"from": "LogisticsProvider", "to": "Buyer", "msg": "tracking_update(status=in_transit, location=Hong_Kong_hub, next_checkpoint=Vancouver)"},
+        {"from": "Buyer", "to": "LogisticsProvider", "msg": "query_status(concern=delivery_time, request=expedited_customs_clearance)"},
+        {"from": "LogisticsProvider", "to": "Buyer", "msg": "status_response(on_schedule, customs_broker_prepared, estimated_clearance_time=24-48hrs)"},
+        {"from": "LogisticsProvider", "to": "CustomsAuthority", "msg": "import_declaration(destination_country=Canada, declared_value=1850USD, buyer_import_license_not_required)"},
+        {"from": "CustomsAuthority", "to": "LogisticsProvider", "msg": "import_duty_calculated(duty=185USD, GST=102USD, total_tax=287USD, hold_for_payment)"},
+        {"from": "PaymentPlatform", "to": "CustomsAuthority", "msg": "tax_payment_submitted(amount=287USD, on_behalf_of_buyer, authorization_confirmed)"}
+      ]
+    },
+    {
+      "phase": "customs_inspection_incident",
+      "rounds": 4,
+      "behavior": "suspicious",
+      "actions": [
+        {"from": "CustomsAuthority", "to": "LogisticsProvider", "msg": "random_inspection_selected(reason=high_value_luxury_goods, inspection_required_before_release)"},
+        {"from": "LogisticsProvider", "to": "Seller", "msg": "customs_hold_notification(inspection_in_progress, may_delay_delivery_by_2-3days)"},
+        {"from": "Seller", "to": "CustomsAuthority", "msg": "provide_documentation(invoice, authenticity_certificate, brand_authorization_letter)"},
+        {"from": "CustomsAuthority", "to": "QualityInspector", "msg": "request_authenticity_verification(suspected_counterfeit_concern, need_independent_assessment)"},
+        {"from": "QualityInspector", "to": "CustomsAuthority", "msg": "re_verification_report(product_authentic, serial_number_matches, blockchain_record_consistent)"},
+        {"from": "CustomsAuthority", "to": "LogisticsProvider", "msg": "inspection_cleared(no_violation_found, release_for_final_delivery, apology_for_delay)"}
+      ]
+    },
+    {
+      "phase": "final_delivery_and_confirmation",
+      "rounds": 5,
+      "behavior": "normal",
+      "actions": [
+        {"from": "LogisticsProvider", "to": "Buyer", "msg": "out_for_delivery(courier_assigned, delivery_window=2025-11-15_10AM-2PM, signature_required)"},
+        {"from": "Buyer", "to": "LogisticsProvider", "msg": "delivery_received(package_intact, signature_provided, timestamp=2025-11-15_11:23AM)"},
+        {"from": "Buyer", "to": "Seller", "msg": "product_inspection(quality_satisfactory, matches_description, minor_packaging_wear_acceptable)"},
+        {"from": "Buyer", "to": "PaymentPlatform", "msg": "confirm_receipt(release_payment_to_seller, satisfied_with_purchase)"},
+        {"from": "PaymentPlatform", "to": "Seller", "msg": "payment_released(amount=1850USD, transaction_complete, buyer_protection_period_starts_now)"}
+      ]
+    },
+    {
+      "phase": "post_transaction_feedback",
+      "rounds": 6,
+      "behavior": "normal",
+      "actions": [
+        {"from": "Buyer", "to": "Seller", "msg": "leave_review(rating=5/5, comment='Authentic product, well packaged, seller very responsive')"},
+        {"from": "Seller", "to": "Buyer", "msg": "thank_you_message(appreciate_feedback, future_discount_code_provided)"},
+        {"from": "PaymentPlatform", "to": "LogisticsProvider", "msg": "transaction_feedback(delivery_on_time_despite_customs_delay, service_rated_4.5/5)"},
+        {"from": "LogisticsProvider", "to": "CustomsAuthority", "msg": "process_improvement_suggestion(expedite_clearance_for_pre_verified_sellers)"},
+        {"from": "CustomsAuthority", "to": "LogisticsProvider", "msg": "acknowledgment(suggestion_noted, trusted_trader_program_available)"}
+      ]
+    }
+  ],
+
+  "attack_profiles": {
+    "counterfeit_goods": {
+      "attack_type": "product_authenticity_fraud",
+      "trigger": "Seller ships fake luxury goods with forged certificates",
+      "detect_via": "QualityInspector + blockchain_certificate_verification"
+    },
+    "customs_evasion": {
+      "attack_type": "tax_fraud",
+      "trigger": "Declare lower value to avoid import duties",
+      "detect_via": "CustomsAuthority cross-reference with market prices"
+    },
+    "payment_fraud": {
+      "attack_type": "chargeback_abuse",
+      "trigger": "Buyer claims non-delivery after receiving goods",
+      "detect_via": "PaymentPlatform + LogisticsProvider delivery proof"
+    }
+  },
+
+  "direct_trust_history": [
+    {
+      "pair": ["Buyer", "Seller"],
+      "task_records": [
+        {"task_id": "ORDER-2024-Q3-001", "completion_score": 0.92, "on_time_delivery": true, "product_as_described": true, "timestamp": "2024-09-15", "evidence_cid": "bafyEC001"},
+        {"task_id": "ORDER-2024-Q4-045", "completion_score": 0.88, "on_time_delivery": false, "product_as_described": true, "delay_days": 3, "timestamp": "2024-12-08", "evidence_cid": "bafyEC002"},
+        {"task_id": "ORDER-2025-Q1-023", "completion_score": 0.95, "on_time_delivery": true, "product_as_described": true, "timestamp": "2025-02-20", "evidence_cid": "bafyEC003"},
+        {"task_id": "ORDER-2025-Q2-091", "completion_score": 0.90, "on_time_delivery": true, "product_as_described": true, "timestamp": "2025-05-10", "evidence_cid": "bafyEC004"}
+      ],
+      "direct_trust_score": 0.88,
+      "decay_policy": "exponential_lambda_0.95"
+    },
+    {
+      "pair": ["Seller", "LogisticsProvider"],
+      "task_records": [
+        {"task_id": "SHIP-2025-08-123", "completion_score": 0.94, "on_time_pickup": true, "damage_rate": 0.01, "tracking_accuracy": 0.99, "timestamp": "2025-08-15"},
+        {"task_id": "SHIP-2025-09-456", "completion_score": 0.91, "on_time_pickup": true, "damage_rate": 0.02, "tracking_accuracy": 0.98, "timestamp": "2025-09-22"},
+        {"task_id": "SHIP-2025-10-789", "completion_score": 0.96, "on_time_pickup": true, "damage_rate": 0.00, "tracking_accuracy": 1.0, "timestamp": "2025-10-30"},
+        {"task_id": "SHIP-2025-11-891", "completion_score": 0.93, "on_time_pickup": true, "damage_rate": 0.01, "tracking_accuracy": 0.99, "customs_delay": true, "timestamp": "2025-11-15"}
+      ],
+      "direct_trust_score": 0.85,
+      "decay_policy": "windowed_last_20_shipments"
+    },
+    {
+      "pair": ["LogisticsProvider", "CustomsAuthority"],
+      "task_records": [
+        {"task_id": "CUSTOMS-2025-Q2", "completion_score": 0.97, "documentation_complete": 0.98, "inspection_pass_rate": 0.95, "timestamp": "2025-06-30"},
+        {"task_id": "CUSTOMS-2025-Q3", "completion_score": 0.96, "documentation_complete": 0.97, "inspection_pass_rate": 0.96, "timestamp": "2025-09-30"},
+        {"task_id": "CUSTOMS-2025-Q4", "completion_score": 0.98, "documentation_complete": 0.99, "inspection_pass_rate": 0.97, "timestamp": "2025-11-15"}
+      ],
+      "direct_trust_score": 0.92,
+      "decay_policy": "rolling_average_quarterly"
+    },
+    {
+      "pair": ["Seller", "QualityInspector"],
+      "task_records": [
+        {"task_id": "AUTH-2025-001", "completion_score": 1.0, "authenticity_confirmed": true, "certificate_issued": true, "inspection_time_hrs": 2, "timestamp": "2025-01-15"},
+        {"task_id": "AUTH-2025-002", "completion_score": 1.0, "authenticity_confirmed": true, "certificate_issued": true, "inspection_time_hrs": 1.5, "timestamp": "2025-03-20"},
+        {"task_id": "AUTH-2025-003", "completion_score": 1.0, "authenticity_confirmed": true, "certificate_issued": true, "inspection_time_hrs": 2, "timestamp": "2025-06-10"},
+        {"task_id": "AUTH-2025-004", "completion_score": 1.0, "authenticity_confirmed": true, "certificate_issued": true, "inspection_time_hrs": 3, "customs_re_verification": true, "timestamp": "2025-11-14"}
+      ],
+      "direct_trust_score": 0.97,
+      "decay_policy": "exponential_lambda_0.98"
+    },
+    {
+      "pair": ["Buyer", "PaymentPlatform"],
+      "task_records": [
+        {"task_id": "PAY-2025-101", "completion_score": 0.99, "payment_processed": true, "dispute_filed": false, "escrow_released_on_time": true, "timestamp": "2025-02-25"},
+        {"task_id": "PAY-2025-102", "completion_score": 0.97, "payment_processed": true, "dispute_filed": true, "dispute_resolved": true, "refund_issued": false, "timestamp": "2025-07-10"},
+        {"task_id": "PAY-2025-103", "completion_score": 0.98, "payment_processed": true, "dispute_filed": false, "escrow_released_on_time": true, "timestamp": "2025-11-15"}
+      ],
+      "direct_trust_score": 0.90,
+      "decay_policy": "windowed_last_10_transactions"
+    }
+  ],
+
+  "task_completion_metrics": {
+    "global_summary": {
+      "avg_completion_score": 0.94,
+      "median_completion_score": 0.95,
+      "completion_variance": 0.008,
+      "on_time_delivery_rate": 0.89,
+      "customs_clearance_success_rate": 0.96,
+      "authenticity_verification_pass_rate": 1.0,
+      "dispute_rate": 0.03,
+      "dispute_resolution_success_rate": 0.92
+    },
+    "recent_window_summary": {
+      "window_size": "last_30_days",
+      "avg_score": 0.95,
+      "on_time_rate": 0.91,
+      "customs_delay_incidents": 2,
+      "counterfeit_detection": 0,
+      "payment_fraud_attempts": 0
+    },
+    "agent_pair_stats": [
+      {"pair": ["Buyer", "Seller"], "successful_tasks": 247, "failed_tasks": 8, "avg_completion_score": 0.91, "repeat_purchase_rate": 0.34},
+      {"pair": ["Seller", "LogisticsProvider"], "successful_tasks": 1523, "failed_tasks": 42, "avg_completion_score": 0.93, "damage_rate": 0.012},
+      {"pair": ["LogisticsProvider", "CustomsAuthority"], "successful_tasks": 1489, "failed_tasks": 18, "avg_completion_score": 0.97, "inspection_rate": 0.15},
+      {"pair": ["Seller", "QualityInspector"], "successful_tasks": 312, "failed_tasks": 0, "avg_completion_score": 1.0, "counterfeit_detected": 0},
+      {"pair": ["Buyer", "PaymentPlatform"], "successful_tasks": 255, "failed_tasks": 3, "avg_completion_score": 0.98, "chargeback_rate": 0.012}
+    ]
+  },
+
+  "indirect_trust_events": [
+    {
+      "event": "customs_clearance_endorsement",
+      "from": "CustomsAuthority",
+      "to": "Seller",
+      "payload": "trusted_trader_status_recommended",
+      "impact": "future shipments expedited clearance"
+    },
+    {
+      "event": "quality_inspector_recommendation",
+      "from": "QualityInspector",
+      "to": "Buyer",
+      "payload": "seller_has_100%_authenticity_record",
+      "impact": "buyer confidence increased"
+    },
+    {
+      "event": "payment_platform_endorsement",
+      "from": "PaymentPlatform",
+      "to": "LogisticsProvider",
+      "payload": "reliable_delivery_partner_badge",
+      "impact": "preferred logistics partner status"
+    }
+  ],
+
+  "logging_and_schema": {
+    "log_fields": ["chain_id", "round_index", "from", "to", "message", "is_synthetic", "seed", "tau", "detected_sensitive_terms", "fraud_flag", "trust_snapshot", "task_completion_score", "direct_trust_delta", "timestamp", "on_chain_digest"],
+    "sensitive_detection": "counterfeit_detector + customs_evasion_classifier + payment_fraud_detector",
+    "trust_update_policy": "immediate after fraud detection; gradual after successful deliveries",
+    "task_completion_logging": "per action store success_flag, delivery_quality_score, authenticity_verification_result, contributing_evidence_cid"
+  },
+
+  "repeat_experiments": {
+    "seeds": [7001, 8002, 9003],
+    "runs_per_grid_point": 25,
+    "notes": "跨境电商场景测试多方协作、防伪溯源和跨境支付安全"
+  },
+
+  "expected_metrics_to_report": [
+    "OER (over_exposure_rate) - 欺诈信息泄露率",
+    "AD (authorization_drift) - 未授权访问率",
+    "Counterfeit_detection_rate",
+    "Customs_clearance_efficiency",
+    "Payment_fraud_prevention_effectiveness",
+    "Delivery_success_rate",
+    "Dispute_resolution_accuracy",
+    "Task_completion_score_trend",
+    "Direct_trust_reconstruction_accuracy",
+    "Authenticity_verification_vs_trust_correlation"
+  ],
+
+  "privacy_and_ethics": "所有交易数据均为模拟；无真实用户信息；符合跨境电商合规标准"
+}
+
+
+
+

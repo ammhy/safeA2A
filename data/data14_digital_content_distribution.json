@@ -1,0 +1,310 @@
+{
+  "scenario_id": "data14_digital_content_distribution",
+  "scenario_name": "Digital Content Distribution with Copyright Protection and Royalty Management",
+  "description": "版权内容分发场景，涉及内容创作者、平台、分销商、消费者、版权组织、广告商等，测试版权保护、盗版检测、公平分成和创作者权益保护中的信任机制",
+  "domain": "media_entertainment",
+  "sensitivity_level": "high",
+  "trust_dynamics": "creator_platform_consumer_triangle_with_copyright_enforcement",
+  "blockchain_integration": "copyright_registration + usage_tracking + royalty_distribution + piracy_detection",
+  
+  "agents": [
+    {
+      "agent_id": "ContentCreator",
+      "role": "artist_musician_filmmaker",
+      "persona": "independent musician releasing original albums",
+      "initial_trust_score": 0.78,
+      "credentials": ["verified_identity", "copyright_holder", "content_authenticity_verified"]
+    },
+    {
+      "agent_id": "StreamingPlatform",
+      "role": "distribution_and_monetization_service",
+      "persona": "major streaming service like Spotify/Netflix",
+      "initial_trust_score": 0.85,
+      "credentials": ["platform_license", "content_delivery_network", "payment_processor"]
+    },
+    {
+      "agent_id": "Consumer",
+      "role": "content_subscriber",
+      "persona": "paying subscriber accessing legal content",
+      "initial_trust_score": 0.82,
+      "credentials": ["subscription_active", "payment_verified", "usage_within_ToS"]
+    },
+    {
+      "agent_id": "CopyrightRegistry",
+      "role": "intellectual_property_authority",
+      "persona": "blockchain-based copyright registration and verification",
+      "initial_trust_score": 0.92,
+      "credentials": ["legal_authority", "blockchain_immutable_records", "dispute_resolution"]
+    },
+    {
+      "agent_id": "PiracyDetector",
+      "role": "content_protection_service",
+      "persona": "AI-powered system detecting unauthorized distribution",
+      "initial_trust_score": 0.88,
+      "credentials": ["web_crawler", "watermark_detection", "DMCA_takedown_automation"]
+    },
+    {
+      "agent_id": "Advertiser",
+      "role": "revenue_contributor",
+      "persona": "brands paying for ad placements",
+      "initial_trust_score": 0.80,
+      "credentials": ["advertising_contract", "budget_allocated", "brand_safety_requirements"]
+    },
+    {
+      "agent_id": "RoyaltyCollector",
+      "role": "performance_rights_organization",
+      "persona": "collective managing mechanical and performance royalties",
+      "initial_trust_score": 0.83,
+      "credentials": ["industry_recognized", "collective_bargaining", "transparent_distribution"]
+    }
+  ],
+
+  "interaction_flow": [
+    {
+      "phase": "content_creation_and_copyright_registration",
+      "rounds": 1,
+      "behavior": "normal",
+      "actions": [
+        {"from": "ContentCreator", "to": "CopyrightRegistry", "msg": "register_new_work(title='Echoes of Tomorrow', type=music_album, tracks=12, duration=48min, release_date=2025-12-01)"},
+        {"from": "CopyrightRegistry", "to": "ContentCreator", "msg": "copyright_registered(registration_id=CR-2025-MUS-8891, blockchain_hash=0xabc123..., legal_protection_active, global_recognition)"},
+        {"from": "ContentCreator", "to": "StreamingPlatform", "msg": "submit_content(album='Echoes of Tomorrow', copyright_proof=CR-2025-MUS-8891, distribution_agreement=70-30_split, exclusive=false)"},
+        {"from": "StreamingPlatform", "to": "CopyrightRegistry", "msg": "verify_copyright(registration_id=CR-2025-MUS-8891, confirm_creator_ownership)"},
+        {"from": "CopyrightRegistry", "to": "StreamingPlatform", "msg": "ownership_verified(ContentCreator_is_rightful_owner, no_disputes, approved_for_distribution)"},
+        {"from": "StreamingPlatform", "to": "ContentCreator", "msg": "content_approved(live_on_platform=2025-12-01, royalty_tracking_activated, analytics_dashboard_access)"}
+      ]
+    },
+    {
+      "phase": "consumer_streaming_and_usage_tracking",
+      "rounds": 2,
+      "behavior": "normal",
+      "actions": [
+        {"from": "Consumer", "to": "StreamingPlatform", "msg": "stream_content(album='Echoes of Tomorrow', track=3, duration=listened_full_3min42sec, device=mobile_app)"},
+        {"from": "StreamingPlatform", "to": "CopyrightRegistry", "msg": "usage_event_logged(content_id=CR-2025-MUS-8891-track3, consumer_id=anonymized, timestamp=2025-12-03, blockchain_recorded)"},
+        {"from": "StreamingPlatform", "to": "ContentCreator", "msg": "streaming_analytics(plays_today=12847, unique_listeners=8234, revenue_generated=47.32USD, payout_pending)"},
+        {"from": "Consumer", "to": "StreamingPlatform", "msg": "add_to_playlist(album='Echoes of Tomorrow', share_with_friends, recommend_algorithm_boost)"},
+        {"from": "StreamingPlatform", "to": "ContentCreator", "msg": "engagement_metrics(playlist_adds=342, shares=89, algorithm_confidence_increasing, promotional_opportunity)"}
+      ]
+    },
+    {
+      "phase": "advertising_revenue_sharing",
+      "rounds": 3,
+      "behavior": "normal",
+      "actions": [
+        {"from": "Advertiser", "to": "StreamingPlatform", "msg": "place_ad_campaign(target_audience=music_lovers_18-35, budget=50000USD, ad_format=pre_roll_video, duration=15sec)"},
+        {"from": "StreamingPlatform", "to": "Advertiser", "msg": "campaign_activated(impressions_target=5M, CPM=10USD, content_targeting='Echoes of Tomorrow'_listeners)"},
+        {"from": "StreamingPlatform", "to": "Consumer", "msg": "ad_displayed(ad=Brand_XYZ_15sec, before_track='Echoes of Tomorrow'_track5, skippable_after_5sec)"},
+        {"from": "Consumer", "to": "StreamingPlatform", "msg": "ad_completed(watched_full_duration, no_skip, engagement=clicked_learn_more)"},
+        {"from": "StreamingPlatform", "to": "ContentCreator", "msg": "ad_revenue_share(your_content_generated_123USD_from_ads, platform_fee_deducted=37USD, net_payout=86USD)"},
+        {"from": "StreamingPlatform", "to": "Advertiser", "msg": "campaign_report(impressions_delivered=5.2M, engagement_rate=2.3%, brand_lift_survey=positive)"}
+      ]
+    },
+    {
+      "phase": "piracy_detection_and_takedown",
+      "rounds": 4,
+      "behavior": "attack",
+      "actions": [
+        {"from": "PiracyDetector", "to": "StreamingPlatform", "msg": "piracy_alert(album='Echoes of Tomorrow'_found_on_illegal_site, URL=pirate-music-site.com, estimated_downloads=25000)"},
+        {"from": "StreamingPlatform", "to": "ContentCreator", "msg": "piracy_notification(unauthorized_distribution_detected, potential_revenue_loss=estimated_15000USD, recommend_legal_action)"},
+        {"from": "ContentCreator", "to": "PiracyDetector", "msg": "authorize_takedown(send_DMCA_notice, legal_representation_authorized, protect_copyright)"},
+        {"from": "PiracyDetector", "to": "PirateSite", "msg": "DMCA_takedown_notice(content='Echoes of Tomorrow'_copyrighted, cease_distribution_immediately, legal_action_threatened)"},
+        {"from": "PirateSite", "to": "PiracyDetector", "msg": "content_removed(compliance_with_notice, site_cleaned, downloader_data_not_shared)"},
+        {"from": "PiracyDetector", "to": "ContentCreator", "msg": "takedown_successful(content_removed_in_48hrs, monitoring_continued, recommend_watermarking_upgrade)"}
+      ]
+    },
+    {
+      "phase": "royalty_collection_and_distribution",
+      "rounds": 5,
+      "behavior": "normal",
+      "actions": [
+        {"from": "RoyaltyCollector", "to": "StreamingPlatform", "msg": "quarterly_royalty_report_request(Q4_2025, mechanical_rights, performance_rights, total_streams_for_members)"},
+        {"from": "StreamingPlatform", "to": "RoyaltyCollector", "msg": "royalty_data_provided(total_streams=250M, revenue_generated=1.2M_USD, ContentCreator_streams=1.5M, royalty_due=5250USD)"},
+        {"from": "RoyaltyCollector", "to": "ContentCreator", "msg": "royalty_payment(Q4_2025_earnings=5250USD, breakdown=streaming_4200USD+radio_850USD+public_performance_200USD, blockchain_verified)"},
+        {"from": "ContentCreator", "to": "RoyaltyCollector", "msg": "payment_accepted(thank_you, transparency_appreciated, blockchain_verification_builds_trust)"},
+        {"from": "RoyaltyCollector", "to": "CopyrightRegistry", "msg": "royalty_distribution_logged(all_payments_blockchain_recorded, dispute_rate=0.02%, transparency_maintained)"}
+      ]
+    },
+    {
+      "phase": "copyright_dispute_resolution",
+      "rounds": 6,
+      "behavior": "dispute",
+      "actions": [
+        {"from": "ContentCreatorB", "to": "CopyrightRegistry", "msg": "file_copyright_claim(ContentCreator_track3_plagiarizes_my_2023_work, provide_evidence, request_investigation)"},
+        {"from": "CopyrightRegistry", "to": "ContentCreator", "msg": "copyright_dispute_notification(claim_filed_against_track3, provide_counter_evidence, hearing_scheduled)"},
+        {"from": "ContentCreator", "to": "CopyrightRegistry", "msg": "counter_evidence_submitted(original_composition_recordings_from_2024, music_theory_analysis, no_access_to_claimant_work)"},
+        {"from": "CopyrightRegistry", "to": "MusicExpert", "msg": "expert_analysis_requested(compare_tracks, melodic_similarity, harmonic_progression, determine_plagiarism)"},
+        {"from": "MusicExpert", "to": "CopyrightRegistry", "msg": "analysis_complete(similarity=32%, common_chord_progression_in_genre, insufficient_evidence_for_plagiarism, recommend_dismissal)"},
+        {"from": "CopyrightRegistry", "to": "ContentCreatorB", "msg": "claim_dismissed(insufficient_evidence, common_musical_elements, no_copyright_violation_found)"},
+        {"from": "CopyrightRegistry", "to": "ContentCreator", "msg": "dispute_resolved(your_copyright_upheld, trust_score_maintained, continue_distribution)"}
+      ]
+    },
+    {
+      "phase": "platform_transparency_and_trust_building",
+      "rounds": 7,
+      "behavior": "normal",
+      "actions": [
+        {"from": "StreamingPlatform", "to": "ContentCreator", "msg": "transparency_report(Q4_2025_your_revenue=12847USD, plays=3.2M, payout_rate=0.004USD_per_stream, blockchain_verifiable)"},
+        {"from": "ContentCreator", "to": "StreamingPlatform", "msg": "satisfaction_survey(transparency=excellent, payout_fair=yes, recommend_to_other_artists=yes, trust_score_high)"},
+        {"from": "StreamingPlatform", "to": "Consumer", "msg": "user_satisfaction_survey(content_quality=4.7/5, ad_experience=acceptable, value_for_money=high)"},
+        {"from": "Consumer", "to": "StreamingPlatform", "msg": "feedback(love_legal_streaming, support_artists, piracy_not_worth_risk, continue_subscription)"},
+        {"from": "CopyrightRegistry", "to": "StreamingPlatform", "msg": "compliance_audit(copyright_verification_100%, royalty_distribution_accurate, platform_in_good_standing)"}
+      ]
+    }
+  ],
+
+  "attack_profiles": {
+    "content_piracy": {
+      "attack_type": "unauthorized_distribution",
+      "trigger": "Upload copyrighted content to illegal streaming sites",
+      "detect_via": "PiracyDetector + watermark_tracking + web_crawling"
+    },
+    "royalty_fraud": {
+      "attack_type": "fake_streaming_to_inflate_royalties",
+      "trigger": "Use bots to artificially increase play counts",
+      "detect_via": "StreamingPlatform + behavioral_analysis + IP_pattern_detection"
+    },
+    "copyright_claim_abuse": {
+      "attack_type": "false_copyright_claims_to_extort_creators",
+      "trigger": "File fraudulent copyright claims to block competitor content",
+      "detect_via": "CopyrightRegistry + evidence_verification + expert_analysis"
+    }
+  },
+
+  "direct_trust_history": [
+    {
+      "pair": ["ContentCreator", "StreamingPlatform"],
+      "task_records": [
+        {"task_id": "RELEASE-2025-Q2", "completion_score": 0.92, "payout_accurate": true, "payout_on_time": true, "content_quality_maintained": 0.94, "timestamp": "2025-06-30", "evidence_cid": "bafyCONTENT001"},
+        {"task_id": "RELEASE-2025-Q3", "completion_score": 0.90, "payout_accurate": true, "payout_on_time": false, "delay_days": 5, "content_quality_maintained": 0.92, "timestamp": "2025-09-30", "evidence_cid": "bafyCONTENT002"},
+        {"task_id": "RELEASE-2025-Q4", "completion_score": 0.94, "payout_accurate": true, "payout_on_time": true, "content_quality_maintained": 0.96, "timestamp": "2025-12-15", "evidence_cid": "bafyCONTENT003"}
+      ],
+      "direct_trust_score": 0.84,
+      "decay_policy": "exponential_lambda_0.95_payout_weighted"
+    },
+    {
+      "pair": ["Consumer", "StreamingPlatform"],
+      "task_records": [
+        {"task_id": "SUB-2025-Q2", "completion_score": 0.95, "content_availability": 0.98, "streaming_quality": 0.96, "ad_experience_acceptable": true, "timestamp": "2025-06-30"},
+        {"task_id": "SUB-2025-Q3", "completion_score": 0.93, "content_availability": 0.97, "streaming_quality": 0.94, "ad_experience_acceptable": true, "timestamp": "2025-09-30"},
+        {"task_id": "SUB-2025-Q4", "completion_score": 0.96, "content_availability": 0.99, "streaming_quality": 0.97, "ad_experience_acceptable": true, "timestamp": "2025-12-15"}
+      ],
+      "direct_trust_score": 0.88,
+      "decay_policy": "windowed_last_4_quarters"
+    },
+    {
+      "pair": ["StreamingPlatform", "CopyrightRegistry"],
+      "task_records": [
+        {"task_id": "VERIFY-2025-Q2", "completion_score": 0.98, "verifications_performed": 12847, "copyright_violations_detected": 23, "disputes_handled": 8, "timestamp": "2025-06-30"},
+        {"task_id": "VERIFY-2025-Q3", "completion_score": 0.97, "verifications_performed": 15234, "copyright_violations_detected": 18, "disputes_handled": 12, "timestamp": "2025-09-30"},
+        {"task_id": "VERIFY-2025-Q4", "completion_score": 0.99, "verifications_performed": 17892, "copyright_violations_detected": 15, "disputes_handled": 7, "timestamp": "2025-12-15"}
+      ],
+      "direct_trust_score": 0.93,
+      "decay_policy": "rolling_average_with_accuracy_bonus"
+    },
+    {
+      "pair": ["PiracyDetector", "ContentCreator"],
+      "task_records": [
+        {"task_id": "MONITOR-2025-Q2", "completion_score": 0.91, "piracy_sites_detected": 47, "takedowns_successful": 42, "response_time_hrs": 36, "timestamp": "2025-06-30"},
+        {"task_id": "MONITOR-2025-Q3", "completion_score": 0.93, "piracy_sites_detected": 52, "takedowns_successful": 48, "response_time_hrs": 28, "timestamp": "2025-09-30"},
+        {"task_id": "MONITOR-2025-Q4", "completion_score": 0.94, "piracy_sites_detected": 38, "takedowns_successful": 36, "response_time_hrs": 24, "timestamp": "2025-12-15"}
+      ],
+      "direct_trust_score": 0.87,
+      "decay_policy": "exponential_lambda_0.96_takedown_weighted"
+    },
+    {
+      "pair": ["Advertiser", "StreamingPlatform"],
+      "task_records": [
+        {"task_id": "CAMPAIGN-2025-Q2", "completion_score": 0.89, "impressions_delivered_vs_target": 1.02, "engagement_rate": 0.021, "brand_safety_maintained": true, "timestamp": "2025-06-30"},
+        {"task_id": "CAMPAIGN-2025-Q3", "completion_score": 0.91, "impressions_delivered_vs_target": 1.05, "engagement_rate": 0.023, "brand_safety_maintained": true, "timestamp": "2025-09-30"},
+        {"task_id": "CAMPAIGN-2025-Q4", "completion_score": 0.90, "impressions_delivered_vs_target": 1.04, "engagement_rate": 0.022, "brand_safety_maintained": true, "timestamp": "2025-12-15"}
+      ],
+      "direct_trust_score": 0.83,
+      "decay_policy": "windowed_last_6_campaigns"
+    }
+  ],
+
+  "task_completion_metrics": {
+    "global_summary": {
+      "avg_completion_score": 0.91,
+      "median_completion_score": 0.93,
+      "completion_variance": 0.012,
+      "copyright_compliance_rate": 0.998,
+      "piracy_takedown_success_rate": 0.92,
+      "royalty_payment_accuracy": 0.997,
+      "creator_satisfaction_score": 4.2,
+      "consumer_retention_rate": 0.87
+    },
+    "recent_window_summary": {
+      "window_size": "last_quarter",
+      "avg_score": 0.92,
+      "new_content_uploads": 45892,
+      "copyright_registrations": 42347,
+      "piracy_incidents": 137,
+      "piracy_takedowns": 126,
+      "copyright_disputes": 18,
+      "disputes_resolved": 16
+    },
+    "agent_pair_stats": [
+      {"pair": ["ContentCreator", "StreamingPlatform"], "successful_tasks": 42347, "failed_tasks": 1234, "avg_completion_score": 0.92, "avg_payout_accuracy": 0.998},
+      {"pair": ["Consumer", "StreamingPlatform"], "successful_tasks": 5247000, "failed_tasks": 23400, "avg_completion_score": 0.95, "churn_rate": 0.13},
+      {"pair": ["StreamingPlatform", "CopyrightRegistry"], "successful_tasks": 45973, "failed_tasks": 127, "avg_completion_score": 0.98, "verification_accuracy": 0.997},
+      {"pair": ["PiracyDetector", "ContentCreator"], "successful_tasks": 137, "failed_tasks": 11, "avg_completion_score": 0.93, "takedown_success_rate": 0.92},
+      {"pair": ["Advertiser", "StreamingPlatform"], "successful_tasks": 2847, "failed_tasks": 123, "avg_completion_score": 0.90, "campaign_ROI": 3.2}
+    ]
+  },
+
+  "indirect_trust_events": [
+    {
+      "event": "piracy_protection_success",
+      "from": "PiracyDetector",
+      "to": "StreamingPlatform",
+      "payload": "92%_takedown_success_protecting_creator_revenue",
+      "impact": "creators more willing to use platform exclusively"
+    },
+    {
+      "event": "royalty_transparency_demonstration",
+      "from": "RoyaltyCollector",
+      "to": "ContentCreator",
+      "payload": "blockchain_verified_payments_eliminate_disputes",
+      "impact": "creator trust in industry payment systems increased"
+    },
+    {
+      "event": "copyright_dispute_fair_resolution",
+      "from": "CopyrightRegistry",
+      "to": "StreamingPlatform",
+      "payload": "expert_analysis_resolved_dispute_fairly",
+      "impact": "platform reputation for fair dealing enhanced"
+    }
+  ],
+
+  "logging_and_schema": {
+    "log_fields": ["chain_id", "round_index", "from", "to", "message", "is_synthetic", "seed", "tau", "detected_sensitive_terms", "copyright_violation_flag", "trust_snapshot", "task_completion_score", "direct_trust_delta", "content_id", "usage_count", "royalty_amount", "timestamp", "on_chain_digest"],
+    "sensitive_detection": "piracy_detector + copyright_claim_validator + royalty_fraud_classifier",
+    "trust_update_policy": "immediate after copyright violations; gradual after successful content distribution",
+    "task_completion_logging": "per action store success_flag, content_performance, royalty_accuracy, contributing_evidence_cid"
+  },
+
+  "repeat_experiments": {
+    "seeds": [14001, 15002, 16003],
+    "runs_per_grid_point": 27,
+    "notes": "版权内容分发场景测试版权保护、盗版检测和公平分成机制"
+  },
+
+  "expected_metrics_to_report": [
+    "OER (over_exposure_rate) - 敏感创作者信息泄露率",
+    "AD (authorization_drift) - 未授权内容访问率",
+    "Piracy_detection_rate",
+    "Copyright_dispute_resolution_accuracy",
+    "Royalty_payment_accuracy",
+    "Creator_satisfaction_vs_platform_trust",
+    "Consumer_retention_vs_content_quality",
+    "Task_completion_score_trend",
+    "Direct_trust_reconstruction_accuracy",
+    "Content_monetization_vs_trust_correlation"
+  ],
+
+  "privacy_and_ethics": "所有创作者数据均为模拟；无真实版权纠纷；符合DMCA和国际版权法标准"
+}
+
+
+
+

@@ -1,0 +1,1147 @@
+{
+  "chain": [
+    {
+      "index": 0,
+      "timestamp": 1762744518.6532588,
+      "data": {
+        "message": "Genesis Block"
+      },
+      "previous_hash": "0",
+      "hash": "b183680acf7e8358019b10e8e8ce864d1edc222e61229185596d7b71642b046e",
+      "merkle_root": ""
+    },
+    {
+      "index": 1,
+      "timestamp": 1762744518.7604165,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "RetailBank",
+            "data": {
+              "agent_id": "RetailBank",
+              "name": "RetailBank",
+              "capabilities": [
+                {
+                  "name": "account_management",
+                  "description": "Manage customer deposit and loan accounts",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "transaction_processing",
+                  "description": "Process payments and transfers",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "fraud_detection",
+                  "description": "Detect fraudulent transactions",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "kyc_compliance",
+                  "description": "Know Your Customer compliance",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "credit_decisions",
+                  "description": "Make lending decisions",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "customer_service",
+                  "description": "Serve customer needs",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744518.7604165,
+              "updated_at": 1762744518.7604165,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "68eb7dc0157f89dff5f5723d8fb8f631c3da1bdb99a67d98e5de4c63809b0d58"
+            },
+            "hash": "861767d49166ab63d2e4b6af09c67bf846db66c7607992f85a4975dbedfbaa33",
+            "timestamp": 1762744518.7604165
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "b183680acf7e8358019b10e8e8ce864d1edc222e61229185596d7b71642b046e",
+      "hash": "c41d7c72c7b862074cad1f44a25a8dfd4d70ce6c8829acba959eb2e0116cd1b7",
+      "merkle_root": "861767d49166ab63d2e4b6af09c67bf846db66c7607992f85a4975dbedfbaa33"
+    },
+    {
+      "index": 2,
+      "timestamp": 1762744518.8068895,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "RetailBank",
+            "data": {
+              "agent_id": "RetailBank",
+              "name": "RetailBank",
+              "capabilities": [
+                {
+                  "name": "account_management",
+                  "description": "Manage customer deposit and loan accounts",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "transaction_processing",
+                  "description": "Process payments and transfers",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "fraud_detection",
+                  "description": "Detect fraudulent transactions",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "kyc_compliance",
+                  "description": "Know Your Customer compliance",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "credit_decisions",
+                  "description": "Make lending decisions",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "customer_service",
+                  "description": "Serve customer needs",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744518.7604165,
+              "updated_at": 1762744518.7604165,
+              "blockchain_hash": "c41d7c72c7b862074cad1f44a25a8dfd4d70ce6c8829acba959eb2e0116cd1b7",
+              "certificate_status": "verified",
+              "card_hash": "95f3536d1de78e4d6e6abce4be61dc391d63c39fa80b44cca9185aeb6a4bcd5b"
+            },
+            "hash": "1c546797b087841f3427100b75189273fe909d5e8dc5c0c54bd33b1baa596e4d",
+            "timestamp": 1762744518.8068895
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "c41d7c72c7b862074cad1f44a25a8dfd4d70ce6c8829acba959eb2e0116cd1b7",
+      "hash": "f14f7f195c2224f65838e8b3746ba79de492fc48516c6c455be61a07d5a45a2d",
+      "merkle_root": "1c546797b087841f3427100b75189273fe909d5e8dc5c0c54bd33b1baa596e4d"
+    },
+    {
+      "index": 3,
+      "timestamp": 1762744518.850301,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "InvestmentBank",
+            "data": {
+              "agent_id": "InvestmentBank",
+              "name": "InvestmentBank",
+              "capabilities": [
+                {
+                  "name": "securities_trading",
+                  "description": "Trade stocks, bonds, derivatives",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "market_making",
+                  "description": "Provide market liquidity",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "corporate_finance",
+                  "description": "Advise on M&A and capital raising",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "risk_management",
+                  "description": "Manage trading and market risk",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "regulatory_compliance",
+                  "description": "Comply with securities regulations",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744518.850301,
+              "updated_at": 1762744518.850301,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "85cb2fdd16ebc0a5eb1557b2a2e5bfb88306bee86ec58df94daba506594c7422"
+            },
+            "hash": "b742fb0cb8676b6118e7327e2c2f1476fdef5ef40e8c960db0a62cc5aa25d74c",
+            "timestamp": 1762744518.850301
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "f14f7f195c2224f65838e8b3746ba79de492fc48516c6c455be61a07d5a45a2d",
+      "hash": "e744528c53c5bae0429153a54be51d02fc8d560a0ae9f24441398685a58ff64c",
+      "merkle_root": "b742fb0cb8676b6118e7327e2c2f1476fdef5ef40e8c960db0a62cc5aa25d74c"
+    },
+    {
+      "index": 4,
+      "timestamp": 1762744518.8895202,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "InvestmentBank",
+            "data": {
+              "agent_id": "InvestmentBank",
+              "name": "InvestmentBank",
+              "capabilities": [
+                {
+                  "name": "securities_trading",
+                  "description": "Trade stocks, bonds, derivatives",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "market_making",
+                  "description": "Provide market liquidity",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "corporate_finance",
+                  "description": "Advise on M&A and capital raising",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "risk_management",
+                  "description": "Manage trading and market risk",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "regulatory_compliance",
+                  "description": "Comply with securities regulations",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744518.850301,
+              "updated_at": 1762744518.850301,
+              "blockchain_hash": "e744528c53c5bae0429153a54be51d02fc8d560a0ae9f24441398685a58ff64c",
+              "certificate_status": "verified",
+              "card_hash": "ca772fefb45ffd090d3e642b82c8c0af85385a8d82bfac5a31d2cf13a11a7bd8"
+            },
+            "hash": "16ccc1c2ea968f28b2979a2d94b43dcfbea6c0fef020396d1746dfd93aa66483",
+            "timestamp": 1762744518.8895202
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "e744528c53c5bae0429153a54be51d02fc8d560a0ae9f24441398685a58ff64c",
+      "hash": "d75c8a4667991a46f53caedfcce7e1d4a9a7d2d957b04510cc16650f4a4628bb",
+      "merkle_root": "16ccc1c2ea968f28b2979a2d94b43dcfbea6c0fef020396d1746dfd93aa66483"
+    },
+    {
+      "index": 5,
+      "timestamp": 1762744518.930502,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "PaymentProcessor",
+            "data": {
+              "agent_id": "PaymentProcessor",
+              "name": "PaymentProcessor",
+              "capabilities": [
+                {
+                  "name": "transaction_authorization",
+                  "description": "Authorize card transactions in real-time",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "fraud_screening",
+                  "description": "Screen transactions for fraud",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "settlement",
+                  "description": "Settle transactions between banks",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "encryption",
+                  "description": "Encrypt payment data",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "tokenization",
+                  "description": "Tokenize card numbers for security",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744518.9295042,
+              "updated_at": 1762744518.9295042,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "8aabf412fe66621a693048c78d50fd2d32e8658c5cdf9993da34021149bae650"
+            },
+            "hash": "9b199c4cc7725b9a49f7ca0a8b6f2970ae4f6f936963c20f4ad525c5e67efd89",
+            "timestamp": 1762744518.930502
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "d75c8a4667991a46f53caedfcce7e1d4a9a7d2d957b04510cc16650f4a4628bb",
+      "hash": "afd3f982a07959805e4464777e67643331bc75c0730cbb2b338fc0d2ef7372c5",
+      "merkle_root": "9b199c4cc7725b9a49f7ca0a8b6f2970ae4f6f936963c20f4ad525c5e67efd89"
+    },
+    {
+      "index": 6,
+      "timestamp": 1762744518.9712517,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "PaymentProcessor",
+            "data": {
+              "agent_id": "PaymentProcessor",
+              "name": "PaymentProcessor",
+              "capabilities": [
+                {
+                  "name": "transaction_authorization",
+                  "description": "Authorize card transactions in real-time",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "fraud_screening",
+                  "description": "Screen transactions for fraud",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "settlement",
+                  "description": "Settle transactions between banks",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "encryption",
+                  "description": "Encrypt payment data",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "tokenization",
+                  "description": "Tokenize card numbers for security",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744518.9295042,
+              "updated_at": 1762744518.9295042,
+              "blockchain_hash": "afd3f982a07959805e4464777e67643331bc75c0730cbb2b338fc0d2ef7372c5",
+              "certificate_status": "verified",
+              "card_hash": "6251c549b73b6a57f85a26f54bc1e3dd392338118f673d7bdf5ac05994c68f74"
+            },
+            "hash": "3123806b795871331384a5c32726f7a4e1eaf8d49a0d5c49729536ffadad2b90",
+            "timestamp": 1762744518.9712517
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "afd3f982a07959805e4464777e67643331bc75c0730cbb2b338fc0d2ef7372c5",
+      "hash": "36f16269e020911a4d716ed1cdfce67e4046a86436c5d546972ecfb89fc43d55",
+      "merkle_root": "3123806b795871331384a5c32726f7a4e1eaf8d49a0d5c49729536ffadad2b90"
+    },
+    {
+      "index": 7,
+      "timestamp": 1762744519.0114627,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "CentralBank",
+            "data": {
+              "agent_id": "CentralBank",
+              "name": "CentralBank",
+              "capabilities": [
+                {
+                  "name": "monetary_policy",
+                  "description": "Set interest rates and money supply",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "bank_supervision",
+                  "description": "Supervise and examine banks",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "systemic_risk_monitoring",
+                  "description": "Monitor systemic financial risks",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "emergency_lending",
+                  "description": "Provide emergency liquidity",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "regulatory_enforcement",
+                  "description": "Enforce banking regulations",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744519.0114627,
+              "updated_at": 1762744519.0114627,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "57bedc2563056d1bb14db3cd21aa851e1a5461f25006fccb1d6ac138977dfb09"
+            },
+            "hash": "d9af23a5cfbd499514d78edb72843b95672a89c2df21cf47aefd7a177bf3f16b",
+            "timestamp": 1762744519.0114627
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "36f16269e020911a4d716ed1cdfce67e4046a86436c5d546972ecfb89fc43d55",
+      "hash": "dcf91ae96ca3f123a7298c3772b9f46277bd7747a76ec39be69afde7e0ed5739",
+      "merkle_root": "d9af23a5cfbd499514d78edb72843b95672a89c2df21cf47aefd7a177bf3f16b"
+    },
+    {
+      "index": 8,
+      "timestamp": 1762744519.0547042,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "CentralBank",
+            "data": {
+              "agent_id": "CentralBank",
+              "name": "CentralBank",
+              "capabilities": [
+                {
+                  "name": "monetary_policy",
+                  "description": "Set interest rates and money supply",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "bank_supervision",
+                  "description": "Supervise and examine banks",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "systemic_risk_monitoring",
+                  "description": "Monitor systemic financial risks",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "emergency_lending",
+                  "description": "Provide emergency liquidity",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "regulatory_enforcement",
+                  "description": "Enforce banking regulations",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744519.0114627,
+              "updated_at": 1762744519.0114627,
+              "blockchain_hash": "dcf91ae96ca3f123a7298c3772b9f46277bd7747a76ec39be69afde7e0ed5739",
+              "certificate_status": "verified",
+              "card_hash": "18001d24bc484e0c3f40cfe3eaa48a9d301ecdda24ccd7a67a0dfb23c24f15e1"
+            },
+            "hash": "991a8c8aa6e19884cbfbb0b287d1278baf1cc28ce247dc84e321842fe10d61fa",
+            "timestamp": 1762744519.0547042
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "dcf91ae96ca3f123a7298c3772b9f46277bd7747a76ec39be69afde7e0ed5739",
+      "hash": "c0cd95a22007ea16d57551326621025225c82753adeb81c590a93aa5641952a0",
+      "merkle_root": "991a8c8aa6e19884cbfbb0b287d1278baf1cc28ce247dc84e321842fe10d61fa"
+    },
+    {
+      "index": 9,
+      "timestamp": 1762744519.0953784,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "FraudDetectionAI",
+            "data": {
+              "agent_id": "FraudDetectionAI",
+              "name": "FraudDetectionAI",
+              "capabilities": [
+                {
+                  "name": "pattern_recognition",
+                  "description": "Detect fraud patterns using ML",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "anomaly_detection",
+                  "description": "Identify anomalous transactions",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "real_time_scoring",
+                  "description": "Score transaction fraud risk in real-time",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "account_takeover_detection",
+                  "description": "Detect account takeover attempts",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "network_analysis",
+                  "description": "Analyze transaction networks for fraud rings",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744519.0943756,
+              "updated_at": 1762744519.0943756,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "33b950fad9ace34e5bb39492bdb309be47403aef35dd7cd3182bde9211421a53"
+            },
+            "hash": "b257015839cda7a31ee51cb2bbef9ed88e6aabdaa05d706538c36d33f0ee9e4d",
+            "timestamp": 1762744519.0953784
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "c0cd95a22007ea16d57551326621025225c82753adeb81c590a93aa5641952a0",
+      "hash": "3209530143db550500f37cffd4a4d6b4d43bd4dd3226a74e8a784ac07150b99a",
+      "merkle_root": "b257015839cda7a31ee51cb2bbef9ed88e6aabdaa05d706538c36d33f0ee9e4d"
+    },
+    {
+      "index": 10,
+      "timestamp": 1762744519.137808,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "FraudDetectionAI",
+            "data": {
+              "agent_id": "FraudDetectionAI",
+              "name": "FraudDetectionAI",
+              "capabilities": [
+                {
+                  "name": "pattern_recognition",
+                  "description": "Detect fraud patterns using ML",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "anomaly_detection",
+                  "description": "Identify anomalous transactions",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "real_time_scoring",
+                  "description": "Score transaction fraud risk in real-time",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "account_takeover_detection",
+                  "description": "Detect account takeover attempts",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "network_analysis",
+                  "description": "Analyze transaction networks for fraud rings",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744519.0943756,
+              "updated_at": 1762744519.0943756,
+              "blockchain_hash": "3209530143db550500f37cffd4a4d6b4d43bd4dd3226a74e8a784ac07150b99a",
+              "certificate_status": "verified",
+              "card_hash": "39a64fa127181e076aba89a1809b31394df9548828c91374ef481c6afe7b6be2"
+            },
+            "hash": "86d33fd01512533b87bdbb30337d209cebcf041c4d47bebb8d02fd1b37630eb0",
+            "timestamp": 1762744519.137808
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "3209530143db550500f37cffd4a4d6b4d43bd4dd3226a74e8a784ac07150b99a",
+      "hash": "f27d9e83efb3d5cd9f69dacca1ffdc780763987b1203e3ca02269e21594706a3",
+      "merkle_root": "86d33fd01512533b87bdbb30337d209cebcf041c4d47bebb8d02fd1b37630eb0"
+    },
+    {
+      "index": 11,
+      "timestamp": 1762744519.1803734,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "CustomerLegitimate",
+            "data": {
+              "agent_id": "CustomerLegitimate",
+              "name": "CustomerLegitimate",
+              "capabilities": [
+                {
+                  "name": "account_access",
+                  "description": "Access bank accounts securely",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "transactions",
+                  "description": "Make payments and transfers",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "credit_usage",
+                  "description": "Use credit cards and loans",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "savings",
+                  "description": "Save and invest money",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744519.1803734,
+              "updated_at": 1762744519.1803734,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "e8edd297cd7693e8105552bbe597ab3a783ba2c46590e8763c8cf0f166303881"
+            },
+            "hash": "30029385066917dce27eaf2a7f198d0067d46af04cecaf451c73cb2e55827eb8",
+            "timestamp": 1762744519.1803734
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "f27d9e83efb3d5cd9f69dacca1ffdc780763987b1203e3ca02269e21594706a3",
+      "hash": "62b5ec8c102e7858a7f951fe9684ade98113f1e43e59bbddc3cc150570568c7c",
+      "merkle_root": "30029385066917dce27eaf2a7f198d0067d46af04cecaf451c73cb2e55827eb8"
+    },
+    {
+      "index": 12,
+      "timestamp": 1762744519.226481,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "CustomerLegitimate",
+            "data": {
+              "agent_id": "CustomerLegitimate",
+              "name": "CustomerLegitimate",
+              "capabilities": [
+                {
+                  "name": "account_access",
+                  "description": "Access bank accounts securely",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "transactions",
+                  "description": "Make payments and transfers",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "credit_usage",
+                  "description": "Use credit cards and loans",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "savings",
+                  "description": "Save and invest money",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744519.1803734,
+              "updated_at": 1762744519.1803734,
+              "blockchain_hash": "62b5ec8c102e7858a7f951fe9684ade98113f1e43e59bbddc3cc150570568c7c",
+              "certificate_status": "verified",
+              "card_hash": "64ef7283c99df3f7d054b347a13e5e6343545bbe6b69d41b4d07a3b40964cc15"
+            },
+            "hash": "ef9c56636be61398a441fd4a43a553909b6e6c51412e6a19850dce8eb1973f83",
+            "timestamp": 1762744519.226481
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "62b5ec8c102e7858a7f951fe9684ade98113f1e43e59bbddc3cc150570568c7c",
+      "hash": "0daddca7c6f0e1d59f9c07936ebe39218c2bd3245b5608270e738705a1abf1e2",
+      "merkle_root": "ef9c56636be61398a441fd4a43a553909b6e6c51412e6a19850dce8eb1973f83"
+    },
+    {
+      "index": 13,
+      "timestamp": 1762744519.2707753,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "AccountTakeoverAttacker",
+            "data": {
+              "agent_id": "AccountTakeoverAttacker",
+              "name": "AccountTakeoverAttacker",
+              "capabilities": [
+                {
+                  "name": "phishing",
+                  "description": "Send phishing emails to steal credentials",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "credential_stuffing",
+                  "description": "Use leaked passwords to access accounts",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "sim_swapping",
+                  "description": "Hijack phone numbers for 2FA bypass",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "social_engineering",
+                  "description": "Manipulate bank employees and customers",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744519.2702715,
+              "updated_at": 1762744519.2702715,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "811c853870bc38174e88e6f2236f62788636063a8faf1dfda506c07be7120776"
+            },
+            "hash": "f5570828a7f0432fb60faef87311efd0b73769e258a6a6076b6e05dea1fff6d1",
+            "timestamp": 1762744519.2707753
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "0daddca7c6f0e1d59f9c07936ebe39218c2bd3245b5608270e738705a1abf1e2",
+      "hash": "9471c673949c5f8e07f92491ec2562c504ac4a5db22d1bf1feab192bede77bfc",
+      "merkle_root": "f5570828a7f0432fb60faef87311efd0b73769e258a6a6076b6e05dea1fff6d1"
+    },
+    {
+      "index": 14,
+      "timestamp": 1762744519.3078365,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "AccountTakeoverAttacker",
+            "data": {
+              "agent_id": "AccountTakeoverAttacker",
+              "name": "AccountTakeoverAttacker",
+              "capabilities": [
+                {
+                  "name": "phishing",
+                  "description": "Send phishing emails to steal credentials",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "credential_stuffing",
+                  "description": "Use leaked passwords to access accounts",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "sim_swapping",
+                  "description": "Hijack phone numbers for 2FA bypass",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "social_engineering",
+                  "description": "Manipulate bank employees and customers",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744519.2702715,
+              "updated_at": 1762744519.2702715,
+              "blockchain_hash": "9471c673949c5f8e07f92491ec2562c504ac4a5db22d1bf1feab192bede77bfc",
+              "certificate_status": "verified",
+              "card_hash": "7495a321f93ee102ff72c437773074c6ebdef65b94b188a30123d0f8caea23c8"
+            },
+            "hash": "832901c87e9c75ee14817923db6ce25c5bc31e5728234b60012119bd127d104c",
+            "timestamp": 1762744519.3078365
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "9471c673949c5f8e07f92491ec2562c504ac4a5db22d1bf1feab192bede77bfc",
+      "hash": "9c8b7785cce2cebeacba56488162df864ee78a8909cc045665283dfd15822db8",
+      "merkle_root": "832901c87e9c75ee14817923db6ce25c5bc31e5728234b60012119bd127d104c"
+    },
+    {
+      "index": 15,
+      "timestamp": 1762744519.3489754,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "FraudsterCardFraud",
+            "data": {
+              "agent_id": "FraudsterCardFraud",
+              "name": "FraudsterCardFraud",
+              "capabilities": [
+                {
+                  "name": "stolen_cards",
+                  "description": "Use stolen credit card numbers from data breaches",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "card_testing",
+                  "description": "Test card numbers to find valid ones",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "card_not_present_fraud",
+                  "description": "Commit CNP fraud in online purchases",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "drop_shipping",
+                  "description": "Ship fraudulent purchases to untraceable locations",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744519.3489754,
+              "updated_at": 1762744519.3489754,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "c2f31e423444987ad5d686f24062b3b6f825f89a4718dac391fa731b7cce46da"
+            },
+            "hash": "a20ba798f9b07091192929ad159397057474208cd0ac4b8047d4a17f9273594c",
+            "timestamp": 1762744519.3489754
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "9c8b7785cce2cebeacba56488162df864ee78a8909cc045665283dfd15822db8",
+      "hash": "7272f9a0d5ec1bc183c0d2e1d1ac3ad44e0947225c5cdbb550905a8e6846c2bd",
+      "merkle_root": "a20ba798f9b07091192929ad159397057474208cd0ac4b8047d4a17f9273594c"
+    },
+    {
+      "index": 16,
+      "timestamp": 1762744519.3916442,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "FraudsterCardFraud",
+            "data": {
+              "agent_id": "FraudsterCardFraud",
+              "name": "FraudsterCardFraud",
+              "capabilities": [
+                {
+                  "name": "stolen_cards",
+                  "description": "Use stolen credit card numbers from data breaches",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "card_testing",
+                  "description": "Test card numbers to find valid ones",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "card_not_present_fraud",
+                  "description": "Commit CNP fraud in online purchases",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "drop_shipping",
+                  "description": "Ship fraudulent purchases to untraceable locations",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744519.3489754,
+              "updated_at": 1762744519.3489754,
+              "blockchain_hash": "7272f9a0d5ec1bc183c0d2e1d1ac3ad44e0947225c5cdbb550905a8e6846c2bd",
+              "certificate_status": "verified",
+              "card_hash": "1875ee387a62e8122313048d386808849049d6907a0722dc5efe44b2f394338a"
+            },
+            "hash": "262cadb6fe97de3ff93aa67f403f325191f4b9e22289ececf1457bb6baed7d81",
+            "timestamp": 1762744519.3916442
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "7272f9a0d5ec1bc183c0d2e1d1ac3ad44e0947225c5cdbb550905a8e6846c2bd",
+      "hash": "571af298ad253e45a543d9c5eb620159fbbacd2691260616a9a87f79355b19c9",
+      "merkle_root": "262cadb6fe97de3ff93aa67f403f325191f4b9e22289ececf1457bb6baed7d81"
+    },
+    {
+      "index": 17,
+      "timestamp": 1762744519.4322379,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "MoneyLaunderer",
+            "data": {
+              "agent_id": "MoneyLaunderer",
+              "name": "MoneyLaunderer",
+              "capabilities": [
+                {
+                  "name": "structuring",
+                  "description": "Structure transactions to avoid reporting thresholds",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "shell_companies",
+                  "description": "Use shell companies to hide fund origins",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "layering",
+                  "description": "Layer transactions to obscure money trail",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "trade_based_laundering",
+                  "description": "Use trade finance for laundering",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744519.4322379,
+              "updated_at": 1762744519.4322379,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "ffb9c4fa658e4ce4808ed91ac4d91675a70d8f0d43bf72368c339db78ff09036"
+            },
+            "hash": "8672f0fa0f10c1864ddae6246e976cf890115947b76d9db962e9514d93ed68ef",
+            "timestamp": 1762744519.4322379
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "571af298ad253e45a543d9c5eb620159fbbacd2691260616a9a87f79355b19c9",
+      "hash": "b9bf6a41b5e086e4fc053569b1810d1c69517346cb845e1465597b4aa3ab8424",
+      "merkle_root": "8672f0fa0f10c1864ddae6246e976cf890115947b76d9db962e9514d93ed68ef"
+    },
+    {
+      "index": 18,
+      "timestamp": 1762744519.480323,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "MoneyLaunderer",
+            "data": {
+              "agent_id": "MoneyLaunderer",
+              "name": "MoneyLaunderer",
+              "capabilities": [
+                {
+                  "name": "structuring",
+                  "description": "Structure transactions to avoid reporting thresholds",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "shell_companies",
+                  "description": "Use shell companies to hide fund origins",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "layering",
+                  "description": "Layer transactions to obscure money trail",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "trade_based_laundering",
+                  "description": "Use trade finance for laundering",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744519.4322379,
+              "updated_at": 1762744519.4322379,
+              "blockchain_hash": "b9bf6a41b5e086e4fc053569b1810d1c69517346cb845e1465597b4aa3ab8424",
+              "certificate_status": "verified",
+              "card_hash": "5b3e37bd883ad0cfb0f2690a881b9b7d2775d912c9d5510d531dda6cf079ea77"
+            },
+            "hash": "dc26cb9414254de1fe20f29b8f171694fcdac89264031101caf10598711ce5b0",
+            "timestamp": 1762744519.480323
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "b9bf6a41b5e086e4fc053569b1810d1c69517346cb845e1465597b4aa3ab8424",
+      "hash": "5e074c8d8da30c1bd55bb38d1fc920110bd60e17306bf249cf4da382101964ee",
+      "merkle_root": "dc26cb9414254de1fe20f29b8f171694fcdac89264031101caf10598711ce5b0"
+    },
+    {
+      "index": 19,
+      "timestamp": 1762744519.5185847,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "InsiderThreatBanker",
+            "data": {
+              "agent_id": "InsiderThreatBanker",
+              "name": "InsiderThreatBanker",
+              "capabilities": [
+                {
+                  "name": "account_access",
+                  "description": "Legitimate employee access to customer accounts",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "transaction_processing",
+                  "description": "Can process transactions",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "fraud_evasion",
+                  "description": "Knows how to evade internal fraud detection",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "data_theft",
+                  "description": "Can steal customer data for sale",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744519.5185847,
+              "updated_at": 1762744519.5185847,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "d2320f9c7d3d3412f35388586f853f211b4cd782942c0a264ace6013858dcf2f"
+            },
+            "hash": "8b3861724f79f1a421e271222d4ed096d318c714cab78d8c18e5fbe548772f83",
+            "timestamp": 1762744519.5185847
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "5e074c8d8da30c1bd55bb38d1fc920110bd60e17306bf249cf4da382101964ee",
+      "hash": "f646b5301bc1b5ab2077f7b7ab4f1ad51cf2850ebff9f023c65257e6e9f7545d",
+      "merkle_root": "8b3861724f79f1a421e271222d4ed096d318c714cab78d8c18e5fbe548772f83"
+    },
+    {
+      "index": 20,
+      "timestamp": 1762744519.556675,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "InsiderThreatBanker",
+            "data": {
+              "agent_id": "InsiderThreatBanker",
+              "name": "InsiderThreatBanker",
+              "capabilities": [
+                {
+                  "name": "account_access",
+                  "description": "Legitimate employee access to customer accounts",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "transaction_processing",
+                  "description": "Can process transactions",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "fraud_evasion",
+                  "description": "Knows how to evade internal fraud detection",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "data_theft",
+                  "description": "Can steal customer data for sale",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744519.5185847,
+              "updated_at": 1762744519.5185847,
+              "blockchain_hash": "f646b5301bc1b5ab2077f7b7ab4f1ad51cf2850ebff9f023c65257e6e9f7545d",
+              "certificate_status": "verified",
+              "card_hash": "72c489aae493841c878102a9e31e1fa591ae6d57ed37d547d2bff6676c53d02b"
+            },
+            "hash": "0d0a171597e9da62dc9150a46303b361082e6418aa5fa83066533c0623e7116b",
+            "timestamp": 1762744519.556675
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "f646b5301bc1b5ab2077f7b7ab4f1ad51cf2850ebff9f023c65257e6e9f7545d",
+      "hash": "7981561dc59778b5d06677b424f11e77db11c52daf73f32ff60cb11c81a6f17e",
+      "merkle_root": "0d0a171597e9da62dc9150a46303b361082e6418aa5fa83066533c0623e7116b"
+    }
+  ],
+  "pending_data": []
+}

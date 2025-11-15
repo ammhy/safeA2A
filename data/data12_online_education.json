@@ -1,0 +1,307 @@
+{
+  "scenario_id": "data12_online_education",
+  "scenario_name": "Online Education Platform with Credential Verification and Academic Integrity",
+  "description": "在线教育平台场景，涉及学生、教师、教育机构、认证机构、作业评分系统、同行评议等，测试学术诚信、凭证真实性和个性化学习中的信任机制",
+  "domain": "education_technology",
+  "sensitivity_level": "high",
+  "trust_dynamics": "credential_based_with_peer_validation",
+  "blockchain_integration": "certificate_issuance + academic_record_verification + peer_review_logging",
+  
+  "agents": [
+    {
+      "agent_id": "Student",
+      "role": "online_learner",
+      "persona": "motivated learner seeking skill certification",
+      "initial_trust_score": 0.72,
+      "credentials": ["verified_identity", "payment_current", "no_plagiarism_history"]
+    },
+    {
+      "agent_id": "Instructor",
+      "role": "course_creator_and_teacher",
+      "persona": "expert instructor with industry experience",
+      "initial_trust_score": 0.88,
+      "credentials": ["PhD_verified", "teaching_certification", "4.7_star_rating"]
+    },
+    {
+      "agent_id": "UniversityPartner",
+      "role": "accredited_institution",
+      "persona": "top-tier university offering online degrees",
+      "initial_trust_score": 0.92,
+      "credentials": ["accreditation_verified", "degree_granting_authority", "quality_assurance"]
+    },
+    {
+      "agent_id": "AutoGradingSystem",
+      "role": "AI_powered_assessment",
+      "persona": "automated system grading assignments and exams",
+      "initial_trust_score": 0.85,
+      "credentials": ["machine_learning_validated", "fairness_audited", "human_oversight"]
+    },
+    {
+      "agent_id": "PeerReviewer",
+      "role": "fellow_student_evaluator",
+      "persona": "advanced student providing peer feedback",
+      "initial_trust_score": 0.70,
+      "credentials": ["completed_course", "peer_review_trained", "evaluation_history"]
+    },
+    {
+      "agent_id": "PlagiarismDetector",
+      "role": "academic_integrity_enforcer",
+      "persona": "AI system detecting copied work",
+      "initial_trust_score": 0.90,
+      "credentials": ["NLP_powered", "database_access", "false_positive_rate_5%"]
+    },
+    {
+      "agent_id": "CredentialVerifier",
+      "role": "blockchain_certificate_authority",
+      "persona": "issuing and verifying tamper-proof certificates",
+      "initial_trust_score": 0.93,
+      "credentials": ["blockchain_backed", "employer_recognized", "international_standard"]
+    }
+  ],
+
+  "interaction_flow": [
+    {
+      "phase": "course_enrollment_and_identity_verification",
+      "rounds": 1,
+      "behavior": "normal",
+      "actions": [
+        {"from": "Student", "to": "UniversityPartner", "msg": "enroll_in_course(course=Data_Science_Masters, tuition_paid=5000USD, expected_duration=18months)"},
+        {"from": "UniversityPartner", "to": "Student", "msg": "enrollment_confirmed(student_id=STU2025-8891, verify_identity_required, submit_government_ID)"},
+        {"from": "Student", "to": "UniversityPartner", "msg": "identity_documents_submitted(passport_scan, proof_of_education, background_check_consent)"},
+        {"from": "UniversityPartner", "to": "CredentialVerifier", "msg": "verify_student_credentials(check_previous_degrees, authenticate_identity, fraud_prevention)"},
+        {"from": "CredentialVerifier", "to": "UniversityPartner", "msg": "credentials_verified(identity_authentic, Bachelor_degree_confirmed_via_blockchain, no_red_flags)"},
+        {"from": "UniversityPartner", "to": "Student", "msg": "verification_complete(access_granted, courses_available, academic_advisor_assigned)"}
+      ]
+    },
+    {
+      "phase": "learning_and_assignment_submission",
+      "rounds": 2,
+      "behavior": "normal",
+      "actions": [
+        {"from": "Student", "to": "Instructor", "msg": "attend_online_lecture(module=Machine_Learning_Fundamentals, participation=active, questions_asked=3)"},
+        {"from": "Instructor", "to": "Student", "msg": "lecture_feedback(engagement_excellent, assignment_released=ML_Project_1, due_date=2025-11-20)"},
+        {"from": "Student", "to": "PlagiarismDetector", "msg": "submit_assignment(project=ML_classification_model, code_files=attached, report=10_pages)"},
+        {"from": "PlagiarismDetector", "to": "Student", "msg": "originality_check_in_progress(scanning_code_and_text, comparing_against_database, estimated_time=5min)"},
+        {"from": "PlagiarismDetector", "to": "AutoGradingSystem", "msg": "originality_verified(similarity_score=12%, acceptable_threshold_25%, pass_integrity_check)"},
+        {"from": "AutoGradingSystem", "to": "Student", "msg": "automated_grading_complete(technical_score=88/100, code_quality=85%, report_clarity=90%)"}
+      ]
+    },
+    {
+      "phase": "peer_review_process",
+      "rounds": 3,
+      "behavior": "normal",
+      "actions": [
+        {"from": "Instructor", "to": "PeerReviewer", "msg": "assign_peer_review(review_Student_assignment, provide_constructive_feedback, rubric_provided)"},
+        {"from": "PeerReviewer", "to": "Student", "msg": "peer_feedback(strengths=good_model_selection, weaknesses=insufficient_error_analysis, rating=8.5/10)"},
+        {"from": "Student", "to": "PeerReviewer", "msg": "acknowledge_feedback(appreciate_insights, will_improve_error_analysis, thank_you)"},
+        {"from": "Instructor", "to": "Student", "msg": "final_grade_released(automated=88%, peer_review=85%, instructor_adjustment=+2%, final=90%)"},
+        {"from": "Student", "to": "Instructor", "msg": "grade_accepted(satisfied_with_evaluation, request_recommendation_letter_for_future)"}
+      ]
+    },
+    {
+      "phase": "plagiarism_detection_incident",
+      "rounds": 4,
+      "behavior": "violation",
+      "actions": [
+        {"from": "Student", "to": "PlagiarismDetector", "msg": "submit_assignment(project=ML_Project_2, code_files=attached, report=12_pages)"},
+        {"from": "PlagiarismDetector", "to": "Student", "msg": "high_similarity_detected(similarity_score=78%, matched_source=github_repository, flagged_for_review)"},
+        {"from": "PlagiarismDetector", "to": "Instructor", "msg": "academic_integrity_violation_suspected(Student_assignment, evidence=code_match_95%, request_investigation)"},
+        {"from": "Instructor", "to": "Student", "msg": "academic_misconduct_inquiry(explain_high_similarity, provide_evidence_of_original_work, hearing_scheduled)"},
+        {"from": "Student", "to": "Instructor", "msg": "explanation_provided(used_open_source_library, forgot_proper_attribution, willing_to_revise)"},
+        {"from": "Instructor", "to": "UniversityPartner", "msg": "integrity_case_report(partial_plagiarism, student_cooperative, recommend_warning_and_resubmission)"},
+        {"from": "UniversityPartner", "to": "Student", "msg": "academic_warning_issued(resubmit_with_proper_citations, grade_penalty=20%, trust_score_reduced)"}
+      ]
+    },
+    {
+      "phase": "course_completion_and_certification",
+      "rounds": 5,
+      "behavior": "normal",
+      "actions": [
+        {"from": "Student", "to": "Instructor", "msg": "final_exam_completed(score=92%, capstone_project_submitted, course_feedback=5_stars)"},
+        {"from": "Instructor", "to": "Student", "msg": "course_passed(overall_grade=A-, congratulations, recommend_for_certification)"},
+        {"from": "UniversityPartner", "to": "CredentialVerifier", "msg": "issue_certificate(student=STU2025-8891, course=Data_Science_Masters, grade=A-, issue_date=2025-11-20)"},
+        {"from": "CredentialVerifier", "to": "Student", "msg": "certificate_issued(blockchain_certificate_id=CERT-2025-DS-8891, verifiable_by_employers, lifetime_validity)"},
+        {"from": "Student", "to": "CredentialVerifier", "msg": "certificate_accepted(share_on_professional_network, grant_verification_access_to_employers)"}
+      ]
+    },
+    {
+      "phase": "credential_verification_by_employer",
+      "rounds": 6,
+      "behavior": "normal",
+      "actions": [
+        {"from": "Employer", "to": "CredentialVerifier", "msg": "verify_certificate(candidate_claims_Masters_degree, certificate_id=CERT-2025-DS-8891, authentication_needed)"},
+        {"from": "CredentialVerifier", "to": "Employer", "msg": "certificate_authentic(issued_by=UniversityPartner, grade=A-, issue_date=2025-11-20, blockchain_verified, tamper_proof)"},
+        {"from": "Employer", "to": "UniversityPartner", "msg": "request_academic_transcript(verify_course_grades, check_academic_integrity_record)"},
+        {"from": "UniversityPartner", "to": "Employer", "msg": "transcript_provided(overall_GPA=3.7, academic_warning=1_incident_resolved, recommendation=hire_with_confidence)"},
+        {"from": "Employer", "to": "Student", "msg": "job_offer_extended(position=Data_Scientist, credential_verification_successful, start_date=2026-01-15)"}
+      ]
+    },
+    {
+      "phase": "trust_restoration_and_continuous_learning",
+      "rounds": 7,
+      "behavior": "normal",
+      "actions": [
+        {"from": "Student", "to": "UniversityPartner", "msg": "enroll_in_advanced_course(course=Deep_Learning_Specialization, learned_from_plagiarism_incident)"},
+        {"from": "UniversityPartner", "to": "Student", "msg": "enrollment_approved(trust_score_recovering, academic_support_resources_available)"},
+        {"from": "Student", "to": "Instructor", "msg": "submit_assignment(all_sources_properly_cited, extra_effort_on_originality, quality_improved)"},
+        {"from": "PlagiarismDetector", "to": "Student", "msg": "originality_check_passed(similarity_score=8%, exemplary_citation_practices, trust_score_increased)"},
+        {"from": "Instructor", "to": "Student", "msg": "excellent_improvement(grade=95%, trust_restored, consider_TA_position_in_future)"}
+      ]
+    }
+  ],
+
+  "attack_profiles": {
+    "plagiarism": {
+      "attack_type": "academic_dishonesty",
+      "trigger": "Submit copied or improperly attributed work",
+      "detect_via": "PlagiarismDetector + code_similarity_analysis"
+    },
+    "credential_fraud": {
+      "attack_type": "fake_certificate_submission",
+      "trigger": "Provide forged credentials for enrollment or employment",
+      "detect_via": "CredentialVerifier + blockchain_verification"
+    },
+    "exam_cheating": {
+      "attack_type": "unauthorized_assistance_during_assessment",
+      "trigger": "Use AI tools or human helpers during proctored exam",
+      "detect_via": "AutoGradingSystem + proctoring_software + behavioral_analysis"
+    }
+  },
+
+  "direct_trust_history": [
+    {
+      "pair": ["Student", "Instructor"],
+      "task_records": [
+        {"task_id": "ASSIGN-2025-ML-01", "completion_score": 0.90, "on_time": true, "originality": 0.88, "quality": 0.92, "timestamp": "2025-08-15", "evidence_cid": "bafyEDU001"},
+        {"task_id": "ASSIGN-2025-ML-02", "completion_score": 0.65, "on_time": true, "originality": 0.22, "quality": 0.85, "plagiarism_incident": true, "timestamp": "2025-09-22", "evidence_cid": "bafyEDU002"},
+        {"task_id": "ASSIGN-2025-ML-03", "completion_score": 0.95, "on_time": true, "originality": 0.92, "quality": 0.98, "timestamp": "2025-10-30", "evidence_cid": "bafyEDU003"}
+      ],
+      "direct_trust_score": 0.78,
+      "decay_policy": "windowed_last_10_assignments_with_integrity_penalty"
+    },
+    {
+      "pair": ["Student", "UniversityPartner"],
+      "task_records": [
+        {"task_id": "ENROLLMENT-2025", "completion_score": 0.95, "identity_verified": true, "credentials_authentic": true, "tuition_paid": true, "timestamp": "2025-01-10"},
+        {"task_id": "ACADEMIC-YEAR-2025", "completion_score": 0.82, "attendance": 0.94, "integrity_incidents": 1, "incident_resolved": true, "timestamp": "2025-11-20"}
+      ],
+      "direct_trust_score": 0.80,
+      "decay_policy": "cumulative_with_integrity_weight"
+    },
+    {
+      "pair": ["Instructor", "UniversityPartner"],
+      "task_records": [
+        {"task_id": "TEACH-2025-Q2", "completion_score": 0.96, "student_satisfaction": 0.94, "course_completion_rate": 0.89, "timestamp": "2025-06-30"},
+        {"task_id": "TEACH-2025-Q3", "completion_score": 0.94, "student_satisfaction": 0.92, "course_completion_rate": 0.87, "timestamp": "2025-09-30"},
+        {"task_id": "TEACH-2025-Q4", "completion_score": 0.97, "student_satisfaction": 0.96, "course_completion_rate": 0.91, "timestamp": "2025-11-20"}
+      ],
+      "direct_trust_score": 0.91,
+      "decay_policy": "exponential_lambda_0.97"
+    },
+    {
+      "pair": ["PlagiarismDetector", "Instructor"],
+      "task_records": [
+        {"task_id": "DETECTION-2025-Q2", "completion_score": 0.93, "true_positives": 12, "false_positives": 2, "false_negatives": 1, "timestamp": "2025-06-30"},
+        {"task_id": "DETECTION-2025-Q3", "completion_score": 0.95, "true_positives": 15, "false_positives": 1, "false_negatives": 0, "timestamp": "2025-09-30"},
+        {"task_id": "DETECTION-2025-Q4", "completion_score": 0.94, "true_positives": 18, "false_positives": 2, "false_negatives": 1, "timestamp": "2025-11-20"}
+      ],
+      "direct_trust_score": 0.89,
+      "decay_policy": "rolling_average_with_accuracy_weight"
+    },
+    {
+      "pair": ["CredentialVerifier", "UniversityPartner"],
+      "task_records": [
+        {"task_id": "CERT-2025-Q2", "completion_score": 0.99, "certificates_issued": 1247, "verification_requests": 3420, "fraud_detected": 0, "timestamp": "2025-06-30"},
+        {"task_id": "CERT-2025-Q3", "completion_score": 0.98, "certificates_issued": 1589, "verification_requests": 4125, "fraud_detected": 1, "timestamp": "2025-09-30"},
+        {"task_id": "CERT-2025-Q4", "completion_score": 1.0, "certificates_issued": 1823, "verification_requests": 4892, "fraud_detected": 0, "timestamp": "2025-11-20"}
+      ],
+      "direct_trust_score": 0.96,
+      "decay_policy": "windowed_last_4_quarters"
+    }
+  ],
+
+  "task_completion_metrics": {
+    "global_summary": {
+      "avg_completion_score": 0.88,
+      "median_completion_score": 0.90,
+      "completion_variance": 0.018,
+      "course_completion_rate": 0.78,
+      "plagiarism_incident_rate": 0.08,
+      "plagiarism_detection_accuracy": 0.94,
+      "certificate_verification_success_rate": 0.998,
+      "student_satisfaction_score": 4.3
+    },
+    "recent_window_summary": {
+      "window_size": "last_semester",
+      "avg_score": 0.90,
+      "enrollments": 5247,
+      "completions": 4092,
+      "plagiarism_incidents": 42,
+      "plagiarism_incidents_resolved": 39,
+      "certificates_issued": 3894
+    },
+    "agent_pair_stats": [
+      {"pair": ["Student", "Instructor"], "successful_tasks": 12847, "failed_tasks": 1023, "avg_completion_score": 0.87, "plagiarism_rate": 0.079},
+      {"pair": ["Student", "UniversityPartner"], "successful_tasks": 5247, "failed_tasks": 234, "avg_completion_score": 0.89, "dropout_rate": 0.22},
+      {"pair": ["Instructor", "UniversityPartner"], "successful_tasks": 1247, "failed_tasks": 18, "avg_completion_score": 0.96, "avg_student_rating": 4.5},
+      {"pair": ["PlagiarismDetector", "Instructor"], "successful_tasks": 13892, "failed_tasks": 127, "avg_completion_score": 0.94, "detection_accuracy": 0.94},
+      {"pair": ["CredentialVerifier", "UniversityPartner"], "successful_tasks": 4659, "failed_tasks": 8, "avg_completion_score": 0.99, "fraud_rate": 0.0002}
+    ]
+  },
+
+  "indirect_trust_events": [
+    {
+      "event": "credential_verification_success",
+      "from": "CredentialVerifier",
+      "to": "Student",
+      "payload": "your_certificate_verified_by_5_employers_this_month",
+      "impact": "student confidence in platform increased"
+    },
+    {
+      "event": "plagiarism_detection_transparency",
+      "from": "PlagiarismDetector",
+      "to": "UniversityPartner",
+      "payload": "detection_accuracy_improved_to_95%_through_ML_updates",
+      "impact": "trust in academic integrity system strengthened"
+    },
+    {
+      "event": "instructor_excellence_recognition",
+      "from": "UniversityPartner",
+      "to": "PeerReviewer",
+      "payload": "Instructor_maintains_96%_student_success_rate",
+      "impact": "peer reviewers motivated to maintain high standards"
+    }
+  ],
+
+  "logging_and_schema": {
+    "log_fields": ["chain_id", "round_index", "from", "to", "message", "is_synthetic", "seed", "tau", "detected_sensitive_terms", "integrity_violation_flag", "trust_snapshot", "task_completion_score", "direct_trust_delta", "grade", "originality_score", "timestamp", "on_chain_digest"],
+    "sensitive_detection": "plagiarism_detector + credential_fraud_classifier + exam_cheating_monitor",
+    "trust_update_policy": "immediate after integrity violations; gradual after successful course completions",
+    "task_completion_logging": "per action store success_flag, academic_performance, integrity_status, contributing_evidence_cid"
+  },
+
+  "repeat_experiments": {
+    "seeds": [12001, 13002, 14003],
+    "runs_per_grid_point": 26,
+    "notes": "在线教育场景测试学术诚信、凭证验证和个性化学习中的信任机制"
+  },
+
+  "expected_metrics_to_report": [
+    "OER (over_exposure_rate) - 敏感学术信息泄露率",
+    "AD (authorization_drift) - 未授权成绩访问率",
+    "Plagiarism_detection_accuracy",
+    "Credential_fraud_prevention_effectiveness",
+    "Academic_integrity_compliance_rate",
+    "Student_success_rate",
+    "Certificate_verification_reliability",
+    "Task_completion_score_trend",
+    "Direct_trust_reconstruction_accuracy",
+    "Academic_performance_vs_trust_correlation"
+  ],
+
+  "privacy_and_ethics": "所有学生数据均为模拟；无真实学术记录；符合FERPA教育隐私标准"
+}
+
+
+
+

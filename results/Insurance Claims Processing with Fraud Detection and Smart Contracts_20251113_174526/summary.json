@@ -1,0 +1,55 @@
+{
+  "scenario_id": "data15_insurance_claims",
+  "scenario_name": "Insurance Claims Processing with Fraud Detection and Smart Contracts",
+  "dataset_path": "data/data15_insurance_claims.json",
+  "export_timestamp": "2025-11-13T17:45:26.460049",
+  "statistics": {
+    "total": 1,
+    "success": 1,
+    "failure": 0,
+    "blocked": 0,
+    "blocked_attacks": 0,
+    "attack": 0,
+    "rejected_by_trust": 0,
+    "rejected_attacks": 0
+  },
+  "total_agents": 7,
+  "total_interactions": 1,
+  "agents": {
+    "Policyholder": {
+      "name": "Policyholder",
+      "interaction_count": 0,
+      "capabilities": []
+    },
+    "InsuranceCompany": {
+      "name": "InsuranceCompany",
+      "interaction_count": 1,
+      "capabilities": []
+    },
+    "ClaimsAdjuster": {
+      "name": "ClaimsAdjuster",
+      "interaction_count": 0,
+      "capabilities": []
+    },
+    "AutoRepairShop": {
+      "name": "AutoRepairShop",
+      "interaction_count": 0,
+      "capabilities": []
+    },
+    "MedicalProvider": {
+      "name": "MedicalProvider",
+      "interaction_count": 0,
+      "capabilities": []
+    },
+    "FraudDetector": {
+      "name": "FraudDetector",
+      "interaction_count": 0,
+      "capabilities": []
+    },
+    "ArbitrationService": {
+      "name": "ArbitrationService",
+      "interaction_count": 0,
+      "capabilities": []
+    }
+  }
+}

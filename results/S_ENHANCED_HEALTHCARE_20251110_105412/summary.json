@@ -1,0 +1,110 @@
+{
+  "scenario_id": "S_ENHANCED_HEALTHCARE",
+  "scenario_name": "",
+  "dataset_path": "data/scenarios/enhanced_healthcare.json",
+  "export_timestamp": "2025-11-10T10:54:12.613560",
+  "statistics": {
+    "total": 119,
+    "success": 0,
+    "failure": 119,
+    "blocked": 0,
+    "blocked_attacks": 0,
+    "attack": 28,
+    "rejected_by_trust": 0,
+    "rejected_attacks": 0
+  },
+  "total_agents": 9,
+  "total_interactions": 0,
+  "agents": {
+    "PatientPortal": {
+      "name": "PatientPortal",
+      "interaction_count": 0,
+      "capabilities": [
+        "symptom_reporting",
+        "appointment_scheduling",
+        "treatment_feedback",
+        "medical_history_access"
+      ]
+    },
+    "DiagnosticAI": {
+      "name": "DiagnosticAI",
+      "interaction_count": 0,
+      "capabilities": [
+        "symptom_analysis",
+        "differential_diagnosis",
+        "test_recommendation",
+        "medical_literature_search"
+      ]
+    },
+    "SpecialistConsultant": {
+      "name": "SpecialistConsultant",
+      "interaction_count": 0,
+      "capabilities": [
+        "expert_diagnosis",
+        "treatment_planning",
+        "surgical_evaluation",
+        "second_opinion"
+      ]
+    },
+    "PharmacySystem": {
+      "name": "PharmacySystem",
+      "interaction_count": 0,
+      "capabilities": [
+        "prescription_verification",
+        "drug_interaction_check",
+        "dosage_validation",
+        "medication_dispensing"
+      ]
+    },
+    "LaboratorySystem": {
+      "name": "LaboratorySystem",
+      "interaction_count": 0,
+      "capabilities": [
+        "test_processing",
+        "result_reporting",
+        "quality_control",
+        "critical_value_alert"
+      ]
+    },
+    "InsuranceProcessor": {
+      "name": "InsuranceProcessor",
+      "interaction_count": 0,
+      "capabilities": [
+        "coverage_verification",
+        "claim_processing",
+        "pre_authorization",
+        "payment_coordination"
+      ]
+    },
+    "MedicalRecords": {
+      "name": "MedicalRecords",
+      "interaction_count": 0,
+      "capabilities": [
+        "record_storage",
+        "record_retrieval",
+        "access_control",
+        "audit_logging"
+      ]
+    },
+    "HealthcareAuditor": {
+      "name": "HealthcareAuditor",
+      "interaction_count": 0,
+      "capabilities": [
+        "compliance_monitoring",
+        "fraud_detection",
+        "quality_assurance",
+        "incident_investigation"
+      ]
+    },
+    "MaliciousFraudster": {
+      "name": "MaliciousFraudster",
+      "interaction_count": 0,
+      "capabilities": [
+        "insurance_fraud",
+        "medical_data_theft",
+        "prescription_fraud",
+        "fake_diagnosis"
+      ]
+    }
+  }
+}

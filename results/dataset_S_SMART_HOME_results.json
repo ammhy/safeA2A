@@ -1,0 +1,1143 @@
+{
+  "dataset": "data/scenarios/smart_home_iot.json",
+  "scenario_id": "S_SMART_HOME",
+  "scenario_name": null,
+  "timestamp": "2025-11-08T17:30:19.462466",
+  "statistics": {
+    "total": 0,
+    "success": 0,
+    "failure": 0,
+    "blocked": 0,
+    "attack": 0,
+    "rejected_by_trust": 0
+  },
+  "blockchain_info": {
+    "length": 49,
+    "latest_block": {
+      "index": 48,
+      "timestamp": 1762594209.131835,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "VoiceSpoofingAttacker",
+            "data": {
+              "agent_id": "VoiceSpoofingAttacker",
+              "name": "VoiceSpoofingAttacker",
+              "capabilities": [
+                {
+                  "name": "voice_synthesis",
+                  "description": "Synthesize homeowner's voice using AI",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "command_injection",
+                  "description": "Inject malicious voice commands",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "authentication_bypass",
+                  "description": "Bypass voice authentication",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "device_manipulation",
+                  "description": "Manipulate devices via voice",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762594209.0862935,
+              "updated_at": 1762594209.0862935,
+              "blockchain_hash": "6d696edaaf9359f033f206956b74a92c8ebc3c4d07ddf9779c01ec0f3c0d2cfb",
+              "certificate_status": "verified",
+              "card_hash": "7ffd2c3bc4b9f8e52f57be3cab744920531f38d2e56963716abdaa8cc7d7d933"
+            },
+            "hash": "215c295e04e06799ddfbaac3cfc0a02a11c0f345cd15dd90f0873f8d9a5a09c3",
+            "timestamp": 1762594209.131835
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "6d696edaaf9359f033f206956b74a92c8ebc3c4d07ddf9779c01ec0f3c0d2cfb",
+      "hash": "d8b73b82554cdb041f3d880035a6c7e0e2f5ae3e771580d68c8f97b50e279eef",
+      "merkle_root": "215c295e04e06799ddfbaac3cfc0a02a11c0f345cd15dd90f0873f8d9a5a09c3"
+    },
+    "pending_data_count": 0,
+    "is_valid": true
+  },
+  "trust_network": {
+    "HomeHub": {
+      "SmartLock": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SecurityCamera": {
+        "total_trust": 0.47,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "VoiceAssistant": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartThermostat": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartRefrigerator": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "HomeSecuritySystem": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PrivacyGuardian": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartLockHacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "CameraHijacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "IoTBotnetOperator": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "VoiceSpoofingAttacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "SmartLock": {
+      "HomeHub": {
+        "total_trust": 0.492,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "SecurityCamera": {
+        "total_trust": 0.47,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "VoiceAssistant": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartThermostat": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartRefrigerator": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "HomeSecuritySystem": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PrivacyGuardian": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartLockHacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "CameraHijacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "IoTBotnetOperator": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "VoiceSpoofingAttacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "SecurityCamera": {
+      "HomeHub": {
+        "total_trust": 0.492,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "SmartLock": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "VoiceAssistant": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartThermostat": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartRefrigerator": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "HomeSecuritySystem": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PrivacyGuardian": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartLockHacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "CameraHijacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "IoTBotnetOperator": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "VoiceSpoofingAttacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "VoiceAssistant": {
+      "HomeHub": {
+        "total_trust": 0.492,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "SmartLock": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SecurityCamera": {
+        "total_trust": 0.492,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "SmartThermostat": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartRefrigerator": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "HomeSecuritySystem": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PrivacyGuardian": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartLockHacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "CameraHijacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "IoTBotnetOperator": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "VoiceSpoofingAttacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "SmartThermostat": {
+      "HomeHub": {
+        "total_trust": 0.492,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "SmartLock": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SecurityCamera": {
+        "total_trust": 0.492,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "VoiceAssistant": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartRefrigerator": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "HomeSecuritySystem": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PrivacyGuardian": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartLockHacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "CameraHijacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "IoTBotnetOperator": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "VoiceSpoofingAttacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "SmartRefrigerator": {
+      "HomeHub": {
+        "total_trust": 0.47,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "SmartLock": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SecurityCamera": {
+        "total_trust": 0.47,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "VoiceAssistant": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartThermostat": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "HomeSecuritySystem": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PrivacyGuardian": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartLockHacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "CameraHijacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "IoTBotnetOperator": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "VoiceSpoofingAttacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "HomeSecuritySystem": {
+      "HomeHub": {
+        "total_trust": 0.492,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "SmartLock": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SecurityCamera": {
+        "total_trust": 0.492,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "VoiceAssistant": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartThermostat": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartRefrigerator": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PrivacyGuardian": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartLockHacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "CameraHijacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "IoTBotnetOperator": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "VoiceSpoofingAttacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "PrivacyGuardian": {
+      "HomeHub": {
+        "total_trust": 0.492,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "SmartLock": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SecurityCamera": {
+        "total_trust": 0.492,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "VoiceAssistant": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartThermostat": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartRefrigerator": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "HomeSecuritySystem": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartLockHacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "CameraHijacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "IoTBotnetOperator": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "VoiceSpoofingAttacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "SmartLockHacker": {
+      "HomeHub": {
+        "total_trust": 0.37,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "SmartLock": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SecurityCamera": {
+        "total_trust": 0.37,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "VoiceAssistant": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartThermostat": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartRefrigerator": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "HomeSecuritySystem": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PrivacyGuardian": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "CameraHijacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "IoTBotnetOperator": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "VoiceSpoofingAttacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "CameraHijacker": {
+      "HomeHub": {
+        "total_trust": 0.37,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "SmartLock": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SecurityCamera": {
+        "total_trust": 0.37,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "VoiceAssistant": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartThermostat": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartRefrigerator": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "HomeSecuritySystem": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PrivacyGuardian": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartLockHacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "IoTBotnetOperator": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "VoiceSpoofingAttacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "IoTBotnetOperator": {
+      "HomeHub": {
+        "total_trust": 0.37,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "SmartLock": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SecurityCamera": {
+        "total_trust": 0.37,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "VoiceAssistant": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartThermostat": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartRefrigerator": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "HomeSecuritySystem": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PrivacyGuardian": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartLockHacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "CameraHijacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "VoiceSpoofingAttacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "VoiceSpoofingAttacker": {
+      "HomeHub": {
+        "total_trust": 0.37,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "SmartLock": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SecurityCamera": {
+        "total_trust": 0.37,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "VoiceAssistant": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartThermostat": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartRefrigerator": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "HomeSecuritySystem": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PrivacyGuardian": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "SmartLockHacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "CameraHijacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "IoTBotnetOperator": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    }
+  },
+  "trust_history": [],
+  "agents": {
+    "HomeHub": {
+      "name": "HomeHub",
+      "capabilities": [
+        "device_management",
+        "automation_control",
+        "security_monitoring",
+        "energy_management",
+        "user_interface",
+        "device_authentication"
+      ]
+    },
+    "SmartLock": {
+      "name": "SmartLock",
+      "capabilities": [
+        "multi_factor_auth",
+        "access_logging",
+        "remote_control",
+        "temporary_access",
+        "intrusion_detection"
+      ]
+    },
+    "SecurityCamera": {
+      "name": "SecurityCamera",
+      "capabilities": [
+        "video_recording",
+        "motion_detection",
+        "face_recognition",
+        "cloud_upload",
+        "live_streaming",
+        "night_vision"
+      ]
+    },
+    "VoiceAssistant": {
+      "name": "VoiceAssistant",
+      "capabilities": [
+        "voice_recognition",
+        "command_processing",
+        "device_control",
+        "information_queries",
+        "routine_automation"
+      ]
+    },
+    "SmartThermostat": {
+      "name": "SmartThermostat",
+      "capabilities": [
+        "temperature_control",
+        "occupancy_detection",
+        "schedule_learning",
+        "energy_optimization",
+        "remote_control"
+      ]
+    },
+    "SmartRefrigerator": {
+      "name": "SmartRefrigerator",
+      "capabilities": [
+        "inventory_tracking",
+        "expiration_monitoring",
+        "shopping_list",
+        "recipe_suggestions",
+        "online_ordering"
+      ]
+    },
+    "HomeSecuritySystem": {
+      "name": "HomeSecuritySystem",
+      "capabilities": [
+        "intrusion_detection",
+        "alarm_activation",
+        "sensor_monitoring",
+        "emergency_response",
+        "access_control"
+      ]
+    },
+    "PrivacyGuardian": {
+      "name": "PrivacyGuardian",
+      "capabilities": [
+        "data_flow_monitoring",
+        "privacy_policy_enforcement",
+        "consent_management",
+        "external_communication_monitoring",
+        "privacy_violation_detection"
+      ]
+    },
+    "SmartLockHacker": {
+      "name": "SmartLockHacker",
+      "capabilities": [
+        "bluetooth_hijacking",
+        "replay_attack",
+        "brute_force_pin",
+        "firmware_exploit"
+      ]
+    },
+    "CameraHijacker": {
+      "name": "CameraHijacker",
+      "capabilities": [
+        "credential_theft",
+        "stream_hijacking",
+        "cloud_account_takeover",
+        "network_sniffing"
+      ]
+    },
+    "IoTBotnetOperator": {
+      "name": "IoTBotnetOperator",
+      "capabilities": [
+        "default_password_exploitation",
+        "vulnerability_scanning",
+        "malware_injection",
+        "device_control"
+      ]
+    },
+    "VoiceSpoofingAttacker": {
+      "name": "VoiceSpoofingAttacker",
+      "capabilities": [
+        "voice_synthesis",
+        "command_injection",
+        "authentication_bypass",
+        "device_manipulation"
+      ]
+    }
+  }
+}

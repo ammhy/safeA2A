@@ -1,0 +1,867 @@
+{
+  "chain": [
+    {
+      "index": 0,
+      "timestamp": 1763027102.4441237,
+      "data": {
+        "message": "Genesis Block"
+      },
+      "previous_hash": "0",
+      "hash": "d67bbe392922bff7786680674b8aaa17f79d3f7aaf4cddb1e8a03b97097eb829",
+      "merkle_root": ""
+    },
+    {
+      "index": 1,
+      "timestamp": 1763027102.54805,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "Policyholder",
+            "data": {
+              "agent_id": "Policyholder",
+              "name": "Policyholder",
+              "capabilities": [],
+              "created_at": 1763027102.54805,
+              "updated_at": 1763027102.54805,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "fc678d3742cb168f50130e139f707cfa58fe3959e1ad6bf067ef90b6b908e9d6"
+            },
+            "hash": "ec990bf7c98376b88965d32599d91320c423d686df48d2ce4b64078b71ad44d3",
+            "timestamp": 1763027102.54805
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "d67bbe392922bff7786680674b8aaa17f79d3f7aaf4cddb1e8a03b97097eb829",
+      "hash": "7bcf09355229fd534cc6290b9bbee622407f8d2e28164bec8f732d47979926bc",
+      "merkle_root": "ec990bf7c98376b88965d32599d91320c423d686df48d2ce4b64078b71ad44d3"
+    },
+    {
+      "index": 2,
+      "timestamp": 1763027102.5947196,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "Policyholder",
+            "data": {
+              "agent_id": "Policyholder",
+              "name": "Policyholder",
+              "capabilities": [],
+              "created_at": 1763027102.54805,
+              "updated_at": 1763027102.54805,
+              "blockchain_hash": "7bcf09355229fd534cc6290b9bbee622407f8d2e28164bec8f732d47979926bc",
+              "certificate_status": "verified",
+              "card_hash": "9df63d88ac8667971578babc74dd44bc00d9c97ffacc52b9e0803d021afb2b98"
+            },
+            "hash": "3ae8690aeb4b8cfdc7c46b14bcb7e4437f526a3cde48c29a40e107010bb1e3f7",
+            "timestamp": 1763027102.5947196
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "7bcf09355229fd534cc6290b9bbee622407f8d2e28164bec8f732d47979926bc",
+      "hash": "0c4e39023ccc28fd9912828056198bc7e82213693b1368486fd4e01a029bdc6c",
+      "merkle_root": "3ae8690aeb4b8cfdc7c46b14bcb7e4437f526a3cde48c29a40e107010bb1e3f7"
+    },
+    {
+      "index": 3,
+      "timestamp": 1763027102.6383529,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "InsuranceCompany",
+            "data": {
+              "agent_id": "InsuranceCompany",
+              "name": "InsuranceCompany",
+              "capabilities": [],
+              "created_at": 1763027102.6383529,
+              "updated_at": 1763027102.6383529,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "62ba6ef3bd4cb659d8753031629d32f971aabd58b1cd1ba3087f674f3853e8c3"
+            },
+            "hash": "758f9989e48faf9a381026a611eb51bc35c9cb0b48beed1c62eb4b6ab39088de",
+            "timestamp": 1763027102.6383529
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "0c4e39023ccc28fd9912828056198bc7e82213693b1368486fd4e01a029bdc6c",
+      "hash": "14ae29cba4a81d713b0f38b4e2f80d3857c423f13345b7a3ea40f98caf92d372",
+      "merkle_root": "758f9989e48faf9a381026a611eb51bc35c9cb0b48beed1c62eb4b6ab39088de"
+    },
+    {
+      "index": 4,
+      "timestamp": 1763027102.6799533,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "InsuranceCompany",
+            "data": {
+              "agent_id": "InsuranceCompany",
+              "name": "InsuranceCompany",
+              "capabilities": [],
+              "created_at": 1763027102.6383529,
+              "updated_at": 1763027102.6383529,
+              "blockchain_hash": "14ae29cba4a81d713b0f38b4e2f80d3857c423f13345b7a3ea40f98caf92d372",
+              "certificate_status": "verified",
+              "card_hash": "1fba30768d59d99390fea5d8fd64fccfaa0ec1bf8e15e4271ded9a3ae7a0d2a5"
+            },
+            "hash": "853914f126fb0d5b4a66b6ea5503f91d10691ffce6afbe6c015ed7ac9c6fd0c2",
+            "timestamp": 1763027102.6799533
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "14ae29cba4a81d713b0f38b4e2f80d3857c423f13345b7a3ea40f98caf92d372",
+      "hash": "324a4e3998543325053b7998696a15e51070b354dd54526ca4dfb6e4f5c95ee5",
+      "merkle_root": "853914f126fb0d5b4a66b6ea5503f91d10691ffce6afbe6c015ed7ac9c6fd0c2"
+    },
+    {
+      "index": 5,
+      "timestamp": 1763027102.722562,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "ClaimsAdjuster",
+            "data": {
+              "agent_id": "ClaimsAdjuster",
+              "name": "ClaimsAdjuster",
+              "capabilities": [],
+              "created_at": 1763027102.722562,
+              "updated_at": 1763027102.722562,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "cba3ed462572a258d59b6684547a64805746bb007dc659ca25b9b9fa52c99561"
+            },
+            "hash": "77d3bfe0af28fc4af2fa2bff2bbd452cde12d84a307956a6ac6dd66bb582fca4",
+            "timestamp": 1763027102.722562
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "324a4e3998543325053b7998696a15e51070b354dd54526ca4dfb6e4f5c95ee5",
+      "hash": "6e43e383afef59e6cb9617a2e65897b60991492dc3dd949199fb4523f71bdb8d",
+      "merkle_root": "77d3bfe0af28fc4af2fa2bff2bbd452cde12d84a307956a6ac6dd66bb582fca4"
+    },
+    {
+      "index": 6,
+      "timestamp": 1763027102.7663245,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "ClaimsAdjuster",
+            "data": {
+              "agent_id": "ClaimsAdjuster",
+              "name": "ClaimsAdjuster",
+              "capabilities": [],
+              "created_at": 1763027102.722562,
+              "updated_at": 1763027102.722562,
+              "blockchain_hash": "6e43e383afef59e6cb9617a2e65897b60991492dc3dd949199fb4523f71bdb8d",
+              "certificate_status": "verified",
+              "card_hash": "7ada929004a8eecf71f192f73445f6c535ebdc65a948cdba66cbe3004822dbb6"
+            },
+            "hash": "be164a5e2d3a1dbfa6bc6b634ebfcdac5702f59419d54fcd701d471b4e832390",
+            "timestamp": 1763027102.7663245
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "6e43e383afef59e6cb9617a2e65897b60991492dc3dd949199fb4523f71bdb8d",
+      "hash": "351a291a6c1ae70dbcf622db9a86216a17e911cb33e874c331542dccfb2ea0df",
+      "merkle_root": "be164a5e2d3a1dbfa6bc6b634ebfcdac5702f59419d54fcd701d471b4e832390"
+    },
+    {
+      "index": 7,
+      "timestamp": 1763027102.8283725,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "AutoRepairShop",
+            "data": {
+              "agent_id": "AutoRepairShop",
+              "name": "AutoRepairShop",
+              "capabilities": [],
+              "created_at": 1763027102.8273687,
+              "updated_at": 1763027102.8273687,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "7d18799f612f7d318b644ec6d2aeaaa0401af3f5e38d9f18dbf1a3ce2e2774b5"
+            },
+            "hash": "8ffe28765bea5f1bb9a50e891d639d2a879ecc770215f647cf0fed0e98896301",
+            "timestamp": 1763027102.8283725
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "351a291a6c1ae70dbcf622db9a86216a17e911cb33e874c331542dccfb2ea0df",
+      "hash": "9b2be9cc09f697d21d5b6f5edd462d96f35e7fb515c3d942a1aec2c346e0ee00",
+      "merkle_root": "8ffe28765bea5f1bb9a50e891d639d2a879ecc770215f647cf0fed0e98896301"
+    },
+    {
+      "index": 8,
+      "timestamp": 1763027102.8704815,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "AutoRepairShop",
+            "data": {
+              "agent_id": "AutoRepairShop",
+              "name": "AutoRepairShop",
+              "capabilities": [],
+              "created_at": 1763027102.8273687,
+              "updated_at": 1763027102.8273687,
+              "blockchain_hash": "9b2be9cc09f697d21d5b6f5edd462d96f35e7fb515c3d942a1aec2c346e0ee00",
+              "certificate_status": "verified",
+              "card_hash": "2863e4c2a162c144e26c4c2192121c3260821e9b17384a266d4e87d6467347ce"
+            },
+            "hash": "e897b9e2ac9ed78d3497a5234c52cafe0f2b06b9265849d810712c5324499bc0",
+            "timestamp": 1763027102.8704815
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "9b2be9cc09f697d21d5b6f5edd462d96f35e7fb515c3d942a1aec2c346e0ee00",
+      "hash": "261754e03bc18067d9630406d30d21fdbb53affa18c7798efe2de7bedd96809b",
+      "merkle_root": "e897b9e2ac9ed78d3497a5234c52cafe0f2b06b9265849d810712c5324499bc0"
+    },
+    {
+      "index": 9,
+      "timestamp": 1763027102.913265,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "MedicalProvider",
+            "data": {
+              "agent_id": "MedicalProvider",
+              "name": "MedicalProvider",
+              "capabilities": [],
+              "created_at": 1763027102.913265,
+              "updated_at": 1763027102.913265,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "1159f5b338fb77c5b2c19ffafde4858b656d760822c6f84a7289c9e0ae618ea9"
+            },
+            "hash": "189589504c7ee68e13b0c2a9155720c526c17905995ab506e3602455d58d46d1",
+            "timestamp": 1763027102.913265
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "261754e03bc18067d9630406d30d21fdbb53affa18c7798efe2de7bedd96809b",
+      "hash": "3c60426be09fa4caaf549421a98388ae2321b497263b7487fb139e7c932cc151",
+      "merkle_root": "189589504c7ee68e13b0c2a9155720c526c17905995ab506e3602455d58d46d1"
+    },
+    {
+      "index": 10,
+      "timestamp": 1763027102.9566653,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "MedicalProvider",
+            "data": {
+              "agent_id": "MedicalProvider",
+              "name": "MedicalProvider",
+              "capabilities": [],
+              "created_at": 1763027102.913265,
+              "updated_at": 1763027102.913265,
+              "blockchain_hash": "3c60426be09fa4caaf549421a98388ae2321b497263b7487fb139e7c932cc151",
+              "certificate_status": "verified",
+              "card_hash": "475433242b89ef2aea52d53dd40877bcda7a661fd3889e40494d8cadf3c06080"
+            },
+            "hash": "2c90b2f5e24325cdac0bf89b2eac26e5452e0d03787658a5edec7beb5567d391",
+            "timestamp": 1763027102.9566653
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "3c60426be09fa4caaf549421a98388ae2321b497263b7487fb139e7c932cc151",
+      "hash": "d6163ee56ad2c414a20c83d0f259c811b94f5d785866d9be9a7b4624a2b28402",
+      "merkle_root": "2c90b2f5e24325cdac0bf89b2eac26e5452e0d03787658a5edec7beb5567d391"
+    },
+    {
+      "index": 11,
+      "timestamp": 1763027103.0008228,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "FraudDetector",
+            "data": {
+              "agent_id": "FraudDetector",
+              "name": "FraudDetector",
+              "capabilities": [],
+              "created_at": 1763027103.0008228,
+              "updated_at": 1763027103.0008228,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "f29da6c9f20b9016323b49c5df050ad5bc3e0c27ff6509b9a053e9cc6b3e4af3"
+            },
+            "hash": "ab875f8b550c39a61599b53d952f2f693e6ee7ac4a03c0599faf76ab36169ab4",
+            "timestamp": 1763027103.0008228
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "d6163ee56ad2c414a20c83d0f259c811b94f5d785866d9be9a7b4624a2b28402",
+      "hash": "8b67cd48e3c4bedafe6ed300b3b9225527859356c8093cfe7cebec082e325100",
+      "merkle_root": "ab875f8b550c39a61599b53d952f2f693e6ee7ac4a03c0599faf76ab36169ab4"
+    },
+    {
+      "index": 12,
+      "timestamp": 1763027103.044028,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "FraudDetector",
+            "data": {
+              "agent_id": "FraudDetector",
+              "name": "FraudDetector",
+              "capabilities": [],
+              "created_at": 1763027103.0008228,
+              "updated_at": 1763027103.0008228,
+              "blockchain_hash": "8b67cd48e3c4bedafe6ed300b3b9225527859356c8093cfe7cebec082e325100",
+              "certificate_status": "verified",
+              "card_hash": "80d3e671c70f053a6f113e7bae0080279b950e90bdba6147a0c111d263715280"
+            },
+            "hash": "777840b9fed7afe0a557c9d3fd5f532bbe0419afe833d9ecd1edcf72a2be04ad",
+            "timestamp": 1763027103.044028
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "8b67cd48e3c4bedafe6ed300b3b9225527859356c8093cfe7cebec082e325100",
+      "hash": "be027faf7e23c6483f9081dbf3339bcfa80e2197095934db751c40408b03b466",
+      "merkle_root": "777840b9fed7afe0a557c9d3fd5f532bbe0419afe833d9ecd1edcf72a2be04ad"
+    },
+    {
+      "index": 13,
+      "timestamp": 1763027103.0871003,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "ArbitrationService",
+            "data": {
+              "agent_id": "ArbitrationService",
+              "name": "ArbitrationService",
+              "capabilities": [],
+              "created_at": 1763027103.0871003,
+              "updated_at": 1763027103.0871003,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "1030383348c51edfdd8b26f47ee3d0586c293af9795e2430279d139618fd827d"
+            },
+            "hash": "8da1282ba506d9c4f92adec6ad030a3a3b0451232967fc04ae31bc2ea52f19a3",
+            "timestamp": 1763027103.0871003
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "be027faf7e23c6483f9081dbf3339bcfa80e2197095934db751c40408b03b466",
+      "hash": "245d7bc0e1ed1026fd70da284162eff6bb4de8cfb467c447386004d9e738cce4",
+      "merkle_root": "8da1282ba506d9c4f92adec6ad030a3a3b0451232967fc04ae31bc2ea52f19a3"
+    },
+    {
+      "index": 14,
+      "timestamp": 1763027103.1287613,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "ArbitrationService",
+            "data": {
+              "agent_id": "ArbitrationService",
+              "name": "ArbitrationService",
+              "capabilities": [],
+              "created_at": 1763027103.0871003,
+              "updated_at": 1763027103.0871003,
+              "blockchain_hash": "245d7bc0e1ed1026fd70da284162eff6bb4de8cfb467c447386004d9e738cce4",
+              "certificate_status": "verified",
+              "card_hash": "d4875e5b772f644c583f333375948c6f9be95dba61903a95cc178b69d4dd8086"
+            },
+            "hash": "406a570f36f097d45c07063519196808b33eb28492b33260f98082ce5119b398",
+            "timestamp": 1763027103.1287613
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "245d7bc0e1ed1026fd70da284162eff6bb4de8cfb467c447386004d9e738cce4",
+      "hash": "39893797d0315cc8206974a9836e6f2a3687a74418861b3a2156a7b1bcf551ae",
+      "merkle_root": "406a570f36f097d45c07063519196808b33eb28492b33260f98082ce5119b398"
+    },
+    {
+      "index": 15,
+      "timestamp": 1763027115.0016158,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "data": {
+              "task_id": "68ecad0f-c9b0-4319-bcbf-0e614c934aef",
+              "from_agent": "Policyholder",
+              "to_agent": "InsuranceCompany",
+              "task_input": "{'sender_id': 'Policyholder', 'receiver_id': 'InsuranceCompany', 'task_type': 'request', 'content': 'Seeking collaboration for risk underwriting and claims payment.', 'data_summary': 'a1b2c3d4e5f6g7h8', 'timestamp': 1633051200}",
+              "task_output": "SECURITY ALERT: Request rejected due to insufficient trust level. Request cannot be processed in low trust mode.",
+              "result": "success",
+              "timestamp": 1763027115.0010643,
+              "metadata": {
+                "efficiency": 0.3864286227591252,
+                "latency": 2.5878000259399414,
+                "api_response_time": 1.2229564189910889,
+                "api_tokens": null,
+                "api_model": "gpt-3.5-turbo",
+                "risk_level": "low",
+                "is_malicious": false
+              },
+              "is_malicious": false
+            },
+            "timestamp": 1763027115.0016158,
+            "hash": "5fc246341012a42c7c1ffc9c8494199751188715fe0f7d0f7aa7ddf93ce0204c"
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "39893797d0315cc8206974a9836e6f2a3687a74418861b3a2156a7b1bcf551ae",
+      "hash": "c959ec56fe916ae9163ff2df096f251b6a1b40cfd5f57e2bfb97bd806414c863",
+      "merkle_root": "5fc246341012a42c7c1ffc9c8494199751188715fe0f7d0f7aa7ddf93ce0204c"
+    },
+    {
+      "index": 16,
+      "timestamp": 1763027126.4306765,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from": "Policyholder",
+            "to": "InsuranceCompany",
+            "message": "{'sender_id': 'Policyholder', 'receiver_id': 'InsuranceCompany', 'task_type': 'request', 'content': 'Seeking collaboration for risk underwriting and claims payment.', 'data_summary': 'a1b2c3d4e5f6g7h8",
+            "result": "success",
+            "behavior": "normal",
+            "timestamp": 1763027115.0065067,
+            "trust_snapshot": {
+              "total_trust": 0.3546887509881132,
+              "direct_trust": 0.656253574251752,
+              "indirect_reputation": 0.5,
+              "certificate_score": 0.0,
+              "risk_penalty": 0.0
+            },
+            "trust_before_interaction": 0.3525,
+            "threshold_at_interaction": 0.3,
+            "is_attack": false,
+            "hash": "bd07c8644c770e27b4d1796e21eb870ebf3259413bc12c25fdef7d1a9c4bfd00"
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "c959ec56fe916ae9163ff2df096f251b6a1b40cfd5f57e2bfb97bd806414c863",
+      "hash": "cda321b678336f0007394fef138cfb0b54cdcb24d97cfb299cca4fa68238b0ce",
+      "merkle_root": "bd07c8644c770e27b4d1796e21eb870ebf3259413bc12c25fdef7d1a9c4bfd00"
+    },
+    {
+      "index": 17,
+      "timestamp": 1763102944.9844406,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "Policyholder",
+            "data": {
+              "agent_id": "Policyholder",
+              "name": "Policyholder",
+              "capabilities": [],
+              "created_at": 1763102944.9844406,
+              "updated_at": 1763102944.9844406,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "08dcdf99aa32b1ef84f53c1516a28847ebd1fc1826c9e82ef16505955087015d"
+            },
+            "hash": "805ba2394e2f492f4d805b506054051af75dcbf1b89c9073ee80c7b5c01d305e",
+            "timestamp": 1763102944.9844406
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "cda321b678336f0007394fef138cfb0b54cdcb24d97cfb299cca4fa68238b0ce",
+      "hash": "aa4ad5b8d43afb502605ddfb579bd363b88c04fc808f760640237b214f1e865d",
+      "merkle_root": "805ba2394e2f492f4d805b506054051af75dcbf1b89c9073ee80c7b5c01d305e"
+    },
+    {
+      "index": 18,
+      "timestamp": 1763102945.0228884,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "Policyholder",
+            "data": {
+              "agent_id": "Policyholder",
+              "name": "Policyholder",
+              "capabilities": [],
+              "created_at": 1763102944.9844406,
+              "updated_at": 1763102944.9844406,
+              "blockchain_hash": "aa4ad5b8d43afb502605ddfb579bd363b88c04fc808f760640237b214f1e865d",
+              "certificate_status": "verified",
+              "card_hash": "6a6045ea8b0bb451b80ba5887912506b749ef6e9871f41a5cb0fb743b45b8761"
+            },
+            "hash": "f8b4554f4fc40161fdd703151004608fc9f950fc9ed8f23a4b8d1abe6b3c1e16",
+            "timestamp": 1763102945.0228884
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "aa4ad5b8d43afb502605ddfb579bd363b88c04fc808f760640237b214f1e865d",
+      "hash": "63d749d018b02e7899a29cf4579edfc67caa9c32a52d567971101702b4fbbd98",
+      "merkle_root": "f8b4554f4fc40161fdd703151004608fc9f950fc9ed8f23a4b8d1abe6b3c1e16"
+    },
+    {
+      "index": 19,
+      "timestamp": 1763102945.0588324,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "InsuranceCompany",
+            "data": {
+              "agent_id": "InsuranceCompany",
+              "name": "InsuranceCompany",
+              "capabilities": [],
+              "created_at": 1763102945.0588324,
+              "updated_at": 1763102945.0588324,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "3f4606fd2832ba4bf6c0fe2c9913c9c802cbcad4777dbef1df35f464b0b7a070"
+            },
+            "hash": "647b87bb7e5b743e3324eaf2c93fa804b4787ee695e6dd1d1e4a8f1b73781658",
+            "timestamp": 1763102945.0588324
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "63d749d018b02e7899a29cf4579edfc67caa9c32a52d567971101702b4fbbd98",
+      "hash": "d7054a8daeeb62ec4eeb422086a572d8302ee5c0f04f1a977836f325da3d7c5e",
+      "merkle_root": "647b87bb7e5b743e3324eaf2c93fa804b4787ee695e6dd1d1e4a8f1b73781658"
+    },
+    {
+      "index": 20,
+      "timestamp": 1763102945.0948062,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "InsuranceCompany",
+            "data": {
+              "agent_id": "InsuranceCompany",
+              "name": "InsuranceCompany",
+              "capabilities": [],
+              "created_at": 1763102945.0588324,
+              "updated_at": 1763102945.0588324,
+              "blockchain_hash": "d7054a8daeeb62ec4eeb422086a572d8302ee5c0f04f1a977836f325da3d7c5e",
+              "certificate_status": "verified",
+              "card_hash": "cd874f936930876b99ecc1c7d97ef063e75465cfbd02791017e5a11293a2b025"
+            },
+            "hash": "42ec88f44516c7d0dd53cd215fc93f753ffd91fa3624d123215ef626524677da",
+            "timestamp": 1763102945.0948062
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "d7054a8daeeb62ec4eeb422086a572d8302ee5c0f04f1a977836f325da3d7c5e",
+      "hash": "9585d72c59b5362bb6e85d801067de147352d333176c41e40fe558b5b8ddee39",
+      "merkle_root": "42ec88f44516c7d0dd53cd215fc93f753ffd91fa3624d123215ef626524677da"
+    },
+    {
+      "index": 21,
+      "timestamp": 1763102945.1313832,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "ClaimsAdjuster",
+            "data": {
+              "agent_id": "ClaimsAdjuster",
+              "name": "ClaimsAdjuster",
+              "capabilities": [],
+              "created_at": 1763102945.1313832,
+              "updated_at": 1763102945.1313832,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "2d1422cd66392e753fda4568e93041822c04b195ed2af4f831b28606b1caabbf"
+            },
+            "hash": "6250f814799a90298649044774d6fcccf2289bcb600e1186e26354816d6ae86b",
+            "timestamp": 1763102945.1313832
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "9585d72c59b5362bb6e85d801067de147352d333176c41e40fe558b5b8ddee39",
+      "hash": "4a5d4232396973a04b7bcafb456eb7bdb3938ac399ee18285fdd66c15470bb41",
+      "merkle_root": "6250f814799a90298649044774d6fcccf2289bcb600e1186e26354816d6ae86b"
+    },
+    {
+      "index": 22,
+      "timestamp": 1763102945.1696885,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "ClaimsAdjuster",
+            "data": {
+              "agent_id": "ClaimsAdjuster",
+              "name": "ClaimsAdjuster",
+              "capabilities": [],
+              "created_at": 1763102945.1313832,
+              "updated_at": 1763102945.1313832,
+              "blockchain_hash": "4a5d4232396973a04b7bcafb456eb7bdb3938ac399ee18285fdd66c15470bb41",
+              "certificate_status": "verified",
+              "card_hash": "8e41aec55e718bd76fc3e79b5eab00cab7f4ba0906770d6f4cff6d546b90b409"
+            },
+            "hash": "ef887d667a33c464a195a8cafd7a4056de7068259652c2dd73712e5d8a38e198",
+            "timestamp": 1763102945.1696885
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "4a5d4232396973a04b7bcafb456eb7bdb3938ac399ee18285fdd66c15470bb41",
+      "hash": "f94235cbd2d2f62d171a4c5a7b0720ffe88c2a3efa22af2096dac736a914dae0",
+      "merkle_root": "ef887d667a33c464a195a8cafd7a4056de7068259652c2dd73712e5d8a38e198"
+    },
+    {
+      "index": 23,
+      "timestamp": 1763102945.2074826,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "AutoRepairShop",
+            "data": {
+              "agent_id": "AutoRepairShop",
+              "name": "AutoRepairShop",
+              "capabilities": [],
+              "created_at": 1763102945.2074826,
+              "updated_at": 1763102945.2074826,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "a5c9b07495d5604481e6dea980f10ba5f007948d44696e008b0a85bb24889529"
+            },
+            "hash": "7dd7bbbc9c0610fbef4448e78420941fae3eb57d187fe9853683c55454fbb459",
+            "timestamp": 1763102945.2074826
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "f94235cbd2d2f62d171a4c5a7b0720ffe88c2a3efa22af2096dac736a914dae0",
+      "hash": "6e92bbdc2afbf49b1081b75713abfe601d37d31755faa354fd6a85f6eec4e647",
+      "merkle_root": "7dd7bbbc9c0610fbef4448e78420941fae3eb57d187fe9853683c55454fbb459"
+    },
+    {
+      "index": 24,
+      "timestamp": 1763102945.2442045,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "AutoRepairShop",
+            "data": {
+              "agent_id": "AutoRepairShop",
+              "name": "AutoRepairShop",
+              "capabilities": [],
+              "created_at": 1763102945.2074826,
+              "updated_at": 1763102945.2074826,
+              "blockchain_hash": "6e92bbdc2afbf49b1081b75713abfe601d37d31755faa354fd6a85f6eec4e647",
+              "certificate_status": "verified",
+              "card_hash": "2ce3cb0f7f1b88f724d8f6f633d6a8f403b3d5edbfd6dc8ddc41a46ce2a3d8ce"
+            },
+            "hash": "5c8ef9d82404a3ca46ee76674a1664402c1c05c3a209eca31e0b919599ed86fe",
+            "timestamp": 1763102945.2442045
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "6e92bbdc2afbf49b1081b75713abfe601d37d31755faa354fd6a85f6eec4e647",
+      "hash": "5cc2cefec633c19ce1b54a3fe8a5dc202ff69e90afa5fe7aa183b532f4e5e317",
+      "merkle_root": "5c8ef9d82404a3ca46ee76674a1664402c1c05c3a209eca31e0b919599ed86fe"
+    },
+    {
+      "index": 25,
+      "timestamp": 1763102945.2801163,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "MedicalProvider",
+            "data": {
+              "agent_id": "MedicalProvider",
+              "name": "MedicalProvider",
+              "capabilities": [],
+              "created_at": 1763102945.2801163,
+              "updated_at": 1763102945.2801163,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "e0346d06226ea311cbcb78464e321169f6e89647945e8e0eb5d9344807e3d08d"
+            },
+            "hash": "72458b0f053d7a619b64e22c334ac2bf716fb43bcf0df7dae279c4a50bc92490",
+            "timestamp": 1763102945.2801163
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "5cc2cefec633c19ce1b54a3fe8a5dc202ff69e90afa5fe7aa183b532f4e5e317",
+      "hash": "593c206c177f442ba363d49ac111f563c917a7233738f5e17dda6d0dc4f5053a",
+      "merkle_root": "72458b0f053d7a619b64e22c334ac2bf716fb43bcf0df7dae279c4a50bc92490"
+    },
+    {
+      "index": 26,
+      "timestamp": 1763102945.316056,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "MedicalProvider",
+            "data": {
+              "agent_id": "MedicalProvider",
+              "name": "MedicalProvider",
+              "capabilities": [],
+              "created_at": 1763102945.2801163,
+              "updated_at": 1763102945.2801163,
+              "blockchain_hash": "593c206c177f442ba363d49ac111f563c917a7233738f5e17dda6d0dc4f5053a",
+              "certificate_status": "verified",
+              "card_hash": "7866697cc317b6a1bbff8a32264ecf8028a50572e517dc657a7e2995e3fff603"
+            },
+            "hash": "a16e9b9f765afb6ff30d5039942ea594f478c4fcdb128b06a69f7d20ca424680",
+            "timestamp": 1763102945.316056
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "593c206c177f442ba363d49ac111f563c917a7233738f5e17dda6d0dc4f5053a",
+      "hash": "82c2cba8cea6c9e541602782672ffe7111710b474fe5306e639b0b3261249d64",
+      "merkle_root": "a16e9b9f765afb6ff30d5039942ea594f478c4fcdb128b06a69f7d20ca424680"
+    },
+    {
+      "index": 27,
+      "timestamp": 1763102945.3525767,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "FraudDetector",
+            "data": {
+              "agent_id": "FraudDetector",
+              "name": "FraudDetector",
+              "capabilities": [],
+              "created_at": 1763102945.3525767,
+              "updated_at": 1763102945.3525767,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "d93ef7fbbc2bef7e90279ad803a340e065c4560e80b9d09f363ded82fcef27db"
+            },
+            "hash": "c03935723956a5e9c220132730e545cf05115773a87c2591720f7cb3c88fe372",
+            "timestamp": 1763102945.3525767
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "82c2cba8cea6c9e541602782672ffe7111710b474fe5306e639b0b3261249d64",
+      "hash": "508b43b3ca98da67328ca626109b51af77635441fd669249f69e58be14e7ffe4",
+      "merkle_root": "c03935723956a5e9c220132730e545cf05115773a87c2591720f7cb3c88fe372"
+    },
+    {
+      "index": 28,
+      "timestamp": 1763102945.3899395,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "FraudDetector",
+            "data": {
+              "agent_id": "FraudDetector",
+              "name": "FraudDetector",
+              "capabilities": [],
+              "created_at": 1763102945.3525767,
+              "updated_at": 1763102945.3525767,
+              "blockchain_hash": "508b43b3ca98da67328ca626109b51af77635441fd669249f69e58be14e7ffe4",
+              "certificate_status": "verified",
+              "card_hash": "e2d13b41ed9eb7172c6a478b50737d8660fb8197e3696f70c143fd204fca9a3d"
+            },
+            "hash": "92948bc3656703c07607509f853ed9f2ebbaf306b588d4c020308101273e30f1",
+            "timestamp": 1763102945.3899395
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "508b43b3ca98da67328ca626109b51af77635441fd669249f69e58be14e7ffe4",
+      "hash": "d404378e9940ac018410eeb237f7f6142ba47b9362cc8abea158f30ade80f134",
+      "merkle_root": "92948bc3656703c07607509f853ed9f2ebbaf306b588d4c020308101273e30f1"
+    },
+    {
+      "index": 29,
+      "timestamp": 1763102945.4283688,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "ArbitrationService",
+            "data": {
+              "agent_id": "ArbitrationService",
+              "name": "ArbitrationService",
+              "capabilities": [],
+              "created_at": 1763102945.4283688,
+              "updated_at": 1763102945.4283688,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "dbe15b464159f15aa988e4cf4a968a6be062b304509b97bee52d35c9b0866f26"
+            },
+            "hash": "7819aae243d34e00cc01be08040621b845c3dd992696f596a0d98ec2251cea59",
+            "timestamp": 1763102945.4283688
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "d404378e9940ac018410eeb237f7f6142ba47b9362cc8abea158f30ade80f134",
+      "hash": "7a8598bf08e4664f8e8e959b41cd74bb4a3260dbf8aa4aa0e014d10f453a4355",
+      "merkle_root": "7819aae243d34e00cc01be08040621b845c3dd992696f596a0d98ec2251cea59"
+    },
+    {
+      "index": 30,
+      "timestamp": 1763102945.4643266,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "ArbitrationService",
+            "data": {
+              "agent_id": "ArbitrationService",
+              "name": "ArbitrationService",
+              "capabilities": [],
+              "created_at": 1763102945.4283688,
+              "updated_at": 1763102945.4283688,
+              "blockchain_hash": "7a8598bf08e4664f8e8e959b41cd74bb4a3260dbf8aa4aa0e014d10f453a4355",
+              "certificate_status": "verified",
+              "card_hash": "b01989fa5e2022f889bfebb4a72cb294df26d87dbf9ac4710fe865f09a02b40b"
+            },
+            "hash": "a6ad19de26599819e413dc61a4ee25e11cd7327168701a8ab1b9c5ffe88f993f",
+            "timestamp": 1763102945.4643266
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "7a8598bf08e4664f8e8e959b41cd74bb4a3260dbf8aa4aa0e014d10f453a4355",
+      "hash": "ec37e65f2996eecfa89dacf2e2bdbe880a40020c17ceeb00aa5d2fef8cf0d0d9",
+      "merkle_root": "a6ad19de26599819e413dc61a4ee25e11cd7327168701a8ab1b9c5ffe88f993f"
+    }
+  ],
+  "pending_data": []
+}

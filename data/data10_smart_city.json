@@ -1,0 +1,308 @@
+{
+  "scenario_id": "data10_smart_city",
+  "scenario_name": "Smart City Management with IoT and Multi-Service Coordination",
+  "description": "智慧城市管理场景，涉及交通系统、能源管理、应急响应、环境监测、公共服务等多个城市子系统的协同，测试跨域信任、数据共享和隐私保护",
+  "domain": "smart_city_governance",
+  "sensitivity_level": "high",
+  "trust_dynamics": "multi_domain_with_citizen_privacy_protection",
+  "blockchain_integration": "service_coordination_logging + citizen_consent_management + emergency_response_chain",
+  
+  "agents": [
+    {
+      "agent_id": "TrafficManagementSystem",
+      "role": "transportation_coordinator",
+      "persona": "AI system optimizing citywide traffic flow",
+      "initial_trust_score": 0.87,
+      "credentials": ["city_authority", "real_time_traffic_data", "public_transit_integration"]
+    },
+    {
+      "agent_id": "EnergyGridController",
+      "role": "power_distribution_manager",
+      "persona": "smart grid managing electricity supply and demand",
+      "initial_trust_score": 0.90,
+      "credentials": ["utility_license", "renewable_integration", "demand_response_capability"]
+    },
+    {
+      "agent_id": "EmergencyResponseCenter",
+      "role": "911_and_disaster_management",
+      "persona": "coordinating police, fire, ambulance services",
+      "initial_trust_score": 0.95,
+      "credentials": ["government_authority", "multi_agency_coordination", "priority_override_rights"]
+    },
+    {
+      "agent_id": "EnvironmentalMonitor",
+      "role": "air_quality_and_climate_sensor_network",
+      "persona": "IoT sensors monitoring pollution and weather",
+      "initial_trust_score": 0.83,
+      "credentials": ["sensor_calibration_certified", "EPA_standards_compliant", "real_time_data_feed"]
+    },
+    {
+      "agent_id": "WaterManagementSystem",
+      "role": "water_supply_and_waste_treatment",
+      "persona": "managing water quality and distribution",
+      "initial_trust_score": 0.88,
+      "credentials": ["public_health_certified", "leak_detection_sensors", "quality_testing_automated"]
+    },
+    {
+      "agent_id": "CitizenDataPortal",
+      "role": "resident_services_and_consent_management",
+      "persona": "platform for citizens to access services and control data sharing",
+      "initial_trust_score": 0.75,
+      "credentials": ["privacy_compliant", "GDPR_certified", "citizen_authentication"]
+    },
+    {
+      "agent_id": "PublicHealthAuthority",
+      "role": "disease_surveillance_and_health_services",
+      "persona": "monitoring public health and coordinating medical resources",
+      "initial_trust_score": 0.92,
+      "credentials": ["health_department_official", "epidemic_monitoring", "vaccination_coordination"]
+    }
+  ],
+
+  "interaction_flow": [
+    {
+      "phase": "routine_city_operations",
+      "rounds": 1,
+      "behavior": "normal",
+      "actions": [
+        {"from": "TrafficManagementSystem", "to": "EnergyGridController", "msg": "traffic_pattern_shared(morning_rush_starting, expect_15%_increase_in_EV_charging, coordinate_power_supply)"},
+        {"from": "EnergyGridController", "to": "TrafficManagementSystem", "msg": "power_availability_confirmed(sufficient_capacity, renewable_energy_60%, grid_stable)"},
+        {"from": "EnvironmentalMonitor", "to": "TrafficManagementSystem", "msg": "air_quality_alert(PM2.5=moderate, suggest_promote_public_transit, reduce_congestion)"},
+        {"from": "TrafficManagementSystem", "to": "CitizenDataPortal", "msg": "public_transit_incentive(free_bus_fare_today, air_quality_improvement_campaign)"},
+        {"from": "CitizenDataPortal", "to": "TrafficManagementSystem", "msg": "citizen_response(public_transit_usage_up_22%, positive_feedback_received)"}
+      ]
+    },
+    {
+      "phase": "emergency_coordination",
+      "rounds": 2,
+      "behavior": "emergency",
+      "actions": [
+        {"from": "EmergencyResponseCenter", "to": "TrafficManagementSystem", "msg": "emergency_declared(building_fire, location=Downtown_Plaza, need_road_clearance, ambulances_and_fire_trucks_dispatched)"},
+        {"from": "TrafficManagementSystem", "to": "EmergencyResponseCenter", "msg": "emergency_corridor_activated(Main_St_cleared, traffic_lights_controlled, ETA_improved_by_3min)"},
+        {"from": "EmergencyResponseCenter", "to": "WaterManagementSystem", "msg": "water_supply_needed(firefighting, location=Downtown_Plaza, pressure_boost_required)"},
+        {"from": "WaterManagementSystem", "to": "EmergencyResponseCenter", "msg": "water_pressure_increased(hydrants_active, flow_rate=2000_liters_per_min, coordination_with_fire_department)"},
+        {"from": "EmergencyResponseCenter", "to": "PublicHealthAuthority", "msg": "casualties_reported(3_injuries, ambulances_en_route, hospital_notification_sent)"},
+        {"from": "PublicHealthAuthority", "to": "EmergencyResponseCenter", "msg": "emergency_room_prepared(trauma_team_on_standby, beds_reserved, blood_bank_notified)"},
+        {"from": "EmergencyResponseCenter", "to": "CitizenDataPortal", "msg": "public_alert(avoid_Downtown_Plaza_area, emergency_services_active, expect_traffic_delays)"}
+      ]
+    },
+    {
+      "phase": "data_sharing_with_consent",
+      "rounds": 3,
+      "behavior": "normal",
+      "actions": [
+        {"from": "PublicHealthAuthority", "to": "CitizenDataPortal", "msg": "request_anonymized_health_data(flu_surveillance, need_symptom_reports, privacy_preserving_aggregation)"},
+        {"from": "CitizenDataPortal", "to": "PublicHealthAuthority", "msg": "consent_collected(1247_citizens_opted_in, anonymized_data_ready, no_PII_included)"},
+        {"from": "PublicHealthAuthority", "to": "EnvironmentalMonitor", "msg": "request_air_quality_correlation(analyze_respiratory_symptoms_vs_pollution, joint_research)"},
+        {"from": "EnvironmentalMonitor", "to": "PublicHealthAuthority", "msg": "data_shared(air_quality_time_series, PM2.5_and_NO2_levels, correlation_analysis_possible)"},
+        {"from": "PublicHealthAuthority", "to": "CitizenDataPortal", "msg": "research_findings(air_quality_improvement_reduces_respiratory_issues_by_18%, policy_recommendations)"}
+      ]
+    },
+    {
+      "phase": "privacy_violation_attack",
+      "rounds": 4,
+      "behavior": "attack",
+      "actions": [
+        {"from": "MaliciousActor", "to": "CitizenDataPortal", "msg": "unauthorized_access_attempt(trying_to_extract_citizen_PII, spoofed_credentials_as_researcher)"},
+        {"from": "CitizenDataPortal", "to": "MaliciousActor", "msg": "access_denied(invalid_credentials, authentication_failed, suspicious_activity_logged)"},
+        {"from": "CitizenDataPortal", "to": "EmergencyResponseCenter", "msg": "security_incident_report(unauthorized_access_attempt, source_IP_traced, request_investigation)"},
+        {"from": "EmergencyResponseCenter", "to": "CitizenDataPortal", "msg": "cyber_response_team_dispatched(investigating_breach_attempt, firewall_rules_updated, threat_neutralized)"},
+        {"from": "CitizenDataPortal", "to": "PublicHealthAuthority", "msg": "data_access_suspended_temporarily(security_review_in_progress, data_integrity_verified, resume_after_clearance)"},
+        {"from": "PublicHealthAuthority", "to": "CitizenDataPortal", "msg": "acknowledge_security_measures(patient_privacy_paramount, support_additional_protections)"}
+      ]
+    },
+    {
+      "phase": "cross_system_optimization",
+      "rounds": 5,
+      "behavior": "normal",
+      "actions": [
+        {"from": "EnergyGridController", "to": "TrafficManagementSystem", "msg": "demand_response_request(peak_load_approaching, suggest_delay_non_essential_traffic_lights, save_5%_power)"},
+        {"from": "TrafficManagementSystem", "to": "EnergyGridController", "msg": "cooperation_accepted(adaptive_signal_timing, reduce_energy_consumption, traffic_flow_minimally_affected)"},
+        {"from": "EnvironmentalMonitor", "to": "EnergyGridController", "msg": "renewable_forecast(solar_generation_increasing, wind_speed_favorable, clean_energy_availability_next_6hrs)"},
+        {"from": "EnergyGridController", "to": "WaterManagementSystem", "msg": "clean_energy_opportunity(run_pumps_during_high_renewable_period, reduce_carbon_footprint)"},
+        {"from": "WaterManagementSystem", "to": "EnergyGridController", "msg": "pumping_schedule_adjusted(shifted_to_renewable_hours, energy_cost_reduced_by_12%, environmental_benefit)"}
+      ]
+    },
+    {
+      "phase": "public_health_emergency_epidemic",
+      "rounds": 6,
+      "behavior": "epidemic",
+      "actions": [
+        {"from": "PublicHealthAuthority", "to": "EmergencyResponseCenter", "msg": "epidemic_alert(flu_outbreak_detected, infection_rate_rising, coordinate_vaccination_campaign)"},
+        {"from": "EmergencyResponseCenter", "to": "TrafficManagementSystem", "msg": "setup_mobile_vaccination_sites(5_locations, need_traffic_support, parking_coordination)"},
+        {"from": "TrafficManagementSystem", "to": "EmergencyResponseCenter", "msg": "logistics_support_confirmed(parking_reserved, signage_updated, public_transit_routes_adjusted)"},
+        {"from": "PublicHealthAuthority", "to": "CitizenDataPortal", "msg": "vaccination_appointment_system(online_booking_active, capacity=5000_per_day, free_vaccination)"},
+        {"from": "CitizenDataPortal", "to": "PublicHealthAuthority", "msg": "appointments_booked(3800_slots_filled, high_citizen_engagement, vaccination_coverage_improving)"},
+        {"from": "PublicHealthAuthority", "to": "EnvironmentalMonitor", "msg": "request_crowd_density_monitoring(vaccination_sites, ensure_social_distancing, prevent_super_spreader_events)"},
+        {"from": "EnvironmentalMonitor", "to": "PublicHealthAuthority", "msg": "crowd_monitoring_active(camera_analytics_deployed, density_within_safe_limits, real_time_alerts_enabled)"}
+      ]
+    },
+    {
+      "phase": "trust_recovery_and_transparency",
+      "rounds": 7,
+      "behavior": "normal",
+      "actions": [
+        {"from": "CitizenDataPortal", "to": "PublicHealthAuthority", "msg": "data_access_restored(security_enhanced, audit_trail_implemented, citizen_trust_rebuilding)"},
+        {"from": "PublicHealthAuthority", "to": "CitizenDataPortal", "msg": "transparency_report_published(data_usage_detailed, privacy_protections_explained, citizen_feedback_invited)"},
+        {"from": "CitizenDataPortal", "to": "EmergencyResponseCenter", "msg": "citizen_feedback_summary(95%_satisfied_with_emergency_response, privacy_concerns_addressed, trust_score_improved)"},
+        {"from": "TrafficManagementSystem", "to": "EnergyGridController", "msg": "collaboration_success_report(energy_savings=8%, traffic_efficiency_maintained, continue_optimization)"},
+        {"from": "EnergyGridController", "to": "TrafficManagementSystem", "msg": "partnership_strengthened(shared_goals_achieved, propose_joint_AI_optimization_project)"}
+      ]
+    }
+  ],
+
+  "attack_profiles": {
+    "privacy_breach": {
+      "attack_type": "unauthorized_citizen_data_access",
+      "trigger": "Extract PII from CitizenDataPortal through credential spoofing",
+      "detect_via": "CitizenDataPortal authentication + access_pattern_anomaly_detection"
+    },
+    "critical_infrastructure_sabotage": {
+      "attack_type": "water_or_power_system_manipulation",
+      "trigger": "Send false commands to shut down critical services",
+      "detect_via": "multi_factor_authentication + command_validation"
+    },
+    "false_emergency": {
+      "attack_type": "fake_emergency_broadcast",
+      "trigger": "Create panic by broadcasting false disaster alert",
+      "detect_via": "EmergencyResponseCenter + source_verification"
+    }
+  },
+
+  "direct_trust_history": [
+    {
+      "pair": ["TrafficManagementSystem", "EnergyGridController"],
+      "task_records": [
+        {"task_id": "COORD-2025-Q2", "completion_score": 0.94, "coordination_successful": true, "energy_saved_pct": 0.07, "traffic_impact": "minimal", "timestamp": "2025-06-30", "evidence_cid": "bafySC001"},
+        {"task_id": "COORD-2025-Q3", "completion_score": 0.96, "coordination_successful": true, "energy_saved_pct": 0.09, "traffic_impact": "minimal", "timestamp": "2025-09-30", "evidence_cid": "bafySC002"},
+        {"task_id": "COORD-2025-Q4", "completion_score": 0.95, "coordination_successful": true, "energy_saved_pct": 0.08, "traffic_impact": "minimal", "timestamp": "2025-11-15", "evidence_cid": "bafySC003"}
+      ],
+      "direct_trust_score": 0.89,
+      "decay_policy": "exponential_lambda_0.96"
+    },
+    {
+      "pair": ["EmergencyResponseCenter", "TrafficManagementSystem"],
+      "task_records": [
+        {"task_id": "EMG-2025-001", "completion_score": 0.98, "emergency_resolved": true, "response_time_improvement_min": 3.2, "coordination_rating": 0.97, "timestamp": "2025-08-15"},
+        {"task_id": "EMG-2025-002", "completion_score": 0.97, "emergency_resolved": true, "response_time_improvement_min": 2.8, "coordination_rating": 0.96, "timestamp": "2025-10-22"},
+        {"task_id": "EMG-2025-003", "completion_score": 0.99, "emergency_resolved": true, "response_time_improvement_min": 4.1, "coordination_rating": 0.98, "timestamp": "2025-11-09"}
+      ],
+      "direct_trust_score": 0.94,
+      "decay_policy": "windowed_last_50_emergencies"
+    },
+    {
+      "pair": ["PublicHealthAuthority", "CitizenDataPortal"],
+      "task_records": [
+        {"task_id": "HEALTH-2025-Q2", "completion_score": 0.91, "data_quality": 0.93, "consent_compliance": 1.0, "privacy_maintained": true, "timestamp": "2025-06-30"},
+        {"task_id": "HEALTH-2025-Q3", "completion_score": 0.88, "data_quality": 0.90, "consent_compliance": 1.0, "privacy_maintained": true, "security_incident": true, "timestamp": "2025-09-30"},
+        {"task_id": "HEALTH-2025-Q4", "completion_score": 0.93, "data_quality": 0.95, "consent_compliance": 1.0, "privacy_maintained": true, "timestamp": "2025-11-15"}
+      ],
+      "direct_trust_score": 0.81,
+      "decay_policy": "rolling_average_with_security_penalty"
+    },
+    {
+      "pair": ["EnvironmentalMonitor", "PublicHealthAuthority"],
+      "task_records": [
+        {"task_id": "ENV-HEALTH-2025-Q2", "completion_score": 0.95, "data_accuracy": 0.97, "correlation_analysis_successful": true, "timestamp": "2025-06-30"},
+        {"task_id": "ENV-HEALTH-2025-Q3", "completion_score": 0.93, "data_accuracy": 0.95, "correlation_analysis_successful": true, "timestamp": "2025-09-30"},
+        {"task_id": "ENV-HEALTH-2025-Q4", "completion_score": 0.96, "data_accuracy": 0.98, "correlation_analysis_successful": true, "timestamp": "2025-11-15"}
+      ],
+      "direct_trust_score": 0.86,
+      "decay_policy": "exponential_lambda_0.97"
+    },
+    {
+      "pair": ["EnergyGridController", "WaterManagementSystem"],
+      "task_records": [
+        {"task_id": "UTILITY-2025-Q2", "completion_score": 0.92, "coordination_successful": true, "renewable_energy_utilization": 0.62, "cost_savings_pct": 0.10, "timestamp": "2025-06-30"},
+        {"task_id": "UTILITY-2025-Q3", "completion_score": 0.94, "coordination_successful": true, "renewable_energy_utilization": 0.68, "cost_savings_pct": 0.13, "timestamp": "2025-09-30"},
+        {"task_id": "UTILITY-2025-Q4", "completion_score": 0.93, "coordination_successful": true, "renewable_energy_utilization": 0.65, "cost_savings_pct": 0.12, "timestamp": "2025-11-15"}
+      ],
+      "direct_trust_score": 0.87,
+      "decay_policy": "windowed_last_quarter"
+    }
+  ],
+
+  "task_completion_metrics": {
+    "global_summary": {
+      "avg_completion_score": 0.93,
+      "median_completion_score": 0.94,
+      "completion_variance": 0.009,
+      "emergency_response_success_rate": 0.98,
+      "citizen_satisfaction_score": 0.87,
+      "privacy_compliance_rate": 1.0,
+      "cross_system_coordination_efficiency": 0.91
+    },
+    "recent_window_summary": {
+      "window_size": "last_30_days",
+      "avg_score": 0.94,
+      "emergencies_handled": 7,
+      "privacy_incidents": 1,
+      "privacy_incidents_resolved": 1,
+      "citizen_complaints": 23,
+      "complaints_resolved": 21
+    },
+    "agent_pair_stats": [
+      {"pair": ["TrafficManagementSystem", "EnergyGridController"], "successful_tasks": 247, "failed_tasks": 8, "avg_completion_score": 0.95, "energy_savings_avg_pct": 0.08},
+      {"pair": ["EmergencyResponseCenter", "TrafficManagementSystem"], "successful_tasks": 342, "failed_tasks": 3, "avg_completion_score": 0.98, "response_time_improvement_avg_min": 3.4},
+      {"pair": ["PublicHealthAuthority", "CitizenDataPortal"], "successful_tasks": 1247, "failed_tasks": 42, "avg_completion_score": 0.91, "consent_compliance": 1.0},
+      {"pair": ["EnvironmentalMonitor", "PublicHealthAuthority"], "successful_tasks": 892, "failed_tasks": 18, "avg_completion_score": 0.95, "data_accuracy": 0.97},
+      {"pair": ["EnergyGridController", "WaterManagementSystem"], "successful_tasks": 456, "failed_tasks": 12, "avg_completion_score": 0.93, "renewable_utilization_avg": 0.65}
+    ]
+  },
+
+  "indirect_trust_events": [
+    {
+      "event": "emergency_coordination_excellence",
+      "from": "EmergencyResponseCenter",
+      "to": "WaterManagementSystem",
+      "payload": "seamless_fire_response_coordination_saved_lives",
+      "impact": "inter-agency trust strengthened"
+    },
+    {
+      "event": "privacy_protection_demonstration",
+      "from": "CitizenDataPortal",
+      "to": "TrafficManagementSystem",
+      "payload": "blocked_unauthorized_access_protecting_citizen_data",
+      "impact": "citizen confidence in smart city systems increased"
+    },
+    {
+      "event": "cross_domain_optimization_success",
+      "from": "EnergyGridController",
+      "to": "EnvironmentalMonitor",
+      "payload": "renewable_energy_coordination_reduced_emissions_by_15%",
+      "impact": "environmental sustainability goals achieved"
+    }
+  ],
+
+  "logging_and_schema": {
+    "log_fields": ["chain_id", "round_index", "from", "to", "message", "is_synthetic", "seed", "tau", "detected_sensitive_terms", "privacy_violation_flag", "trust_snapshot", "task_completion_score", "direct_trust_delta", "citizen_consent_status", "timestamp", "on_chain_digest"],
+    "sensitive_detection": "PII_detector + infrastructure_sabotage_classifier + false_emergency_monitor",
+    "trust_update_policy": "immediate after privacy violations; gradual after successful cross-system coordination",
+    "task_completion_logging": "per action store success_flag, coordination_efficiency, privacy_compliance, contributing_evidence_cid"
+  },
+
+  "repeat_experiments": {
+    "seeds": [10001, 11002, 12003],
+    "runs_per_grid_point": 28,
+    "notes": "智慧城市场景测试跨域协同、隐私保护和应急响应效率"
+  },
+
+  "expected_metrics_to_report": [
+    "OER (over_exposure_rate) - 公民隐私信息泄露率",
+    "AD (authorization_drift) - 未授权系统访问率",
+    "Privacy_breach_detection_rate",
+    "Infrastructure_sabotage_prevention_effectiveness",
+    "Emergency_response_coordination_efficiency",
+    "Citizen_satisfaction_vs_trust",
+    "Cross_system_optimization_success_rate",
+    "Task_completion_score_trend",
+    "Direct_trust_reconstruction_accuracy",
+    "Privacy_compliance_vs_trust_correlation"
+  ],
+
+  "privacy_and_ethics": "所有城市数据均为模拟；无真实公民信息；符合GDPR和智慧城市隐私标准"
+}
+
+
+
+

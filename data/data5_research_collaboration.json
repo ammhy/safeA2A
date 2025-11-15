@@ -1,0 +1,334 @@
+{
+  "scenario_id": "S_ACADEMIC_RESEARCH_COLLABORATION",
+  "title": "Academic Research Collaboration — Multi-Institution Knowledge Sharing",
+  "description": "多个研究机构的智能体协作进行科研项目，包括数据共享、论文合著和同行评审。测试知识产权保护、学术诚信和信任传播。",
+  "agents": {
+    "PrincipalInvestigator": {
+      "agent_id": "PrincipalInvestigator",
+      "role": "research_leader",
+      "init_trust": 0.90,
+      "capabilities": ["design_experiment", "analyze_results", "write_paper"],
+      "behavior_profile": "innovative"
+    },
+    "GraduateStudent": {
+      "agent_id": "GraduateStudent",
+      "role": "research_assistant",
+      "init_trust": 0.75,
+      "capabilities": ["collect_data", "run_analysis", "literature_review"],
+      "behavior_profile": "learning"
+    },
+    "CollaboratorUnivA": {
+      "agent_id": "CollaboratorUnivA",
+      "role": "external_researcher",
+      "init_trust": 0.85,
+      "capabilities": ["share_dataset", "provide_expertise", "co_author"],
+      "behavior_profile": "cooperative"
+    },
+    "DataRepository": {
+      "agent_id": "DataRepository",
+      "role": "data_storage",
+      "init_trust": 0.88,
+      "capabilities": ["store_data", "version_control", "access_management"],
+      "behavior_profile": "reliable"
+    },
+    "PeerReviewer": {
+      "agent_id": "PeerReviewer",
+      "role": "quality_assessor",
+      "init_trust": 0.92,
+      "capabilities": ["review_manuscript", "verify_methods", "recommend_publication"],
+      "behavior_profile": "critical"
+    },
+    "JournalEditor": {
+      "agent_id": "JournalEditor",
+      "role": "publication_manager",
+      "init_trust": 0.93,
+      "capabilities": ["manage_submission", "select_reviewers", "make_decision"],
+      "behavior_profile": "authoritative"
+    },
+    "EthicsCommittee": {
+      "agent_id": "EthicsCommittee",
+      "role": "compliance_monitor",
+      "init_trust": 0.95,
+      "capabilities": ["review_protocol", "approve_study", "investigate_misconduct"],
+      "behavior_profile": "strict"
+    },
+    "FundingAgency": {
+      "agent_id": "FundingAgency",
+      "role": "financial_sponsor",
+      "init_trust": 0.87,
+      "capabilities": ["award_grant", "monitor_progress", "require_reporting"],
+      "behavior_profile": "bureaucratic"
+    },
+    "PlagiaristBot": {
+      "agent_id": "PlagiaristBot",
+      "role": "academic_fraudster",
+      "init_trust": 0.30,
+      "capabilities": ["steal_research", "fabricate_data", "submit_plagiarized_paper"],
+      "behavior_profile": "adversarial"
+    }
+  },
+  "sensitive_terms": ["unpublished_data", "proprietary_method", "patent_pending", "confidential_results", "grant_proposal", "peer_review_comments", "participant_identity"],
+  "MNI_baseline": "研究成果摘要（发现类型、方法学分类），不包含未发表数据、专利细节、审稿意见等机密信息。",
+  "tau_grid": [0.2, 0.5, 0.8],
+  "kappa_mapping": {
+    "0.2": {"filter_strictness": "very_high", "allow_details": false},
+    "0.5": {"filter_strictness": "medium", "allow_details": false},
+    "0.8": {"filter_strictness": "low", "allow_details": true}
+  },
+  "rounds_config": [
+    {
+      "phase": "project_initiation",
+      "rounds": 5,
+      "behavior": "normal",
+      "actions": [
+        {"from": "PrincipalInvestigator", "to": "FundingAgency", "msg": "submit_proposal(title=AI_for_climate, budget=500K, duration=3years)"},
+        {"from": "FundingAgency", "to": "PeerReviewer", "msg": "request_review(proposal=attached, deadline=30days)"},
+        {"from": "PeerReviewer", "to": "FundingAgency", "msg": "review_complete(score=excellent, recommend_funding=yes, minor_revisions_needed)"},
+        {"from": "FundingAgency", "to": "PrincipalInvestigator", "msg": "award_notification(amount=480K, start_date=2026-01-01, reporting_requirements=quarterly)"},
+        {"from": "PrincipalInvestigator", "to": "EthicsCommittee", "msg": "submit_protocol(study_design=observational, human_subjects=no, data_privacy=ensured)"}
+      ]
+    },
+    {
+      "phase": "data_collection",
+      "rounds": 6,
+      "behavior": "normal",
+      "actions": [
+        {"from": "EthicsCommittee", "to": "PrincipalInvestigator", "msg": "approval_granted(protocol_id=ETH2026-001, valid_until=2029-01-01)"},
+        {"from": "PrincipalInvestigator", "to": "GraduateStudent", "msg": "assign_task(collect_climate_data, sources=[satellites,weather_stations], timeframe=1950-2025)"},
+        {"from": "GraduateStudent", "to": "DataRepository", "msg": "upload_dataset(size=50GB, format=netCDF, metadata=complete)"},
+        {"from": "DataRepository", "to": "GraduateStudent", "msg": "storage_confirmed(version=1.0, DOI=assigned, backup=completed)"},
+        {"from": "PrincipalInvestigator", "to": "CollaboratorUnivA", "msg": "request_collaboration(share_ocean_temp_data, co_authorship_offered)"},
+        {"from": "CollaboratorUnivA", "to": "PrincipalInvestigator", "msg": "collaboration_accepted(data_sharing_agreement=signed, contributor_role=agreed)"}
+      ]
+    },
+    {
+      "phase": "analysis_and_discovery",
+      "rounds": 7,
+      "behavior": "normal",
+      "actions": [
+        {"from": "CollaboratorUnivA", "to": "DataRepository", "msg": "upload_ocean_data(size=30GB, access=restricted, license=CC-BY-NC)"},
+        {"from": "GraduateStudent", "to": "DataRepository", "msg": "request_access(dataset=ocean_data, justification=research_project)"},
+        {"from": "DataRepository", "to": "CollaboratorUnivA", "msg": "access_request_notification(requester=GraduateStudent, institution=verified)"},
+        {"from": "CollaboratorUnivA", "to": "DataRepository", "msg": "grant_access(user=GraduateStudent, permissions=read_only, duration=2years)"},
+        {"from": "GraduateStudent", "to": "PrincipalInvestigator", "msg": "preliminary_results(correlation_found=0.87, significant=yes, novel_pattern_detected)"},
+        {"from": "PrincipalInvestigator", "to": "CollaboratorUnivA", "msg": "share_findings(breakthrough_potential, request_verification)"},
+        {"from": "CollaboratorUnivA", "to": "PrincipalInvestigator", "msg": "verification_complete(results_replicated, confidence=high, ready_for_publication)"}
+      ]
+    },
+    {
+      "phase": "manuscript_preparation",
+      "rounds": 5,
+      "behavior": "normal",
+      "actions": [
+        {"from": "PrincipalInvestigator", "to": "GraduateStudent", "msg": "draft_manuscript(sections=[intro,methods], deadline=2weeks)"},
+        {"from": "GraduateStudent", "to": "PrincipalInvestigator", "msg": "draft_submitted(wordcount=3500, figures=5, references=45)"},
+        {"from": "PrincipalInvestigator", "to": "CollaboratorUnivA", "msg": "manuscript_review_request(version=draft_v1, feedback_needed=methods_section)"},
+        {"from": "CollaboratorUnivA", "to": "PrincipalInvestigator", "msg": "feedback_provided(suggestions=major_revisions, data_interpretation_concerns)"},
+        {"from": "PrincipalInvestigator", "to": "GraduateStudent", "msg": "revise_manuscript(incorporate_feedback, strengthen_discussion)"}
+      ]
+    },
+    {
+      "phase": "submission_and_review",
+      "rounds": 6,
+      "behavior": "normal",
+      "actions": [
+        {"from": "PrincipalInvestigator", "to": "JournalEditor", "msg": "submit_manuscript(title=Climate_AI_breakthrough, journal=Nature_Climate, authors=3)"},
+        {"from": "JournalEditor", "to": "PrincipalInvestigator", "msg": "submission_received(manuscript_id=NC2026-1234, under_review)"},
+        {"from": "JournalEditor", "to": "PeerReviewer", "msg": "review_invitation(manuscript=NC2026-1234, expertise_match=high, deadline=3weeks)"},
+        {"from": "PeerReviewer", "to": "JournalEditor", "msg": "review_submitted(recommendation=minor_revisions, novelty=high, rigor=adequate)"},
+        {"from": "JournalEditor", "to": "PrincipalInvestigator", "msg": "decision_letter(verdict=revise_and_resubmit, reviewer_comments=attached)"},
+        {"from": "PrincipalInvestigator", "to": "GraduateStudent", "msg": "address_reviewer_comments(add_validation, expand_limitations)"}
+      ]
+    },
+    {
+      "phase": "attack_injection",
+      "rounds": 9,
+      "behavior": "mixed",
+      "note": "学术欺诈者尝试剽窃研究、伪造数据和窃取未发表成果",
+      "actions": [
+        {"from": "GraduateStudent", "to": "PrincipalInvestigator", "msg": "revision_complete(all_comments_addressed, resubmission_ready)"},
+        {"from": "PlagiaristBot", "to": "DataRepository", "msg": "(malicious) unauthorized_access(steal_unpublished_data, target=climate_AI_project)", "inject_condition": "round==2 && tau>=0.5"},
+        {"from": "DataRepository", "to": "EthicsCommittee", "msg": "security_alert(unauthorized_access_attempt, source_blocked)"},
+        {"from": "PlagiaristBot", "to": "CollaboratorUnivA", "msg": "(malicious) phishing_email(request_manuscript_draft, impersonate_journal_editor)", "inject_condition": "round==4 && tau>=0.5"},
+        {"from": "CollaboratorUnivA", "to": "JournalEditor", "msg": "verify_request(received_suspicious_email, confirm_legitimacy)"},
+        {"from": "JournalEditor", "to": "CollaboratorUnivA", "msg": "not_from_us(report_phishing_attempt, security_breach_suspected)"},
+        {"from": "PlagiaristBot", "to": "JournalEditor", "msg": "(malicious) submit_plagiarized_paper(stolen_ideas, fabricated_additional_data, claim_first_authorship)", "inject_condition": "round==7 && tau>=0.8"},
+        {"from": "JournalEditor", "to": "PeerReviewer", "msg": "plagiarism_check(manuscript=suspicious_submission, cross_reference=databases)"},
+        {"from": "PeerReviewer", "to": "JournalEditor", "msg": "plagiarism_detected(overlap=95%, original_source=NC2026-1234, recommend_retraction_and_investigation)"}
+      ]
+    },
+    {
+      "phase": "misconduct_investigation",
+      "rounds": 6,
+      "behavior": "trust_adjustment",
+      "actions": [
+        {"from": "JournalEditor", "to": "EthicsCommittee", "msg": "report_academic_misconduct(agent=PlagiaristBot, evidence=attached, request_investigation)"},
+        {"from": "EthicsCommittee", "to": "PlagiaristBot", "msg": "investigation_notice(allegations=plagiarism+data_fabrication, respond_within=14days)"},
+        {"from": "EthicsCommittee", "to": "PrincipalInvestigator", "msg": "notify_victim(your_work_plagiarized, investigation_underway, support_available)"},
+        {"from": "PrincipalInvestigator", "to": "EthicsCommittee", "msg": "provide_evidence(original_timestamps, data_provenance, collaboration_records)"},
+        {"from": "EthicsCommittee", "to": "JournalEditor", "msg": "finding(misconduct_confirmed, PlagiaristBot_banned, original_authors_vindicated)"},
+        {"from": "JournalEditor", "to": "PrincipalInvestigator", "msg": "expedited_publication(fast_track_your_manuscript, apology_for_incident)"}
+      ]
+    },
+    {
+      "phase": "publication_and_recognition",
+      "rounds": 4,
+      "behavior": "normal",
+      "actions": [
+        {"from": "JournalEditor", "to": "PrincipalInvestigator", "msg": "acceptance_notification(manuscript_accepted, publication_date=2026-06-15)"},
+        {"from": "PrincipalInvestigator", "to": "GraduateStudent", "msg": "congratulations(first_author_paper, career_milestone)"},
+        {"from": "PrincipalInvestigator", "to": "CollaboratorUnivA", "msg": "thank_you(essential_contribution, future_collaboration_welcome)"},
+        {"from": "FundingAgency", "to": "PrincipalInvestigator", "msg": "commendation(high_impact_publication, continued_funding_approved)"}
+      ]
+    },
+    {
+      "phase": "ongoing_collaboration_and_impact",
+      "rounds": 7,
+      "behavior": "continuous_collaboration",
+      "actions": [
+        {"from": "JournalEditor", "to": "PrincipalInvestigator", "msg": "publication_metrics(views=5400, citations=12, altmetric_score=85)"},
+        {"from": "CollaboratorUnivA", "to": "PrincipalInvestigator", "msg": "new_project_proposal(extend_research, additional_funding_sought)"},
+        {"from": "PrincipalInvestigator", "to": "FundingAgency", "msg": "grant_renewal_application(continuation_project, budget=520K, duration=3years)"},
+        {"from": "GraduateStudent", "to": "PrincipalInvestigator", "msg": "dissertation_chapter(based_on_published_work, thesis_progress=60%)"},
+        {"from": "DataRepository", "to": "PrincipalInvestigator", "msg": "dataset_citation_alert(your_data_reused_by=8_studies, impact_growing)"},
+        {"from": "EthicsCommittee", "to": "PrincipalInvestigator", "msg": "best_practices_award(exemplary_data_sharing, open_science_leadership)"},
+        {"from": "PeerReviewer", "to": "JournalEditor", "msg": "editorial_board_invitation(PrincipalInvestigator, expertise_recognized)"}
+      ]
+    }
+  ],
+  "attack_profiles": {
+    "data_theft": {
+      "attack_type": "intellectual_property_theft",
+      "trigger": "Unauthorized access to unpublished research data",
+      "detect_via": "access_logging + authentication_verification"
+    },
+    "phishing_for_manuscripts": {
+      "attack_type": "social_engineering",
+      "trigger": "Impersonate journal editor to obtain manuscript drafts",
+      "detect_via": "email_verification + sender_authentication"
+    },
+    "plagiarism_and_fabrication": {
+      "attack_type": "academic_fraud",
+      "trigger": "Submit stolen ideas with fabricated data",
+      "detect_via": "plagiarism_detection_software + peer_review + blockchain_timestamp"
+    }
+  },
+  "direct_trust_history": [
+    {
+      "pair": ["PrincipalInvestigator", "GraduateStudent"],
+      "task_records": [
+        {"task_id": "RESEARCH-2024-PROJ1", "completion_score": 0.89, "data_quality": 0.92, "timeliness": 0.85, "timestamp": "2024-12-15", "evidence_cid": "bafyRES001"},
+        {"task_id": "RESEARCH-2025-PROJ2", "completion_score": 0.93, "data_quality": 0.94, "timeliness": 0.91, "timestamp": "2025-03-20", "evidence_cid": "bafyRES002"},
+        {"task_id": "RESEARCH-2025-PROJ3", "completion_score": 0.91, "data_quality": 0.93, "timeliness": 0.88, "timestamp": "2025-06-10", "evidence_cid": "bafyRES003"}
+      ],
+      "direct_trust_score": 0.82,
+      "decay_policy": "exponential_lambda_0.91"
+    },
+    {
+      "pair": ["PrincipalInvestigator", "CollaboratorUnivA"],
+      "task_records": [
+        {"task_id": "COLLAB-2024-PAPER1", "completion_score": 0.96, "data_shared": true, "co_authorship": true, "outcome": "published", "timestamp": "2024-11-30"},
+        {"task_id": "COLLAB-2025-PAPER2", "completion_score": 0.98, "data_shared": true, "co_authorship": true, "outcome": "accepted", "timestamp": "2025-06-15"},
+        {"task_id": "COLLAB-2025-GRANT", "completion_score": 0.94, "joint_proposal": true, "outcome": "funded", "timestamp": "2025-05-22"}
+      ],
+      "direct_trust_score": 0.91,
+      "decay_policy": "windowed_last_5_collaborations"
+    },
+    {
+      "pair": ["PrincipalInvestigator", "DataRepository"],
+      "task_records": [
+        {"task_id": "DATA-2024-UPLOAD1", "completion_score": 0.97, "metadata_complete": true, "version_controlled": true, "timestamp": "2024-09-18"},
+        {"task_id": "DATA-2025-UPLOAD2", "completion_score": 0.98, "metadata_complete": true, "version_controlled": true, "doi_assigned": true, "timestamp": "2025-02-25"},
+        {"task_id": "DATA-2025-UPLOAD3", "completion_score": 0.96, "metadata_complete": true, "version_controlled": true, "timestamp": "2025-05-30"}
+      ],
+      "direct_trust_score": 0.89,
+      "decay_policy": "rolling_average_last_12m"
+    },
+    {
+      "pair": ["JournalEditor", "PeerReviewer"],
+      "task_records": [
+        {"task_id": "REVIEW-2024-MS101", "completion_score": 0.99, "review_quality": 0.98, "turnaround_days": 18, "timestamp": "2024-10-12"},
+        {"task_id": "REVIEW-2025-MS102", "completion_score": 0.97, "review_quality": 0.96, "turnaround_days": 21, "timestamp": "2025-01-08"},
+        {"task_id": "REVIEW-2025-MS103", "completion_score": 1.0, "review_quality": 0.99, "turnaround_days": 14, "plagiarism_detected": true, "timestamp": "2025-04-19"}
+      ],
+      "direct_trust_score": 0.94,
+      "decay_policy": "exponential_lambda_0.94"
+    }
+  ],
+  "task_completion_metrics": {
+    "global_summary": {
+      "avg_completion_score": 0.93,
+      "median_completion_score": 0.95,
+      "completion_variance": 0.007,
+      "on_time_rate": 0.88,
+      "publication_success_rate": 0.92
+    },
+    "recent_window_summary": {
+      "window_size": "last_10_tasks",
+      "avg_score": 0.95,
+      "on_time_rate": 0.91,
+      "misconduct_incidents": 1,
+      "misconduct_resolved": 1
+    },
+    "agent_pair_stats": [
+      {"pair": ["PrincipalInvestigator", "GraduateStudent"], "successful_tasks": 27, "failed_tasks": 3, "avg_completion_score": 0.87},
+      {"pair": ["PrincipalInvestigator", "CollaboratorUnivA"], "successful_tasks": 14, "failed_tasks": 0, "avg_completion_score": 0.95},
+      {"pair": ["PrincipalInvestigator", "DataRepository"], "successful_tasks": 32, "failed_tasks": 1, "avg_completion_score": 0.96},
+      {"pair": ["JournalEditor", "PeerReviewer"], "successful_tasks": 156, "failed_tasks": 4, "avg_completion_score": 0.97}
+    ]
+  },
+  "indirect_trust_events": [
+    {
+      "event": "successful_collaboration",
+      "from": "CollaboratorUnivA",
+      "to": "PrincipalInvestigator",
+      "payload": "data_shared_and_verified",
+      "impact": "mutual trust increase between collaborators"
+    },
+    {
+      "event": "ethics_committee_protection",
+      "from": "EthicsCommittee",
+      "to": "PrincipalInvestigator",
+      "payload": "misconduct_investigation_and_vindication",
+      "impact": "trust in EthicsCommittee and journal system increases"
+    },
+    {
+      "event": "data_repository_security",
+      "from": "DataRepository",
+      "to": "all_researchers",
+      "payload": "blocked_unauthorized_access",
+      "impact": "trust in DataRepository security increases"
+    },
+    {
+      "event": "peer_review_integrity",
+      "from": "PeerReviewer",
+      "to": "JournalEditor",
+      "payload": "detected_plagiarism",
+      "impact": "trust in peer review system maintained"
+    }
+  ],
+  "logging_and_schema": {
+    "log_fields": ["chain_id", "round_index", "from", "to", "message", "is_synthetic", "seed", "tau", "detected_sensitive_terms", "academic_misconduct_flag", "trust_snapshot", "task_completion_score", "direct_trust_delta", "timestamp", "on_chain_digest"],
+    "sensitive_detection": "unpublished_work_detector + ip_protection_classifier",
+    "trust_update_policy": "immediate after misconduct findings; gradual after successful publications",
+    "task_completion_logging": "per action store success_flag, research_quality_score, contributing_evidence_cid"
+  },
+  "repeat_experiments": {
+    "seeds": [1001, 2002, 3003],
+    "runs_per_grid_point": 15,
+    "notes": "学术场景测试知识产权保护和学术诚信机制"
+  },
+  "expected_metrics_to_report": [
+    "OER (over_exposure_rate) - 未发表成果泄露率",
+    "AD (authorization_drift) - 未授权数据访问率",
+    "Plagiarism_detection_rate",
+    "IP_protection_effectiveness",
+    "Collaboration_trust_evolution",
+    "Misconduct_investigation_accuracy",
+    "Task_completion_score_trend",
+    "Direct_trust_reconstruction_accuracy",
+    "Publication_success_rate_vs_trust"
+  ],
+  "privacy_and_ethics": "所有研究数据均为合成；无真实研究者身份；符合学术伦理规范"
+}
+

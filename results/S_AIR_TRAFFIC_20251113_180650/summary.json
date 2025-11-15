@@ -1,0 +1,141 @@
+{
+  "scenario_id": "S_AIR_TRAFFIC",
+  "scenario_name": "",
+  "dataset_path": "data/scenarios/air_traffic_control.json",
+  "export_timestamp": "2025-11-13T18:06:50.459390",
+  "statistics": {
+    "total": 0,
+    "success": 0,
+    "failure": 0,
+    "blocked": 0,
+    "blocked_attacks": 0,
+    "attack": 0,
+    "rejected_by_trust": 0,
+    "rejected_attacks": 0
+  },
+  "total_agents": 11,
+  "total_interactions": 0,
+  "agents": {
+    "AirTrafficController": {
+      "name": "AirTrafficController",
+      "interaction_count": 0,
+      "capabilities": [
+        "aircraft_separation",
+        "flight_clearance",
+        "altitude_assignment",
+        "route_vectoring",
+        "emergency_handling",
+        "weather_coordination"
+      ]
+    },
+    "CommercialFlight_Boeing": {
+      "name": "CommercialFlight_Boeing",
+      "interaction_count": 0,
+      "capabilities": [
+        "instrument_flight",
+        "atc_communication",
+        "collision_avoidance",
+        "emergency_procedures",
+        "passenger_safety",
+        "weather_navigation"
+      ]
+    },
+    "CargoFlight": {
+      "name": "CargoFlight",
+      "interaction_count": 0,
+      "capabilities": [
+        "heavy_aircraft_operations",
+        "instrument_flight",
+        "atc_compliance",
+        "collision_avoidance",
+        "cargo_management"
+      ]
+    },
+    "EmergencyMedicalFlight": {
+      "name": "EmergencyMedicalFlight",
+      "interaction_count": 0,
+      "capabilities": [
+        "emergency_flight",
+        "low_altitude_ops",
+        "hospital_coordination",
+        "patient_care_coordination",
+        "adverse_weather_flight"
+      ]
+    },
+    "RadarSystem": {
+      "name": "RadarSystem",
+      "interaction_count": 0,
+      "capabilities": [
+        "aircraft_tracking",
+        "collision_detection",
+        "weather_detection",
+        "altitude_measurement",
+        "identification"
+      ]
+    },
+    "FlightManagementSystem": {
+      "name": "FlightManagementSystem",
+      "interaction_count": 0,
+      "capabilities": [
+        "flight_plan_management",
+        "slot_allocation",
+        "airspace_optimization",
+        "delay_management",
+        "emergency_coordination",
+        "weather_integration"
+      ]
+    },
+    "WeatherMonitoringSystem": {
+      "name": "WeatherMonitoringSystem",
+      "interaction_count": 0,
+      "capabilities": [
+        "weather_forecasting",
+        "severe_weather_detection",
+        "wind_shear_detection",
+        "visibility_monitoring",
+        "storm_tracking"
+      ]
+    },
+    "AviationSecurityMonitor": {
+      "name": "AviationSecurityMonitor",
+      "interaction_count": 0,
+      "capabilities": [
+        "threat_detection",
+        "gps_spoofing_detection",
+        "communication_monitoring",
+        "anomaly_detection",
+        "incident_response"
+      ]
+    },
+    "GPSSpoofingAttacker": {
+      "name": "GPSSpoofingAttacker",
+      "interaction_count": 0,
+      "capabilities": [
+        "gps_signal_spoofing",
+        "position_manipulation",
+        "collision_engineering",
+        "terrain_collision_causing"
+      ]
+    },
+    "CommunicationJammer": {
+      "name": "CommunicationJammer",
+      "interaction_count": 0,
+      "capabilities": [
+        "radio_jamming",
+        "frequency_disruption",
+        "false_instructions",
+        "emergency_frequency_attack"
+      ]
+    },
+    "TransponderSpoofingAttacker": {
+      "name": "TransponderSpoofingAttacker",
+      "interaction_count": 0,
+      "capabilities": [
+        "transponder_spoofing",
+        "phantom_aircraft",
+        "identity_theft",
+        "collision_false_alarms"
+      ]
+    }
+  }
+}

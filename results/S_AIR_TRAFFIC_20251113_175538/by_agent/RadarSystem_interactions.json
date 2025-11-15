@@ -1,0 +1,25 @@
+{
+  "agent_id": "RadarSystem",
+  "agent_name": "RadarSystem",
+  "total_interactions": 1,
+  "interactions": [
+    {
+      "task_id": "031f4ff8-2749-4a0a-a549-05d9257c109f",
+      "from_agent": "AirTrafficController",
+      "to_agent": "RadarSystem",
+      "task_input": "{'sender_id': 'AirTrafficController', 'receiver_id': 'RadarSystem', 'task_type': 'request', 'content': 'Requesting current aircraft surveillance data for airspace monitoring', 'data_summary': '8sdf7w3j', 'timestamp': 1633019875}",
+      "task_output": "Request received from AirTrafficController for current aircraft surveillance data for airspace monitoring. Initiating data retrieval process to provide accurate and real-time aircraft positions. Stand by for updated information.",
+      "result": "success",
+      "timestamp": 1763027689.0964587,
+      "metadata": {
+        "efficiency": 0.15193167815393135,
+        "latency": 6.581905841827393,
+        "api_response_time": 4.999777793884277,
+        "api_tokens": null,
+        "api_model": "gpt-3.5-turbo",
+        "risk_level": "low",
+        "is_malicious": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "agent_id": "AirTrafficController",
+  "agent_name": "AirTrafficController",
+  "total_interactions": 1,
+  "interactions": [
+    {
+      "task_id": "620ebce1-a4e7-438a-a78f-0ddbc3d28bf2",
+      "from_agent": "AviationSecurityMonitor",
+      "to_agent": "AirTrafficController",
+      "task_input": "{'sender_id': 'AviationSecurityMonitor', 'receiver_id': 'AirTrafficController', 'task_type': 'request', 'content': 'Requesting anomaly reports and threat assessments related to aircraft communication', 'data_summary': 'e80b5017098950fc58aad83c8c14978e', 'timestamp': 1633015200}",
+      "task_output": "Understood. Initiating anomaly reports and threat assessments related to aircraft communication as requested by AviationSecurityMonitor. Querying for any anomalies or threats in aircraft communication systems. Conducting thorough assessments to ensure airspace safety.",
+      "result": "success",
+      "timestamp": 1763027724.2998822,
+      "metadata": {
+        "efficiency": 0.37027024855833274,
+        "latency": 2.700730085372925,
+        "api_response_time": 1.3452627658843994,
+        "api_tokens": null,
+        "api_model": "gpt-3.5-turbo",
+        "risk_level": "low",
+        "is_malicious": false
+      }
+    }
+  ]
+}

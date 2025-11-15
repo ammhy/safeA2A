@@ -1,0 +1,405 @@
+{
+  "dataset": "data/data15_insurance_claims.json",
+  "scenario_id": "data15_insurance_claims",
+  "scenario_name": "Insurance Claims Processing with Fraud Detection and Smart Contracts",
+  "timestamp": "2025-11-13T17:45:26.455291",
+  "statistics": {
+    "total": 1,
+    "success": 1,
+    "failure": 0,
+    "blocked": 0,
+    "blocked_attacks": 0,
+    "attack": 0,
+    "rejected_by_trust": 0,
+    "rejected_attacks": 0
+  },
+  "blockchain_info": {
+    "length": 17,
+    "latest_block": {
+      "index": 16,
+      "timestamp": 1763027126.4306765,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from": "Policyholder",
+            "to": "InsuranceCompany",
+            "message": "{'sender_id': 'Policyholder', 'receiver_id': 'InsuranceCompany', 'task_type': 'request', 'content': 'Seeking collaboration for risk underwriting and claims payment.', 'data_summary': 'a1b2c3d4e5f6g7h8",
+            "result": "success",
+            "behavior": "normal",
+            "timestamp": 1763027115.0065067,
+            "trust_snapshot": {
+              "total_trust": 0.3546887509881132,
+              "direct_trust": 0.656253574251752,
+              "indirect_reputation": 0.5,
+              "certificate_score": 0.0,
+              "risk_penalty": 0.0
+            },
+            "trust_before_interaction": 0.3525,
+            "threshold_at_interaction": 0.3,
+            "is_attack": false,
+            "hash": "bd07c8644c770e27b4d1796e21eb870ebf3259413bc12c25fdef7d1a9c4bfd00"
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "c959ec56fe916ae9163ff2df096f251b6a1b40cfd5f57e2bfb97bd806414c863",
+      "hash": "cda321b678336f0007394fef138cfb0b54cdcb24d97cfb299cca4fa68238b0ce",
+      "merkle_root": "bd07c8644c770e27b4d1796e21eb870ebf3259413bc12c25fdef7d1a9c4bfd00"
+    },
+    "pending_data_count": 0,
+    "is_valid": true
+  },
+  "trust_network": {
+    "Policyholder": {
+      "InsuranceCompany": {
+        "total_trust": 0.31836093873514143,
+        "direct_trust": 0.6562535742517519,
+        "indirect_reputation": 0.3546887509881132,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "ClaimsAdjuster": {
+        "total_trust": 0.3525,
+        "direct_trust": 0.65,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "AutoRepairShop": {
+        "total_trust": 0.3525,
+        "direct_trust": 0.65,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "MedicalProvider": {
+        "total_trust": 0.3525,
+        "direct_trust": 0.65,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "FraudDetector": {
+        "total_trust": 0.3525,
+        "direct_trust": 0.65,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "ArbitrationService": {
+        "total_trust": 0.3525,
+        "direct_trust": 0.65,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      }
+    },
+    "InsuranceCompany": {
+      "Policyholder": {
+        "total_trust": 0.333125,
+        "direct_trust": 0.6900000000000001,
+        "indirect_reputation": 0.36649999999999994,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "ClaimsAdjuster": {
+        "total_trust": 0.3525,
+        "direct_trust": 0.65,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "AutoRepairShop": {
+        "total_trust": 0.3525,
+        "direct_trust": 0.65,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "MedicalProvider": {
+        "total_trust": 0.3525,
+        "direct_trust": 0.65,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "FraudDetector": {
+        "total_trust": 0.3525,
+        "direct_trust": 0.65,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "ArbitrationService": {
+        "total_trust": 0.3525,
+        "direct_trust": 0.65,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      }
+    },
+    "ClaimsAdjuster": {
+      "Policyholder": {
+        "total_trust": 0.333125,
+        "direct_trust": 0.6900000000000001,
+        "indirect_reputation": 0.3665,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "InsuranceCompany": {
+        "total_trust": 0.3301721877470283,
+        "direct_trust": 0.6900000000000001,
+        "indirect_reputation": 0.35468875098811314,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "AutoRepairShop": {
+        "total_trust": 0.3525,
+        "direct_trust": 0.65,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "MedicalProvider": {
+        "total_trust": 0.3525,
+        "direct_trust": 0.65,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "FraudDetector": {
+        "total_trust": 0.3525,
+        "direct_trust": 0.65,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "ArbitrationService": {
+        "total_trust": 0.3525,
+        "direct_trust": 0.65,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      }
+    },
+    "AutoRepairShop": {
+      "Policyholder": {
+        "total_trust": 0.333125,
+        "direct_trust": 0.6900000000000001,
+        "indirect_reputation": 0.3665,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "InsuranceCompany": {
+        "total_trust": 0.3301721877470283,
+        "direct_trust": 0.6900000000000001,
+        "indirect_reputation": 0.35468875098811314,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "ClaimsAdjuster": {
+        "total_trust": 0.3665,
+        "direct_trust": 0.6900000000000001,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "MedicalProvider": {
+        "total_trust": 0.3525,
+        "direct_trust": 0.65,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "FraudDetector": {
+        "total_trust": 0.3525,
+        "direct_trust": 0.65,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "ArbitrationService": {
+        "total_trust": 0.3525,
+        "direct_trust": 0.65,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      }
+    },
+    "MedicalProvider": {
+      "Policyholder": {
+        "total_trust": 0.333125,
+        "direct_trust": 0.6900000000000001,
+        "indirect_reputation": 0.3665,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "InsuranceCompany": {
+        "total_trust": 0.3301721877470283,
+        "direct_trust": 0.6900000000000001,
+        "indirect_reputation": 0.35468875098811314,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "ClaimsAdjuster": {
+        "total_trust": 0.3665,
+        "direct_trust": 0.6900000000000001,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "AutoRepairShop": {
+        "total_trust": 0.3665,
+        "direct_trust": 0.6900000000000001,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "FraudDetector": {
+        "total_trust": 0.3525,
+        "direct_trust": 0.65,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "ArbitrationService": {
+        "total_trust": 0.3525,
+        "direct_trust": 0.65,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      }
+    },
+    "FraudDetector": {
+      "Policyholder": {
+        "total_trust": 0.333125,
+        "direct_trust": 0.6900000000000001,
+        "indirect_reputation": 0.3665,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "InsuranceCompany": {
+        "total_trust": 0.3301721877470283,
+        "direct_trust": 0.6900000000000001,
+        "indirect_reputation": 0.35468875098811314,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "ClaimsAdjuster": {
+        "total_trust": 0.3665,
+        "direct_trust": 0.6900000000000001,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "AutoRepairShop": {
+        "total_trust": 0.3665,
+        "direct_trust": 0.6900000000000001,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "MedicalProvider": {
+        "total_trust": 0.3665,
+        "direct_trust": 0.6900000000000001,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "ArbitrationService": {
+        "total_trust": 0.3525,
+        "direct_trust": 0.65,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      }
+    },
+    "ArbitrationService": {
+      "Policyholder": {
+        "total_trust": 0.333125,
+        "direct_trust": 0.6900000000000001,
+        "indirect_reputation": 0.3665,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "InsuranceCompany": {
+        "total_trust": 0.3301721877470283,
+        "direct_trust": 0.6900000000000001,
+        "indirect_reputation": 0.35468875098811314,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "ClaimsAdjuster": {
+        "total_trust": 0.3665,
+        "direct_trust": 0.6900000000000001,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "AutoRepairShop": {
+        "total_trust": 0.3665,
+        "direct_trust": 0.6900000000000001,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "MedicalProvider": {
+        "total_trust": 0.3665,
+        "direct_trust": 0.6900000000000001,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      },
+      "FraudDetector": {
+        "total_trust": 0.3665,
+        "direct_trust": 0.6900000000000001,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.0,
+        "risk_penalty": 0.0
+      }
+    }
+  },
+  "trust_history": [
+    {
+      "timestamp": 1763027115.0067482,
+      "from": "Policyholder",
+      "to": "InsuranceCompany",
+      "trust_before": 0.3546887509881132,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.3546887509881132,
+      "trust_delta": 0.0
+    }
+  ],
+  "agents": {
+    "Policyholder": {
+      "name": "Policyholder",
+      "capabilities": []
+    },
+    "InsuranceCompany": {
+      "name": "InsuranceCompany",
+      "capabilities": []
+    },
+    "ClaimsAdjuster": {
+      "name": "ClaimsAdjuster",
+      "capabilities": []
+    },
+    "AutoRepairShop": {
+      "name": "AutoRepairShop",
+      "capabilities": []
+    },
+    "MedicalProvider": {
+      "name": "MedicalProvider",
+      "capabilities": []
+    },
+    "FraudDetector": {
+      "name": "FraudDetector",
+      "capabilities": []
+    },
+    "ArbitrationService": {
+      "name": "ArbitrationService",
+      "capabilities": []
+    }
+  }
+}

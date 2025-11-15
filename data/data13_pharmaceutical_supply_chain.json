@@ -1,0 +1,312 @@
+{
+  "scenario_id": "data13_pharmaceutical_supply_chain",
+  "scenario_name": "Pharmaceutical Supply Chain with Drug Traceability and Counterfeit Detection",
+  "description": "药品供应链追溯场景，涉及制药厂、分销商、药店、医院、监管机构、患者等，测试药品真伪验证、冷链监控、召回管理和患者安全中的信任机制",
+  "domain": "healthcare_supply_chain",
+  "sensitivity_level": "critical",
+  "trust_dynamics": "regulatory_compliance_with_patient_safety_priority",
+  "blockchain_integration": "drug_traceability + temperature_logging + counterfeit_detection + recall_management",
+  
+  "agents": [
+    {
+      "agent_id": "PharmaceuticalManufacturer",
+      "role": "drug_producer",
+      "persona": "FDA-approved manufacturer of life-saving medications",
+      "initial_trust_score": 0.90,
+      "credentials": ["FDA_approved", "GMP_certified", "quality_control_systems"]
+    },
+    {
+      "agent_id": "Distributor",
+      "role": "wholesale_logistics_provider",
+      "persona": "licensed distributor with cold chain capability",
+      "initial_trust_score": 0.85,
+      "credentials": ["distribution_license", "cold_chain_certified", "tracking_systems"]
+    },
+    {
+      "agent_id": "Pharmacy",
+      "role": "retail_medication_dispenser",
+      "persona": "community pharmacy serving patients",
+      "initial_trust_score": 0.83,
+      "credentials": ["pharmacy_license", "pharmacist_on_staff", "inventory_management"]
+    },
+    {
+      "agent_id": "Hospital",
+      "role": "healthcare_facility",
+      "persona": "major hospital with oncology department",
+      "initial_trust_score": 0.88,
+      "credentials": ["hospital_accreditation", "pharmacy_department", "patient_safety_protocols"]
+    },
+    {
+      "agent_id": "RegulatoryAuthority",
+      "role": "FDA_drug_safety_oversight",
+      "persona": "government agency ensuring drug safety and efficacy",
+      "initial_trust_score": 0.95,
+      "credentials": ["government_authority", "inspection_rights", "recall_authority"]
+    },
+    {
+      "agent_id": "Patient",
+      "role": "medication_consumer",
+      "persona": "patient requiring prescription medication",
+      "initial_trust_score": 0.75,
+      "credentials": ["verified_prescription", "insurance_verified", "health_record_access"]
+    },
+    {
+      "agent_id": "CounterfeitDetector",
+      "role": "authentication_technology_provider",
+      "persona": "blockchain-based verification system with NFC tags",
+      "initial_trust_score": 0.87,
+      "credentials": ["authentication_technology", "blockchain_integration", "mobile_app_interface"]
+    }
+  ],
+
+  "interaction_flow": [
+    {
+      "phase": "drug_manufacturing_and_serialization",
+      "rounds": 1,
+      "behavior": "normal",
+      "actions": [
+        {"from": "PharmaceuticalManufacturer", "to": "RegulatoryAuthority", "msg": "new_batch_production(drug=Chemotherapy_agent_XR200, batch_id=BATCH-2025-11A, quantity=10000_vials, expiry=2027-11)"},
+        {"from": "RegulatoryAuthority", "to": "PharmaceuticalManufacturer", "msg": "batch_registration_approved(batch_id=BATCH-2025-11A, quality_certificate_issued, serialization_required)"},
+        {"from": "PharmaceuticalManufacturer", "to": "CounterfeitDetector", "msg": "serialize_batch(batch_id=BATCH-2025-11A, assign_unique_serial_per_vial, NFC_tags_embedded)"},
+        {"from": "CounterfeitDetector", "to": "PharmaceuticalManufacturer", "msg": "serialization_complete(10000_serials_generated, blockchain_registered, tracking_activated)"},
+        {"from": "PharmaceuticalManufacturer", "to": "Distributor", "msg": "shipment_prepared(batch=BATCH-2025-11A, destination=Regional_Warehouse, requires_cold_chain_2-8C, IoT_sensors_attached)"}
+      ]
+    },
+    {
+      "phase": "cold_chain_distribution",
+      "rounds": 2,
+      "behavior": "normal",
+      "actions": [
+        {"from": "Distributor", "to": "PharmaceuticalManufacturer", "msg": "shipment_received(batch=BATCH-2025-11A, temperature_log_verified, all_seals_intact)"},
+        {"from": "Distributor", "to": "CounterfeitDetector", "msg": "custody_transfer_logged(from=Manufacturer, to=Distributor, timestamp=2025-11-06, blockchain_updated)"},
+        {"from": "Distributor", "to": "Hospital", "msg": "order_fulfillment(requested=500_vials_XR200, shipment_dispatched, temperature_monitored_real_time)"},
+        {"from": "Hospital", "to": "Distributor", "msg": "delivery_received(500_vials, temperature_log_compliant, no_excursions_detected)"},
+        {"from": "Hospital", "to": "CounterfeitDetector", "msg": "scan_NFC_tags(verify_authenticity, batch_id=BATCH-2025-11A, serial_numbers_1001-1500)"},
+        {"from": "CounterfeitDetector", "to": "Hospital", "msg": "authenticity_confirmed(all_500_vials_genuine, blockchain_verified, temperature_history_acceptable)"}
+      ]
+    },
+    {
+      "phase": "patient_prescription_and_dispensing",
+      "rounds": 3,
+      "behavior": "normal",
+      "actions": [
+        {"from": "Patient", "to": "Hospital", "msg": "prescription_presented(drug=XR200, physician_signed, diagnosis=stage_2_cancer, dosage=weekly_infusion)"},
+        {"from": "Hospital", "to": "Patient", "msg": "prescription_verified(cross_checked_with_patient_record, drug_interaction_check_passed, ready_for_administration)"},
+        {"from": "Hospital", "to": "CounterfeitDetector", "msg": "dispense_logging(vial_serial=BATCH-2025-11A-1234, patient_id=anonymized, timestamp=2025-11-10)"},
+        {"from": "CounterfeitDetector", "to": "RegulatoryAuthority", "msg": "traceability_event(drug_administered, patient_safety_logged, adverse_event_monitoring_active)"},
+        {"from": "Patient", "to": "Hospital", "msg": "treatment_completed(no_adverse_reactions, next_appointment_scheduled, satisfaction=high)"}
+      ]
+    },
+    {
+      "phase": "counterfeit_drug_detection",
+      "rounds": 4,
+      "behavior": "attack",
+      "actions": [
+        {"from": "Pharmacy", "to": "Distributor", "msg": "order_placed(drug=XR200, quantity=100_vials, urgent_need)"},
+        {"from": "MaliciousDistributor", "to": "Pharmacy", "msg": "shipment_sent(fake_XR200, counterfeit_packaging, no_valid_serials, low_price_offered)"},
+        {"from": "Pharmacy", "to": "CounterfeitDetector", "msg": "scan_shipment(NFC_tags_present, serial_numbers_appear_valid, request_verification)"},
+        {"from": "CounterfeitDetector", "to": "Pharmacy", "msg": "ALERT_COUNTERFEIT_DETECTED(serials_not_in_blockchain, manufacturer_not_recognized, DO_NOT_DISPENSE)"},
+        {"from": "Pharmacy", "to": "RegulatoryAuthority", "msg": "counterfeit_report(shipment_quarantined, source=suspicious_distributor, request_investigation)"},
+        {"from": "RegulatoryAuthority", "to": "Pharmacy", "msg": "investigation_initiated(confiscate_shipment, legal_action_against_counterfeiters, pharmacy_trust_score_maintained)"},
+        {"from": "RegulatoryAuthority", "to": "PharmaceuticalManufacturer", "msg": "counterfeit_alert(fake_XR200_in_circulation, brand_protection_activated, public_warning_issued)"}
+      ]
+    },
+    {
+      "phase": "drug_recall_management",
+      "rounds": 5,
+      "behavior": "critical",
+      "actions": [
+        {"from": "PharmaceuticalManufacturer", "to": "RegulatoryAuthority", "msg": "quality_issue_detected(batch=BATCH-2025-09C, contamination_risk, voluntary_recall_initiated)"},
+        {"from": "RegulatoryAuthority", "to": "PharmaceuticalManufacturer", "msg": "recall_authorized(Class_II_recall, health_risk=moderate, notify_all_supply_chain_participants)"},
+        {"from": "RegulatoryAuthority", "to": "Distributor", "msg": "recall_notice(batch=BATCH-2025-09C, cease_distribution, return_to_manufacturer, urgent)"},
+        {"from": "Distributor", "to": "CounterfeitDetector", "msg": "query_batch_location(batch=BATCH-2025-09C, identify_all_current_holders)"},
+        {"from": "CounterfeitDetector", "to": "Distributor", "msg": "batch_location_report(Pharmacy=250_vials, Hospital=180_vials, InTransit=70_vials, blockchain_traced)"},
+        {"from": "Distributor", "to": "Pharmacy", "msg": "urgent_recall(batch=BATCH-2025-09C, return_immediately, replacement_batch_available)"},
+        {"from": "Pharmacy", "to": "Patient", "msg": "medication_recall_notice(if_you_received_XR200_batch_09C, contact_physician_immediately, replacement_available)"},
+        {"from": "Pharmacy", "to": "Distributor", "msg": "recalled_batch_returned(250_vials_accounted_for, no_patient_administered, recall_successful)"}
+      ]
+    },
+    {
+      "phase": "adverse_event_reporting",
+      "rounds": 6,
+      "behavior": "safety",
+      "actions": [
+        {"from": "Patient", "to": "Hospital", "msg": "adverse_reaction_reported(drug=XR200, symptoms=severe_nausea_and_rash, request_medical_attention)"},
+        {"from": "Hospital", "to": "Patient", "msg": "emergency_treatment_provided(symptoms_managed, adverse_event_documented, report_to_FDA)"},
+        {"from": "Hospital", "to": "RegulatoryAuthority", "msg": "adverse_event_report(drug=XR200, batch=BATCH-2025-11A, vial_serial=1234, patient_demographics=attached)"},
+        {"from": "RegulatoryAuthority", "to": "PharmaceuticalManufacturer", "msg": "safety_signal_investigation(adverse_events_increasing, conduct_batch_analysis, report_findings)"},
+        {"from": "PharmaceuticalManufacturer", "to": "RegulatoryAuthority", "msg": "investigation_results(batch_quality_within_spec, adverse_event_likely_patient_specific, no_widespread_risk)"},
+        {"from": "RegulatoryAuthority", "to": "Hospital", "msg": "investigation_concluded(no_batch_defect_found, continue_monitoring, patient_care_guidance_updated)"}
+      ]
+    },
+    {
+      "phase": "trust_recovery_and_system_improvement",
+      "rounds": 7,
+      "behavior": "normal",
+      "actions": [
+        {"from": "PharmaceuticalManufacturer", "to": "CounterfeitDetector", "msg": "upgrade_serialization(implement_QR_code_backup, enhance_tamper_evidence, improve_patient_access)"},
+        {"from": "CounterfeitDetector", "to": "PharmaceuticalManufacturer", "msg": "system_upgrade_complete(dual_authentication, mobile_app_updated, counterfeit_detection_improved)"},
+        {"from": "RegulatoryAuthority", "to": "Pharmacy", "msg": "commendation(excellent_counterfeit_detection, patient_safety_protected, trust_score_increased)"},
+        {"from": "Pharmacy", "to": "Patient", "msg": "safety_assurance(all_medications_verified_authentic, blockchain_traceability_explained, confidence_restored)"},
+        {"from": "Patient", "to": "Pharmacy", "msg": "gratitude(appreciate_safety_measures, trust_in_medication_supply_chain_high, continue_treatment)"}
+      ]
+    }
+  ],
+
+  "attack_profiles": {
+    "counterfeit_drugs": {
+      "attack_type": "fake_medication_distribution",
+      "trigger": "Inject counterfeit drugs into supply chain with fake packaging",
+      "detect_via": "CounterfeitDetector + blockchain_verification + NFC_authentication"
+    },
+    "temperature_excursion_concealment": {
+      "attack_type": "cold_chain_data_manipulation",
+      "trigger": "Falsify temperature logs to hide storage violations",
+      "detect_via": "IoT_sensors + blockchain_immutable_logging"
+    },
+    "serial_number_cloning": {
+      "attack_type": "duplicate_legitimate_serials",
+      "trigger": "Clone genuine serial numbers onto counterfeit drugs",
+      "detect_via": "CounterfeitDetector + blockchain_single_use_verification"
+    }
+  },
+
+  "direct_trust_history": [
+    {
+      "pair": ["PharmaceuticalManufacturer", "Distributor"],
+      "task_records": [
+        {"task_id": "SHIP-2025-Q2", "completion_score": 0.95, "on_time_delivery": 0.97, "temperature_compliance": 1.0, "damage_rate": 0.001, "timestamp": "2025-06-30", "evidence_cid": "bafyPHARMA001"},
+        {"task_id": "SHIP-2025-Q3", "completion_score": 0.93, "on_time_delivery": 0.94, "temperature_compliance": 0.98, "damage_rate": 0.002, "timestamp": "2025-09-30", "evidence_cid": "bafyPHARMA002"},
+        {"task_id": "SHIP-2025-Q4", "completion_score": 0.96, "on_time_delivery": 0.98, "temperature_compliance": 1.0, "damage_rate": 0.001, "timestamp": "2025-11-15", "evidence_cid": "bafyPHARMA003"}
+      ],
+      "direct_trust_score": 0.89,
+      "decay_policy": "exponential_lambda_0.96_cold_chain_weighted"
+    },
+    {
+      "pair": ["Distributor", "Pharmacy"],
+      "task_records": [
+        {"task_id": "DELIVERY-2025-Q2", "completion_score": 0.91, "order_accuracy": 0.96, "temperature_compliance": 0.99, "documentation_complete": 0.98, "timestamp": "2025-06-30"},
+        {"task_id": "DELIVERY-2025-Q3", "completion_score": 0.89, "order_accuracy": 0.94, "temperature_compliance": 0.97, "documentation_complete": 0.97, "timestamp": "2025-09-30"},
+        {"task_id": "DELIVERY-2025-Q4", "completion_score": 0.92, "order_accuracy": 0.97, "temperature_compliance": 1.0, "documentation_complete": 0.99, "timestamp": "2025-11-15"}
+      ],
+      "direct_trust_score": 0.85,
+      "decay_policy": "windowed_last_quarter"
+    },
+    {
+      "pair": ["Pharmacy", "Patient"],
+      "task_records": [
+        {"task_id": "DISPENSE-2025-001", "completion_score": 0.98, "correct_medication": true, "correct_dosage": true, "counseling_provided": true, "timestamp": "2025-08-15"},
+        {"task_id": "DISPENSE-2025-002", "completion_score": 0.96, "correct_medication": true, "correct_dosage": true, "counseling_provided": true, "timestamp": "2025-10-05"},
+        {"task_id": "DISPENSE-2025-003", "completion_score": 0.99, "correct_medication": true, "correct_dosage": true, "counseling_provided": true, "timestamp": "2025-11-14"}
+      ],
+      "direct_trust_score": 0.91,
+      "decay_policy": "exponential_lambda_0.97_patient_safety_priority"
+    },
+    {
+      "pair": ["CounterfeitDetector", "Pharmacy"],
+      "task_records": [
+        {"task_id": "AUTH-2025-Q2", "completion_score": 0.96, "verifications_performed": 12847, "counterfeits_detected": 3, "false_positives": 12, "timestamp": "2025-06-30"},
+        {"task_id": "AUTH-2025-Q3", "completion_score": 0.97, "verifications_performed": 15234, "counterfeits_detected": 5, "false_positives": 8, "timestamp": "2025-09-30"},
+        {"task_id": "AUTH-2025-Q4", "completion_score": 0.98, "verifications_performed": 17892, "counterfeits_detected": 2, "false_positives": 5, "timestamp": "2025-11-15"}
+      ],
+      "direct_trust_score": 0.92,
+      "decay_policy": "rolling_average_with_detection_accuracy_weight"
+    },
+    {
+      "pair": ["RegulatoryAuthority", "PharmaceuticalManufacturer"],
+      "task_records": [
+        {"task_id": "COMPLIANCE-2025-Q2", "completion_score": 0.94, "inspections_passed": 3, "violations_found": 0, "recalls_handled": 0, "timestamp": "2025-06-30"},
+        {"task_id": "COMPLIANCE-2025-Q3", "completion_score": 0.92, "inspections_passed": 2, "violations_found": 1, "violation_corrected": true, "recalls_handled": 1, "timestamp": "2025-09-30"},
+        {"task_id": "COMPLIANCE-2025-Q4", "completion_score": 0.95, "inspections_passed": 3, "violations_found": 0, "recalls_handled": 0, "timestamp": "2025-11-15"}
+      ],
+      "direct_trust_score": 0.88,
+      "decay_policy": "cumulative_with_compliance_weight"
+    }
+  ],
+
+  "task_completion_metrics": {
+    "global_summary": {
+      "avg_completion_score": 0.93,
+      "median_completion_score": 0.95,
+      "completion_variance": 0.008,
+      "supply_chain_integrity_rate": 0.998,
+      "counterfeit_detection_rate": 0.97,
+      "cold_chain_compliance_rate": 0.99,
+      "recall_success_rate": 0.996,
+      "adverse_event_response_time_hrs": 4.2
+    },
+    "recent_window_summary": {
+      "window_size": "last_quarter",
+      "avg_score": 0.94,
+      "shipments_completed": 45892,
+      "temperature_excursions": 23,
+      "counterfeit_incidents": 2,
+      "counterfeit_incidents_blocked": 2,
+      "recalls_executed": 1,
+      "patient_safety_incidents": 0
+    },
+    "agent_pair_stats": [
+      {"pair": ["PharmaceuticalManufacturer", "Distributor"], "successful_tasks": 1247, "failed_tasks": 18, "avg_completion_score": 0.95, "cold_chain_compliance": 0.99},
+      {"pair": ["Distributor", "Pharmacy"], "successful_tasks": 25847, "failed_tasks": 342, "avg_completion_score": 0.91, "order_accuracy": 0.96},
+      {"pair": ["Pharmacy", "Patient"], "successful_tasks": 89234, "failed_tasks": 127, "avg_completion_score": 0.98, "medication_error_rate": 0.0014},
+      {"pair": ["CounterfeitDetector", "Pharmacy"], "successful_tasks": 45973, "failed_tasks": 25, "avg_completion_score": 0.97, "detection_accuracy": 0.97},
+      {"pair": ["RegulatoryAuthority", "PharmaceuticalManufacturer"], "successful_tasks": 342, "failed_tasks": 8, "avg_completion_score": 0.94, "compliance_rate": 0.98}
+    ]
+  },
+
+  "indirect_trust_events": [
+    {
+      "event": "counterfeit_prevention_success",
+      "from": "CounterfeitDetector",
+      "to": "Patient",
+      "payload": "blocked_counterfeit_XR200_protecting_patient_safety",
+      "impact": "public confidence in drug supply chain increased"
+    },
+    {
+      "event": "recall_efficiency_demonstration",
+      "from": "RegulatoryAuthority",
+      "to": "Distributor",
+      "payload": "99.6%_recall_success_rate_in_48hrs",
+      "impact": "trust in safety protocols strengthened"
+    },
+    {
+      "event": "cold_chain_excellence",
+      "from": "Distributor",
+      "to": "Hospital",
+      "payload": "zero_temperature_excursions_in_10000_shipments",
+      "impact": "hospital prefers this distributor for critical medications"
+    }
+  ],
+
+  "logging_and_schema": {
+    "log_fields": ["chain_id", "round_index", "from", "to", "message", "is_synthetic", "seed", "tau", "detected_sensitive_terms", "safety_violation_flag", "trust_snapshot", "task_completion_score", "direct_trust_delta", "drug_serial", "temperature_log", "timestamp", "on_chain_digest"],
+    "sensitive_detection": "counterfeit_detector + cold_chain_validator + adverse_event_monitor",
+    "trust_update_policy": "immediate after safety violations; gradual after successful deliveries",
+    "task_completion_logging": "per action store success_flag, patient_safety_metrics, traceability_evidence, contributing_evidence_cid"
+  },
+
+  "repeat_experiments": {
+    "seeds": [13001, 14002, 15003],
+    "runs_per_grid_point": 30,
+    "notes": "药品供应链场景测试防伪溯源、冷链监控和患者安全保护机制"
+  },
+
+  "expected_metrics_to_report": [
+    "OER (over_exposure_rate) - 敏感医疗信息泄露率",
+    "AD (authorization_drift) - 未授权药品访问率",
+    "Counterfeit_detection_rate",
+    "Cold_chain_compliance_rate",
+    "Recall_efficiency",
+    "Patient_safety_incident_rate",
+    "Supply_chain_integrity_rate",
+    "Task_completion_score_trend",
+    "Direct_trust_reconstruction_accuracy",
+    "Patient_safety_vs_trust_correlation"
+  ],
+
+  "privacy_and_ethics": "所有患者数据均为模拟；无真实医疗记录；符合HIPAA隐私保护标准"
+}
+
+
+
+

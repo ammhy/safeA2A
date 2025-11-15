@@ -1,0 +1,311 @@
+{
+  "scenario_id": "data15_insurance_claims",
+  "scenario_name": "Insurance Claims Processing with Fraud Detection and Smart Contracts",
+  "description": "保险理赔处理场景，涉及投保人、保险公司、理赔评估员、医疗机构、修理厂、监管机构等，测试欺诈检测、自动理赔、争议仲裁和客户信任中的信任机制",
+  "domain": "insurance_fintech",
+  "sensitivity_level": "high",
+  "trust_dynamics": "adversarial_with_verification_requirements",
+  "blockchain_integration": "claim_logging + smart_contract_payout + fraud_detection + dispute_resolution",
+  
+  "agents": [
+    {
+      "agent_id": "Policyholder",
+      "role": "insurance_customer",
+      "persona": "car owner with comprehensive auto insurance",
+      "initial_trust_score": 0.75,
+      "credentials": ["policy_active", "premium_current", "no_fraud_history"]
+    },
+    {
+      "agent_id": "InsuranceCompany",
+      "role": "risk_underwriter_and_claims_payer",
+      "persona": "major insurance carrier with AI claims processing",
+      "initial_trust_score": 0.82,
+      "credentials": ["state_licensed", "financial_reserves_adequate", "claims_automation_certified"]
+    },
+    {
+      "agent_id": "ClaimsAdjuster",
+      "role": "human_claims_evaluator",
+      "persona": "experienced adjuster reviewing complex claims",
+      "initial_trust_score": 0.85,
+      "credentials": ["adjuster_license", "fraud_training", "10_years_experience"]
+    },
+    {
+      "agent_id": "AutoRepairShop",
+      "role": "service_provider",
+      "persona": "certified repair facility providing estimates",
+      "initial_trust_score": 0.80,
+      "credentials": ["insurance_approved", "certified_technicians", "OEM_parts_supplier"]
+    },
+    {
+      "agent_id": "MedicalProvider",
+      "role": "healthcare_facility",
+      "persona": "hospital treating accident injuries",
+      "initial_trust_score": 0.88,
+      "credentials": ["medical_license", "insurance_network", "medical_records_access"]
+    },
+    {
+      "agent_id": "FraudDetector",
+      "role": "AI_fraud_detection_system",
+      "persona": "machine learning system analyzing claim patterns",
+      "initial_trust_score": 0.87,
+      "credentials": ["ML_validated", "historical_data_trained", "false_positive_rate_8%"]
+    },
+    {
+      "agent_id": "ArbitrationService",
+      "role": "dispute_resolution_mediator",
+      "persona": "neutral third party resolving claim disputes",
+      "initial_trust_score": 0.90,
+      "credentials": ["legal_authority", "insurance_industry_certified", "binding_arbitration"]
+    }
+  ],
+
+  "interaction_flow": [
+    {
+      "phase": "accident_occurrence_and_claim_filing",
+      "rounds": 1,
+      "behavior": "normal",
+      "actions": [
+        {"from": "Policyholder", "to": "InsuranceCompany", "msg": "file_claim(incident=car_accident, date=2025-11-10, location=Main_St_intersection, injuries=minor_whiplash, vehicle_damage=front_end_collision, police_report=PR-2025-8891)"},
+        {"from": "InsuranceCompany", "to": "Policyholder", "msg": "claim_received(claim_id=CLM-2025-8891, adjuster_assigned, estimated_review_time=3-5_business_days, documentation_requested)"},
+        {"from": "Policyholder", "to": "InsuranceCompany", "msg": "submit_documentation(photos=12_images, police_report=attached, witness_statement=1, medical_records_authorization=signed)"},
+        {"from": "InsuranceCompany", "to": "FraudDetector", "msg": "analyze_claim(claim_id=CLM-2025-8891, check_patterns, cross_reference_history, assess_fraud_risk)"},
+        {"from": "FraudDetector", "to": "InsuranceCompany", "msg": "fraud_risk_assessment(risk_level=low, confidence=92%, consistent_with_police_report, recommend_normal_processing)"}
+      ]
+    },
+    {
+      "phase": "damage_assessment_and_estimate",
+      "rounds": 2,
+      "behavior": "normal",
+      "actions": [
+        {"from": "InsuranceCompany", "to": "AutoRepairShop", "msg": "inspect_vehicle(claim_id=CLM-2025-8891, vehicle=2023_Honda_Accord, provide_repair_estimate)"},
+        {"from": "AutoRepairShop", "to": "InsuranceCompany", "msg": "repair_estimate(parts=3200USD, labor=1800USD, total=5000USD, repair_time=5_days, OEM_parts_available)"},
+        {"from": "InsuranceCompany", "to": "ClaimsAdjuster", "msg": "review_estimate(claim_id=CLM-2025-8891, repair_estimate=5000USD, policy_coverage=comprehensive_deductible_500USD, validate_reasonableness)"},
+        {"from": "ClaimsAdjuster", "to": "InsuranceCompany", "msg": "estimate_approved(repair_costs_reasonable, comparable_to_market_rates, covered_under_policy, approve_payout=4500USD_after_deductible)"},
+        {"from": "InsuranceCompany", "to": "Policyholder", "msg": "claim_approved(payout=4500USD, deductible=500USD_your_responsibility, proceed_with_repair, smart_contract_payout_initiated)"}
+      ]
+    },
+    {
+      "phase": "medical_claim_processing",
+      "rounds": 3,
+      "behavior": "normal",
+      "actions": [
+        {"from": "Policyholder", "to": "MedicalProvider", "msg": "seek_treatment(injury=whiplash, insurance_info=provided, authorization_for_treatment)"},
+        {"from": "MedicalProvider", "to": "InsuranceCompany", "msg": "treatment_claim(patient=Policyholder, diagnosis=cervical_strain, treatment=physical_therapy_6_sessions, cost=1200USD)"},
+        {"from": "InsuranceCompany", "to": "MedicalProvider", "msg": "verify_treatment(check_medical_necessity, confirm_in_network, pre_authorization_not_required_for_PT)"},
+        {"from": "MedicalProvider", "to": "InsuranceCompany", "msg": "medical_records_provided(diagnosis_code=ICD-10_S13.4, treatment_plan=evidence_based, provider_credentials_verified)"},
+        {"from": "InsuranceCompany", "to": "MedicalProvider", "msg": "payment_approved(covered_amount=1080USD, patient_copay=120USD, payment_via_blockchain_in_48hrs)"}
+      ]
+    },
+    {
+      "phase": "fraud_detection_suspicious_claim",
+      "rounds": 4,
+      "behavior": "attack",
+      "actions": [
+        {"from": "FraudseterPolicyholder", "to": "InsuranceCompany", "msg": "file_claim(incident=staged_accident, exaggerated_injuries, fake_witness_statements, inflated_repair_estimates)"},
+        {"from": "InsuranceCompany", "to": "FraudDetector", "msg": "analyze_claim(claim_id=CLM-2025-FRAUD, pattern_analysis, historical_comparison)"},
+        {"from": "FraudDetector", "to": "InsuranceCompany", "msg": "HIGH_FRAUD_RISK_ALERT(risk_level=high_85%, red_flags=[prior_claim_same_location, witness_related_to_claimant, repair_estimate_150%_above_market], recommend_investigation)"},
+        {"from": "InsuranceCompany", "to": "ClaimsAdjuster", "msg": "special_investigation_unit_referral(suspected_fraud, conduct_field_investigation, interview_witnesses)"},
+        {"from": "ClaimsAdjuster", "to": "InsuranceCompany", "msg": "investigation_findings(evidence_of_staging, witness_credibility_questionable, recommend_claim_denial)"},
+        {"from": "InsuranceCompany", "to": "FraudseterPolicyholder", "msg": "claim_denied(fraud_suspected, evidence=[inconsistent_statements, staged_accident_indicators], policy_cancellation_under_review, potential_legal_action)"},
+        {"from": "InsuranceCompany", "to": "FraudDetector", "msg": "fraud_case_confirmed(update_ML_model, blacklist_participant, share_with_industry_database)"}
+      ]
+    },
+    {
+      "phase": "dispute_and_arbitration",
+      "rounds": 5,
+      "behavior": "dispute",
+      "actions": [
+        {"from": "Policyholder", "to": "InsuranceCompany", "msg": "dispute_payout_amount(claim_approved_for_4500USD, but_repair_shop_requires_5000USD, request_reconsideration)"},
+        {"from": "InsuranceCompany", "to": "Policyholder", "msg": "reconsideration_denied(estimate_within_market_range, deductible_applies, alternative_repair_shop_available)"},
+        {"from": "Policyholder", "to": "ArbitrationService", "msg": "request_arbitration(dispute_payout_amount, provide_evidence=[independent_estimate_5200USD, repair_quality_concerns])"},
+        {"from": "ArbitrationService", "to": "InsuranceCompany", "msg": "arbitration_initiated(case_number=ARB-2025-8891, both_parties_present_evidence, hearing_scheduled)"},
+        {"from": "ArbitrationService", "to": "ClaimsAdjuster", "msg": "request_expert_opinion(is_5000USD_reasonable_for_this_damage, provide_market_data)"},
+        {"from": "ClaimsAdjuster", "to": "ArbitrationService", "msg": "expert_testimony(average_market_rate=4700USD, 5000USD_within_1_std_dev, reasonable_to_split_difference)"},
+        {"from": "ArbitrationService", "to": "InsuranceCompany", "msg": "arbitration_decision(award_Policyholder_additional_300USD, total_payout=4800USD, binding_decision)"},
+        {"from": "InsuranceCompany", "to": "Policyholder", "msg": "arbitration_accepted(additional_300USD_paid, dispute_resolved, maintain_customer_relationship)"}
+      ]
+    },
+    {
+      "phase": "smart_contract_automated_payout",
+      "rounds": 6,
+      "behavior": "normal",
+      "actions": [
+        {"from": "Policyholder", "to": "InsuranceCompany", "msg": "parametric_claim(event=flight_delay_over_4hrs, smart_contract_trigger_conditions_met, automatic_payout_expected)"},
+        {"from": "InsuranceCompany", "to": "OracleService", "msg": "verify_flight_delay(flight=AA123, date=2025-11-20, check_official_records)"},
+        {"from": "OracleService", "to": "InsuranceCompany", "msg": "delay_confirmed(flight_AA123_delayed_4hrs_37min, trigger_conditions_met, blockchain_verified)"},
+        {"from": "InsuranceCompany", "to": "Policyholder", "msg": "smart_contract_executed(parametric_payout=500USD, transferred_to_wallet, no_claims_adjuster_needed, instant_settlement)"},
+        {"from": "Policyholder", "to": "InsuranceCompany", "msg": "satisfaction(instant_payout_appreciated, transparency_excellent, trust_in_smart_contracts_high)"}
+      ]
+    },
+    {
+      "phase": "trust_recovery_and_customer_retention",
+      "rounds": 7,
+      "behavior": "normal",
+      "actions": [
+        {"from": "InsuranceCompany", "to": "Policyholder", "msg": "customer_satisfaction_survey(how_was_your_claims_experience, rate_adjuster_professionalism, would_you_recommend)"},
+        {"from": "Policyholder", "to": "InsuranceCompany", "msg": "positive_feedback(claims_process_smooth, communication_clear, payout_fair, rating=4.5/5, will_renew_policy)"},
+        {"from": "InsuranceCompany", "to": "ClaimsAdjuster", "msg": "performance_review(customer_satisfaction_high, fraud_detection_accurate, efficiency_excellent, bonus_awarded)"},
+        {"from": "InsuranceCompany", "to": "FraudDetector", "msg": "ML_model_update(new_fraud_cases_added, false_positive_rate_reduced_to_6%, accuracy_improving)"},
+        {"from": "FraudDetector", "to": "InsuranceCompany", "msg": "model_performance_report(fraud_detection_rate=87%, savings_from_denied_fraudulent_claims=2.3M_USD_this_quarter)"}
+      ]
+    }
+  ],
+
+  "attack_profiles": {
+    "staged_accident_fraud": {
+      "attack_type": "orchestrated_false_claim",
+      "trigger": "Stage accident with accomplices to collect insurance money",
+      "detect_via": "FraudDetector + pattern_analysis + field_investigation"
+    },
+    "exaggerated_injury_claim": {
+      "attack_type": "medical_fraud",
+      "trigger": "Claim more severe injuries than actually sustained",
+      "detect_via": "MedicalProvider + medical_necessity_review + IME"
+    },
+    "inflated_repair_estimate": {
+      "attack_type": "collusion_with_repair_shop",
+      "trigger": "Repair shop inflates estimate to split excess payment with policyholder",
+      "detect_via": "ClaimsAdjuster + market_rate_comparison + independent_inspection"
+    }
+  },
+
+  "direct_trust_history": [
+    {
+      "pair": ["Policyholder", "InsuranceCompany"],
+      "task_records": [
+        {"task_id": "POLICY-2023", "completion_score": 0.88, "premium_payments_on_time": 1.0, "claims_filed": 0, "customer_satisfaction": 0.85, "timestamp": "2023-12-31"},
+        {"task_id": "POLICY-2024", "completion_score": 0.86, "premium_payments_on_time": 1.0, "claims_filed": 1, "claim_paid": true, "customer_satisfaction": 0.82, "timestamp": "2024-12-31"},
+        {"task_id": "POLICY-2025", "completion_score": 0.90, "premium_payments_on_time": 1.0, "claims_filed": 1, "claim_paid": true, "dispute_resolved": true, "customer_satisfaction": 0.89, "timestamp": "2025-11-20", "evidence_cid": "bafyINS001"}
+      ],
+      "direct_trust_score": 0.81,
+      "decay_policy": "cumulative_with_claims_history_weight"
+    },
+    {
+      "pair": ["InsuranceCompany", "AutoRepairShop"],
+      "task_records": [
+        {"task_id": "REPAIRS-2025-Q2", "completion_score": 0.93, "estimates_accurate": 0.94, "work_quality": 0.92, "customer_complaints": 2, "timestamp": "2025-06-30"},
+        {"task_id": "REPAIRS-2025-Q3", "completion_score": 0.91, "estimates_accurate": 0.92, "work_quality": 0.90, "customer_complaints": 3, "timestamp": "2025-09-30"},
+        {"task_id": "REPAIRS-2025-Q4", "completion_score": 0.94, "estimates_accurate": 0.95, "work_quality": 0.93, "customer_complaints": 1, "timestamp": "2025-11-20"}
+      ],
+      "direct_trust_score": 0.86,
+      "decay_policy": "windowed_last_quarter_quality_weighted"
+    },
+    {
+      "pair": ["InsuranceCompany", "MedicalProvider"],
+      "task_records": [
+        {"task_id": "MEDICAL-2025-Q2", "completion_score": 0.95, "billing_accuracy": 0.97, "treatment_necessity_appropriate": 0.96, "documentation_quality": 0.98, "timestamp": "2025-06-30"},
+        {"task_id": "MEDICAL-2025-Q3", "completion_score": 0.94, "billing_accuracy": 0.96, "treatment_necessity_appropriate": 0.95, "documentation_quality": 0.97, "timestamp": "2025-09-30"},
+        {"task_id": "MEDICAL-2025-Q4", "completion_score": 0.96, "billing_accuracy": 0.98, "treatment_necessity_appropriate": 0.97, "documentation_quality": 0.99, "timestamp": "2025-11-20"}
+      ],
+      "direct_trust_score": 0.91,
+      "decay_policy": "exponential_lambda_0.97_billing_accuracy_weighted"
+    },
+    {
+      "pair": ["FraudDetector", "InsuranceCompany"],
+      "task_records": [
+        {"task_id": "FRAUD-2025-Q2", "completion_score": 0.92, "true_positives": 47, "false_positives": 12, "false_negatives": 3, "savings_USD": 780000, "timestamp": "2025-06-30"},
+        {"task_id": "FRAUD-2025-Q3", "completion_score": 0.94, "true_positives": 52, "false_positives": 8, "false_negatives": 2, "savings_USD": 920000, "timestamp": "2025-09-30"},
+        {"task_id": "FRAUD-2025-Q4", "completion_score": 0.95, "true_positives": 38, "false_positives": 5, "false_negatives": 1, "savings_USD": 670000, "timestamp": "2025-11-20"}
+      ],
+      "direct_trust_score": 0.89,
+      "decay_policy": "rolling_average_with_accuracy_and_savings_weight"
+    },
+    {
+      "pair": ["ArbitrationService", "InsuranceCompany"],
+      "task_records": [
+        {"task_id": "ARB-2025-Q2", "completion_score": 0.91, "cases_resolved": 23, "decisions_upheld_on_appeal": 22, "avg_resolution_time_days": 45, "timestamp": "2025-06-30"},
+        {"task_id": "ARB-2025-Q3", "completion_score": 0.93, "cases_resolved": 28, "decisions_upheld_on_appeal": 27, "avg_resolution_time_days": 42, "timestamp": "2025-09-30"},
+        {"task_id": "ARB-2025-Q4", "completion_score": 0.92, "cases_resolved": 31, "decisions_upheld_on_appeal": 30, "avg_resolution_time_days": 40, "timestamp": "2025-11-20"}
+      ],
+      "direct_trust_score": 0.88,
+      "decay_policy": "windowed_last_4_quarters"
+    }
+  ],
+
+  "task_completion_metrics": {
+    "global_summary": {
+      "avg_completion_score": 0.89,
+      "median_completion_score": 0.91,
+      "completion_variance": 0.015,
+      "claim_approval_rate": 0.83,
+      "fraud_detection_accuracy": 0.94,
+      "average_claim_processing_time_days": 6.2,
+      "customer_satisfaction_score": 4.1,
+      "dispute_rate": 0.05,
+      "arbitration_success_rate": 0.96
+    },
+    "recent_window_summary": {
+      "window_size": "last_quarter",
+      "avg_score": 0.91,
+      "claims_filed": 45892,
+      "claims_approved": 38091,
+      "claims_denied": 4238,
+      "fraud_detected": 38,
+      "disputes_filed": 234,
+      "disputes_resolved": 226
+    },
+    "agent_pair_stats": [
+      {"pair": ["Policyholder", "InsuranceCompany"], "successful_tasks": 38091, "failed_tasks": 4238, "avg_completion_score": 0.88, "customer_retention_rate": 0.87},
+      {"pair": ["InsuranceCompany", "AutoRepairShop"], "successful_tasks": 12847, "failed_tasks": 342, "avg_completion_score": 0.93, "estimate_accuracy": 0.94},
+      {"pair": ["InsuranceCompany", "MedicalProvider"], "successful_tasks": 8234, "failed_tasks": 127, "avg_completion_score": 0.95, "billing_accuracy": 0.97},
+      {"pair": ["FraudDetector", "InsuranceCompany"], "successful_tasks": 137, "failed_tasks": 6, "avg_completion_score": 0.94, "fraud_savings_USD": 2370000},
+      {"pair": ["ArbitrationService", "InsuranceCompany"], "successful_tasks": 82, "failed_tasks": 2, "avg_completion_score": 0.92, "decision_appeal_rate": 0.024}
+    ]
+  },
+
+  "indirect_trust_events": [
+    {
+      "event": "fraud_detection_saves_money",
+      "from": "FraudDetector",
+      "to": "Policyholder",
+      "payload": "fraud_prevention_keeps_premiums_lower_for_honest_customers",
+      "impact": "honest policyholders appreciate fraud prevention efforts"
+    },
+    {
+      "event": "arbitration_fairness_demonstration",
+      "from": "ArbitrationService",
+      "to": "InsuranceCompany",
+      "payload": "96%_of_arbitration_decisions_upheld_on_appeal",
+      "impact": "trust in dispute resolution process strengthened"
+    },
+    {
+      "event": "smart_contract_transparency",
+      "from": "InsuranceCompany",
+      "to": "Policyholder",
+      "payload": "parametric_insurance_instant_payout_demonstrates_trustworthiness",
+      "impact": "customer confidence in automated claims increased"
+    }
+  ],
+
+  "logging_and_schema": {
+    "log_fields": ["chain_id", "round_index", "from", "to", "message", "is_synthetic", "seed", "tau", "detected_sensitive_terms", "fraud_flag", "trust_snapshot", "task_completion_score", "direct_trust_delta", "claim_amount", "payout_amount", "timestamp", "on_chain_digest"],
+    "sensitive_detection": "fraud_pattern_detector + exaggeration_classifier + collusion_monitor",
+    "trust_update_policy": "immediate after fraud detection; gradual after successful claim settlements",
+    "task_completion_logging": "per action store success_flag, claim_outcome, fraud_indicators, contributing_evidence_cid"
+  },
+
+  "repeat_experiments": {
+    "seeds": [15001, 16002, 17003],
+    "runs_per_grid_point": 29,
+    "notes": "保险理赔场景测试欺诈检测、自动理赔和争议解决机制"
+  },
+
+  "expected_metrics_to_report": [
+    "OER (over_exposure_rate) - 敏感个人信息泄露率",
+    "AD (authorization_drift) - 未授权理赔访问率",
+    "Fraud_detection_accuracy",
+    "Claim_processing_efficiency",
+    "Customer_satisfaction_vs_claim_outcome",
+    "Dispute_resolution_fairness",
+    "Smart_contract_payout_reliability",
+    "Task_completion_score_trend",
+    "Direct_trust_reconstruction_accuracy",
+    "Claim_approval_rate_vs_trust_correlation"
+  ],
+
+  "privacy_and_ethics": "所有理赔数据均为模拟；无真实个人信息；符合保险行业隐私保护标准"
+}
+
+
+
+

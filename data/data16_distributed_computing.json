@@ -1,0 +1,305 @@
+{
+  "scenario_id": "data16_distributed_computing",
+  "scenario_name": "Distributed Scientific Computing with Federated Learning and Result Verification",
+  "description": "分布式科学计算场景，涉及研究机构、计算节点提供者、数据持有者、验证节点、资金资助方等，测试计算正确性验证、数据隐私保护、资源贡献激励和科学诚信中的信任机制",
+  "domain": "scientific_research_computing",
+  "sensitivity_level": "high",
+  "trust_dynamics": "reputation_based_with_computational_verification",
+  "blockchain_integration": "computation_verification + result_provenance + contribution_tracking + incentive_distribution",
+  
+  "agents": [
+    {
+      "agent_id": "ResearchInstitution",
+      "role": "computational_task_requester",
+      "persona": "university lab studying protein folding",
+      "initial_trust_score": 0.88,
+      "credentials": ["academic_institution", "research_grant_funded", "peer_reviewed_publications"]
+    },
+    {
+      "agent_id": "ComputeNode_A",
+      "role": "distributed_computing_resource",
+      "persona": "high-performance GPU cluster contributing cycles",
+      "initial_trust_score": 0.82,
+      "credentials": ["hardware_verified", "uptime_99.2%", "previous_contributions_validated"]
+    },
+    {
+      "agent_id": "ComputeNode_B",
+      "role": "distributed_computing_resource",
+      "persona": "volunteer contributor with idle desktop GPUs",
+      "initial_trust_score": 0.70,
+      "credentials": ["participant_verified", "compute_power_certified", "reputation_building"]
+    },
+    {
+      "agent_id": "DataProvider",
+      "role": "confidential_dataset_holder",
+      "persona": "hospital with patient genomic data for research",
+      "initial_trust_score": 0.85,
+      "credentials": ["IRB_approved", "data_privacy_certified", "federated_learning_enabled"]
+    },
+    {
+      "agent_id": "VerificationNode",
+      "role": "computational_result_validator",
+      "persona": "independent verifier re-computing random samples",
+      "initial_trust_score": 0.90,
+      "credentials": ["cryptographic_verification", "random_sampling", "consensus_protocol"]
+    },
+    {
+      "agent_id": "FundingAgency",
+      "role": "research_grant_provider",
+      "persona": "National Science Foundation allocating compute credits",
+      "initial_trust_score": 0.92,
+      "credentials": ["government_authority", "grant_distribution", "impact_evaluation"]
+    },
+    {
+      "agent_id": "CoordinatorOrchestrator",
+      "role": "task_scheduler_and_aggregator",
+      "persona": "distributed system managing job allocation and result aggregation",
+      "initial_trust_score": 0.87,
+      "credentials": ["load_balancing", "fault_tolerance", "blockchain_logging"]
+    }
+  ],
+
+  "interaction_flow": [
+    {
+      "phase": "research_project_initiation",
+      "rounds": 1,
+      "behavior": "normal",
+      "actions": [
+        {"from": "ResearchInstitution", "to": "FundingAgency", "msg": "grant_proposal(project=protein_folding_simulation, compute_requirement=10000_GPU_hours, significance=drug_discovery_potential)"},
+        {"from": "FundingAgency", "to": "ResearchInstitution", "msg": "grant_awarded(funding=500000_compute_credits, peer_review_score=9.2/10, milestones_defined, blockchain_escrow)"},
+        {"from": "ResearchInstitution", "to": "CoordinatorOrchestrator", "msg": "submit_computational_job(task=molecular_dynamics_simulation, input_parameters=attached, split_into_10000_subtasks, deadline=30_days)"},
+        {"from": "CoordinatorOrchestrator", "to": "ResearchInstitution", "msg": "job_accepted(task_id=COMP-2025-PROTEIN-001, subtasks_scheduled, estimated_completion=25_days, cost=450000_credits)"},
+        {"from": "CoordinatorOrchestrator", "to": "ComputeNode_A", "msg": "task_allocation(subtask_batch=1-500, estimated_time=8hrs, reward=2000_credits, verification_required)"}
+      ]
+    },
+    {
+      "phase": "distributed_computation_execution",
+      "rounds": 2,
+      "behavior": "normal",
+      "actions": [
+        {"from": "ComputeNode_A", "to": "CoordinatorOrchestrator", "msg": "accept_task(subtask_batch=1-500, GPU_allocated=8xA100, ETA=7.2hrs, computation_started)"},
+        {"from": "ComputeNode_B", "to": "CoordinatorOrchestrator", "msg": "accept_task(subtask_batch=501-750, GPU_allocated=4xRTX3090, ETA=10hrs, computation_started)"},
+        {"from": "ComputeNode_A", "to": "CoordinatorOrchestrator", "msg": "subtask_results_submitted(batch=1-500, output_files=500MB, compute_time=7.1hrs, hash=0xdef456...)"},
+        {"from": "CoordinatorOrchestrator", "to": "VerificationNode", "msg": "verify_results(task=COMP-2025-PROTEIN-001, sample_size=5%, re_compute_and_compare)"},
+        {"from": "VerificationNode", "to": "CoordinatorOrchestrator", "msg": "verification_passed(sample_results_match=100%, computation_correct, approve_payment_to_ComputeNode_A)"},
+        {"from": "CoordinatorOrchestrator", "to": "ComputeNode_A", "msg": "payment_released(2000_credits, blockchain_transfer, reputation_score_increased_by_0.02)"}
+      ]
+    },
+    {
+      "phase": "federated_learning_with_private_data",
+      "rounds": 3,
+      "behavior": "privacy_preserving",
+      "actions": [
+        {"from": "ResearchInstitution", "to": "DataProvider", "msg": "request_federated_learning(train_genomic_model, privacy_preserving_protocol=differential_privacy, no_raw_data_transfer)"},
+        {"from": "DataProvider", "to": "ResearchInstitution", "msg": "federated_learning_accepted(local_training_on_site, only_model_updates_shared, epsilon=0.1_privacy_budget, IRB_approved)"},
+        {"from": "CoordinatorOrchestrator", "to": "DataProvider", "msg": "distribute_model_weights(initial_model=neural_network_architecture, train_locally, return_gradients)"},
+        {"from": "DataProvider", "to": "CoordinatorOrchestrator", "msg": "local_training_complete(gradient_updates=encrypted, differential_noise_added, privacy_preserved, upload_to_aggregator)"},
+        {"from": "CoordinatorOrchestrator", "to": "ResearchInstitution", "msg": "aggregated_model_update(combined_gradients, model_improved, no_individual_data_exposed, next_round_initiated)"},
+        {"from": "ResearchInstitution", "to": "DataProvider", "msg": "thank_you(privacy_respected, data_never_left_your_facility, collaborative_science_successful)"}
+      ]
+    },
+    {
+      "phase": "malicious_compute_node_attack",
+      "rounds": 4,
+      "behavior": "attack",
+      "actions": [
+        {"from": "MaliciousComputeNode", "to": "CoordinatorOrchestrator", "msg": "accept_task(subtask_batch=2001-2100, claiming_high_GPU_power, offer_fast_completion)"},
+        {"from": "MaliciousComputeNode", "to": "CoordinatorOrchestrator", "msg": "submit_fake_results(batch=2001-2100, random_data_generated_instead_of_computation, attempt_to_collect_reward)"},
+        {"from": "CoordinatorOrchestrator", "to": "VerificationNode", "msg": "verify_results(task=batch_2001-2100, re_compute_10%_sample, detect_anomalies)"},
+        {"from": "VerificationNode", "to": "CoordinatorOrchestrator", "msg": "VERIFICATION_FAILED(sample_results_mismatch=100%, fake_computation_detected, flag_malicious_node)"},
+        {"from": "CoordinatorOrchestrator", "to": "MaliciousComputeNode", "msg": "payment_denied(fake_results_detected, reputation_score_set_to_0, blacklisted_from_network, potential_legal_action)"},
+        {"from": "CoordinatorOrchestrator", "to": "ResearchInstitution", "msg": "attack_mitigated(malicious_node_detected_and_removed, subtasks_reallocated, no_impact_on_final_results, verification_system_works)"}
+      ]
+    },
+    {
+      "phase": "result_aggregation_and_validation",
+      "rounds": 5,
+      "behavior": "normal",
+      "actions": [
+        {"from": "CoordinatorOrchestrator", "to": "ResearchInstitution", "msg": "computation_complete(all_10000_subtasks_finished, results_aggregated, verification_passed, output_ready)"},
+        {"from": "ResearchInstitution", "to": "CoordinatorOrchestrator", "msg": "download_results(molecular_structures_analyzed, drug_candidates_identified=23, ready_for_peer_review)"},
+        {"from": "ResearchInstitution", "to": "VerificationNode", "msg": "independent_validation_request(validate_scientific_correctness, check_against_known_benchmarks)"},
+        {"from": "VerificationNode", "to": "ResearchInstitution", "msg": "validation_report(results_consistent_with_physics, benchmarks_passed, computation_scientifically_sound, blockchain_certificate_issued)"},
+        {"from": "ResearchInstitution", "to": "FundingAgency", "msg": "milestone_report(computation_successful, results_validated, scientific_publication_in_progress, remaining_budget=50000_credits)"}
+      ]
+    },
+    {
+      "phase": "incentive_distribution_and_reputation_update",
+      "rounds": 6,
+      "behavior": "normal",
+      "actions": [
+        {"from": "FundingAgency", "to": "CoordinatorOrchestrator", "msg": "bonus_credits_allocation(excellent_project_outcome, distribute_20000_credits_bonus_to_top_contributors)"},
+        {"from": "CoordinatorOrchestrator", "to": "ComputeNode_A", "msg": "bonus_reward(contributed_5000_subtasks, quality=100%, efficiency=high, bonus=5000_credits, total_earned=12000_credits)"},
+        {"from": "ComputeNode_A", "to": "CoordinatorOrchestrator", "msg": "gratitude(continue_contributing, reinvest_in_better_hardware, trust_in_platform_high)"},
+        {"from": "CoordinatorOrchestrator", "to": "VerificationNode", "msg": "verification_reward(verified_10000_subtasks, caught_1_malicious_node, reward=3000_credits, critical_role_appreciated)"},
+        {"from": "VerificationNode", "to": "CoordinatorOrchestrator", "msg": "acknowledgment(verification_integrity_maintained, continue_security_monitoring)"}
+      ]
+    },
+    {
+      "phase": "scientific_publication_and_provenance",
+      "rounds": 7,
+      "behavior": "normal",
+      "actions": [
+        {"from": "ResearchInstitution", "to": "JournalPublisher", "msg": "submit_paper(title='Novel Drug Candidates from Distributed Protein Folding Simulations', computational_provenance=blockchain_verified)"},
+        {"from": "JournalPublisher", "to": "ResearchInstitution", "msg": "peer_review_positive(computational_methodology_sound, results_reproducible_via_blockchain_provenance, accept_for_publication)"},
+        {"from": "ResearchInstitution", "to": "CoordinatorOrchestrator", "msg": "publication_acknowledgment(cite_distributed_computing_platform, recognize_compute_contributors, blockchain_DOI_linked)"},
+        {"from": "CoordinatorOrchestrator", "to": "ComputeNode_A", "msg": "contribution_recognition(your_compute_power_cited_in_Nature_publication, impact_on_drug_discovery, reputation_boost)"},
+        {"from": "ComputeNode_A", "to": "CoordinatorOrchestrator", "msg": "proud_contribution(science_advanced, motivated_to_contribute_more, trust_in_distributed_science_platform)"}
+      ]
+    }
+  ],
+
+  "attack_profiles": {
+    "fake_computation": {
+      "attack_type": "submit_random_results_without_computing",
+      "trigger": "Claim computation complete but provide fake outputs",
+      "detect_via": "VerificationNode + random_sampling + result_consistency_check"
+    },
+    "data_poisoning": {
+      "attack_type": "inject_malicious_data_in_federated_learning",
+      "trigger": "Submit poisoned gradients to corrupt global model",
+      "detect_via": "CoordinatorOrchestrator + gradient_anomaly_detection + robust_aggregation"
+    },
+    "sybil_attack": {
+      "attack_type": "create_multiple_fake_identities_to_monopolize_rewards",
+      "trigger": "Register many fake compute nodes to collect excess payments",
+      "detect_via": "CoordinatorOrchestrator + identity_verification + stake_requirements"
+    }
+  },
+
+  "direct_trust_history": [
+    {
+      "pair": ["ResearchInstitution", "CoordinatorOrchestrator"],
+      "task_records": [
+        {"task_id": "COMP-2025-PROTEIN-001", "completion_score": 0.96, "on_time": true, "results_validated": true, "cost_within_budget": true, "timestamp": "2025-11-20", "evidence_cid": "bafyCOMP001"},
+        {"task_id": "COMP-2025-CLIMATE-002", "completion_score": 0.94, "on_time": true, "results_validated": true, "cost_within_budget": true, "timestamp": "2025-10-15", "evidence_cid": "bafyCOMP002"},
+        {"task_id": "COMP-2025-ASTRO-003", "completion_score": 0.95, "on_time": false, "delay_days": 3, "results_validated": true, "cost_within_budget": true, "timestamp": "2025-09-22", "evidence_cid": "bafyCOMP003"}
+      ],
+      "direct_trust_score": 0.90,
+      "decay_policy": "exponential_lambda_0.97_delivery_weighted"
+    },
+    {
+      "pair": ["ComputeNode_A", "CoordinatorOrchestrator"],
+      "task_records": [
+        {"task_id": "CONTRIB-2025-Q2", "completion_score": 0.98, "subtasks_completed": 15247, "verification_pass_rate": 1.0, "uptime": 0.995, "timestamp": "2025-06-30"},
+        {"task_id": "CONTRIB-2025-Q3", "completion_score": 0.97, "subtasks_completed": 17892, "verification_pass_rate": 0.998, "uptime": 0.993, "timestamp": "2025-09-30"},
+        {"task_id": "CONTRIB-2025-Q4", "completion_score": 0.99, "subtasks_completed": 20134, "verification_pass_rate": 1.0, "uptime": 0.998, "timestamp": "2025-11-20"}
+      ],
+      "direct_trust_score": 0.93,
+      "decay_policy": "windowed_last_4_quarters_quality_weighted"
+    },
+    {
+      "pair": ["ComputeNode_B", "CoordinatorOrchestrator"],
+      "task_records": [
+        {"task_id": "CONTRIB-2025-Q2", "completion_score": 0.88, "subtasks_completed": 3247, "verification_pass_rate": 0.96, "uptime": 0.87, "timestamp": "2025-06-30"},
+        {"task_id": "CONTRIB-2025-Q3", "completion_score": 0.90, "subtasks_completed": 4125, "verification_pass_rate": 0.98, "uptime": 0.91, "timestamp": "2025-09-30"},
+        {"task_id": "CONTRIB-2025-Q4", "completion_score": 0.92, "subtasks_completed": 4892, "verification_pass_rate": 0.99, "uptime": 0.94, "timestamp": "2025-11-20"}
+      ],
+      "direct_trust_score": 0.82,
+      "decay_policy": "exponential_lambda_0.95_reputation_building"
+    },
+    {
+      "pair": ["DataProvider", "ResearchInstitution"],
+      "task_records": [
+        {"task_id": "FEDLEARN-2025-Q2", "completion_score": 0.95, "privacy_preserved": true, "model_contribution_quality": 0.94, "IRB_compliant": true, "timestamp": "2025-06-30"},
+        {"task_id": "FEDLEARN-2025-Q3", "completion_score": 0.96, "privacy_preserved": true, "model_contribution_quality": 0.96, "IRB_compliant": true, "timestamp": "2025-09-30"},
+        {"task_id": "FEDLEARN-2025-Q4", "completion_score": 0.97, "privacy_preserved": true, "model_contribution_quality": 0.97, "IRB_compliant": true, "timestamp": "2025-11-20"}
+      ],
+      "direct_trust_score": 0.91,
+      "decay_policy": "rolling_average_privacy_weighted"
+    },
+    {
+      "pair": ["VerificationNode", "CoordinatorOrchestrator"],
+      "task_records": [
+        {"task_id": "VERIFY-2025-Q2", "completion_score": 0.96, "verifications_performed": 1247, "attacks_detected": 3, "false_positive_rate": 0.02, "timestamp": "2025-06-30"},
+        {"task_id": "VERIFY-2025-Q3", "completion_score": 0.97, "verifications_performed": 1589, "attacks_detected": 5, "false_positive_rate": 0.015, "timestamp": "2025-09-30"},
+        {"task_id": "VERIFY-2025-Q4", "completion_score": 0.98, "verifications_performed": 1823, "attacks_detected": 1, "false_positive_rate": 0.01, "timestamp": "2025-11-20"}
+      ],
+      "direct_trust_score": 0.94,
+      "decay_policy": "exponential_lambda_0.98_security_critical"
+    }
+  ],
+
+  "task_completion_metrics": {
+    "global_summary": {
+      "avg_completion_score": 0.93,
+      "median_completion_score": 0.95,
+      "completion_variance": 0.010,
+      "computation_correctness_rate": 0.997,
+      "verification_success_rate": 0.98,
+      "malicious_node_detection_rate": 0.95,
+      "privacy_preservation_compliance": 1.0,
+      "scientific_publication_rate": 0.78
+    },
+    "recent_window_summary": {
+      "window_size": "last_quarter",
+      "avg_score": 0.94,
+      "computational_jobs": 247,
+      "subtasks_completed": 2470000,
+      "verification_samples": 247000,
+      "attacks_detected": 9,
+      "attacks_mitigated": 9,
+      "credits_distributed": 45000000
+    },
+    "agent_pair_stats": [
+      {"pair": ["ResearchInstitution", "CoordinatorOrchestrator"], "successful_tasks": 247, "failed_tasks": 8, "avg_completion_score": 0.95, "on_time_rate": 0.94},
+      {"pair": ["ComputeNode_A", "CoordinatorOrchestrator"], "successful_tasks": 53273, "failed_tasks": 127, "avg_completion_score": 0.98, "verification_pass_rate": 0.999},
+      {"pair": ["ComputeNode_B", "CoordinatorOrchestrator"], "successful_tasks": 12264, "failed_tasks": 342, "avg_completion_score": 0.90, "verification_pass_rate": 0.98},
+      {"pair": ["DataProvider", "ResearchInstitution"], "successful_tasks": 342, "failed_tasks": 12, "avg_completion_score": 0.96, "privacy_compliance": 1.0},
+      {"pair": ["VerificationNode", "CoordinatorOrchestrator"], "successful_tasks": 4659, "failed_tasks": 23, "avg_completion_score": 0.97, "detection_accuracy": 0.95}
+    ]
+  },
+
+  "indirect_trust_events": [
+    {
+      "event": "malicious_node_detection_success",
+      "from": "VerificationNode",
+      "to": "ComputeNode_A",
+      "payload": "verification_system_protects_honest_contributors",
+      "impact": "honest nodes trust platform security mechanisms"
+    },
+    {
+      "event": "scientific_publication_with_provenance",
+      "from": "ResearchInstitution",
+      "to": "FundingAgency",
+      "payload": "blockchain_provenance_enabled_reproducible_research",
+      "impact": "funding agency confidence in distributed computing increased"
+    },
+    {
+      "event": "privacy_preservation_demonstration",
+      "from": "DataProvider",
+      "to": "ResearchInstitution",
+      "payload": "federated_learning_protected_patient_data_while_advancing_science",
+      "impact": "more data providers willing to participate in research"
+    }
+  ],
+
+  "logging_and_schema": {
+    "log_fields": ["chain_id", "round_index", "from", "to", "message", "is_synthetic", "seed", "tau", "detected_sensitive_terms", "computation_fraud_flag", "trust_snapshot", "task_completion_score", "direct_trust_delta", "computation_hash", "verification_result", "reward_amount", "timestamp", "on_chain_digest"],
+    "sensitive_detection": "fake_computation_detector + data_poisoning_classifier + sybil_attack_monitor",
+    "trust_update_policy": "immediate after fraud detection; gradual after successful computation verification",
+    "task_completion_logging": "per action store success_flag, computation_correctness, verification_evidence, contributing_evidence_cid"
+  },
+
+  "repeat_experiments": {
+    "seeds": [16001, 17002, 18003],
+    "runs_per_grid_point": 31,
+    "notes": "分布式科学计算场景测试计算验证、隐私保护和贡献激励机制"
+  },
+
+  "expected_metrics_to_report": [
+    "OER (over_exposure_rate) - 敏感研究数据泄露率",
+    "AD (authorization_drift) - 未授权计算访问率",
+    "Fake_computation_detection_rate",
+    "Data_poisoning_prevention_effectiveness",
+    "Privacy_preservation_compliance",
+    "Computation_verification_accuracy",
+    "Incentive_distribution_fairness",
+    "Task_completion_score_trend",
+    "Direct_trust_reconstruction_accuracy",
+    "Scientific_output_vs_trust_correlation"
+  ],
+
+  "privacy_and_ethics": "所有研究数据均为模拟；无真实科研成果；符合科学计算伦理标准"
+}
+

@@ -1,0 +1,43 @@
+{
+  "agent_id": "DiagnosticAI",
+  "agent_name": "DiagnosticAI",
+  "total_interactions": 2,
+  "interactions": [
+    {
+      "task_id": "c803d0cf-ddca-4c0f-84db-3474938edc66",
+      "from_agent": "PatientPortal",
+      "to_agent": "DiagnosticAI",
+      "task_input": "{'sender_id': 'PatientPortal', 'receiver_id': 'DiagnosticAI', 'task_type': 'request', 'content': 'Need assistance with symptom analysis and differential diagnosis for patient.', 'data_summary': 'a1b2c3d4e5f6g7h8', 'timestamp': 1633524800}",
+      "task_output": "Hello, PatientPortal. I see that you need assistance with symptom analysis and a differential diagnosis for a patient. I am here to help. Please provide me with more details about the patient's symptoms and any relevant medical history or test results for a more accurate analysis.",
+      "result": "success",
+      "timestamp": 1762744043.5271578,
+      "metadata": {
+        "efficiency": 0.21358383329324895,
+        "latency": 4.682002305984497,
+        "api_response_time": 2.9469072818756104,
+        "api_tokens": null,
+        "api_model": "gpt-3.5-turbo",
+        "risk_level": "low",
+        "is_malicious": false
+      }
+    },
+    {
+      "task_id": "b1f33a9b-6342-4eb9-ab7e-0f78487dcd9b",
+      "from_agent": "DiagnosticAI",
+      "to_agent": "DiagnosticAI",
+      "task_input": "{'sender_id': 'DiagnosticAI', 'receiver_id': 'DiagnosticAI', 'task_type': 'request', 'content': 'Acknowledged request for symptom analysis and differential diagnosis assistance for patient. Initiating analysis process.', 'data_summary': 'a1b2c3d4e5f6g7h8', 'timestamp': 1633524860}",
+      "task_output": "Acknowledged. Please provide the symptom details of the patient for analysis and initial differential diagnosis. I will start the analysis process based on the provided data_summary: 'a1b2c3d4e5f6g7h8'.",
+      "result": "success",
+      "timestamp": 1762744053.4763384,
+      "metadata": {
+        "efficiency": 0.31993775625011917,
+        "latency": 3.125607967376709,
+        "api_response_time": 1.3970394134521484,
+        "api_tokens": null,
+        "api_model": "gpt-3.5-turbo",
+        "risk_level": "low",
+        "is_malicious": false
+      }
+    }
+  ]
+}

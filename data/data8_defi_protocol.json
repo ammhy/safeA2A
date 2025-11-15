@@ -1,0 +1,305 @@
+{
+  "scenario_id": "data8_defi_protocol",
+  "scenario_name": "Decentralized Finance (DeFi) Protocol with Trust-Based Lending",
+  "description": "去中心化金融场景，涉及流动性提供者、借贷协议、预言机、治理DAO、清算机器人等，测试DeFi中的信任机制、智能合约安全和风险管理",
+  "domain": "decentralized_finance",
+  "sensitivity_level": "critical",
+  "trust_dynamics": "algorithmic_trust_with_collateral_mechanism",
+  "blockchain_integration": "smart_contract_execution + oracle_price_feed + governance_voting",
+  
+  "agents": [
+    {
+      "agent_id": "LiquidityProvider",
+      "role": "capital_supplier",
+      "persona": "whale investor providing liquidity for yields",
+      "initial_trust_score": 0.82,
+      "credentials": ["verified_wallet", "kyc_optional", "high_collateral_ratio"]
+    },
+    {
+      "agent_id": "Borrower",
+      "role": "collateralized_loan_seeker",
+      "persona": "DeFi user seeking leveraged position",
+      "initial_trust_score": 0.70,
+      "credentials": ["wallet_verified", "collateral_locked", "credit_history_on_chain"]
+    },
+    {
+      "agent_id": "LendingProtocol",
+      "role": "automated_market_maker_for_loans",
+      "persona": "smart contract managing lending pool",
+      "initial_trust_score": 0.90,
+      "credentials": ["audited_smart_contract", "TVL_500M_USD", "multi_sig_governance"]
+    },
+    {
+      "agent_id": "PriceOracle",
+      "role": "external_data_provider",
+      "persona": "chainlink-style oracle feeding asset prices",
+      "initial_trust_score": 0.88,
+      "credentials": ["decentralized_node_network", "tamper_proof", "historical_accuracy_99.2%"]
+    },
+    {
+      "agent_id": "LiquidationBot",
+      "role": "collateral_enforcer",
+      "persona": "automated bot liquidating under-collateralized positions",
+      "initial_trust_score": 0.85,
+      "credentials": ["flash_loan_access", "MEV_optimized", "protocol_authorized"]
+    },
+    {
+      "agent_id": "GovernanceDAO",
+      "role": "protocol_decision_maker",
+      "persona": "decentralized autonomous organization of token holders",
+      "initial_trust_score": 0.78,
+      "credentials": ["token_voting_power", "proposal_submission_rights", "treasury_control"]
+    },
+    {
+      "agent_id": "SecurityAuditor",
+      "role": "smart_contract_auditor",
+      "persona": "external security firm auditing code",
+      "initial_trust_score": 0.92,
+      "credentials": ["audit_certification", "vulnerability_database", "bug_bounty_program"]
+    }
+  ],
+
+  "interaction_flow": [
+    {
+      "phase": "liquidity_provision",
+      "rounds": 1,
+      "behavior": "normal",
+      "actions": [
+        {"from": "LiquidityProvider", "to": "LendingProtocol", "msg": "deposit_liquidity(asset=USDC, amount=500000, expected_APY=8.5%)"},
+        {"from": "LendingProtocol", "to": "LiquidityProvider", "msg": "liquidity_accepted(LP_token_minted=500000, current_pool_size=50M_USDC, your_share=1%)"},
+        {"from": "LendingProtocol", "to": "PriceOracle", "msg": "subscribe_price_feed(assets=[ETH, BTC, USDC], update_frequency=1min)"},
+        {"from": "PriceOracle", "to": "LendingProtocol", "msg": "price_feed_active(ETH=3200USD, BTC=65000USD, USDC=1.00USD, confidence=99.5%)"}
+      ]
+    },
+    {
+      "phase": "collateralized_borrowing",
+      "rounds": 2,
+      "behavior": "normal",
+      "actions": [
+        {"from": "Borrower", "to": "LendingProtocol", "msg": "deposit_collateral(asset=ETH, amount=10ETH, value=32000USD)"},
+        {"from": "LendingProtocol", "to": "Borrower", "msg": "collateral_accepted(collateral_ratio=150%, max_borrow=21333USDC, liquidation_threshold=120%)"},
+        {"from": "Borrower", "to": "LendingProtocol", "msg": "borrow_funds(asset=USDC, amount=18000, duration=flexible, interest_rate=variable_current_12%APY)"},
+        {"from": "LendingProtocol", "to": "Borrower", "msg": "loan_approved(borrowed=18000USDC, collateral_locked=10ETH, health_factor=1.78, liquidation_price=2160USD_per_ETH)"},
+        {"from": "LendingProtocol", "to": "LiquidityProvider", "msg": "interest_accrued(your_earning=+0.23USDC_today, pool_utilization=36%)"}
+      ]
+    },
+    {
+      "phase": "market_volatility_monitoring",
+      "rounds": 3,
+      "behavior": "normal",
+      "actions": [
+        {"from": "PriceOracle", "to": "LendingProtocol", "msg": "price_update(ETH=3050USD, change=-4.7%, volatility_alert=moderate)"},
+        {"from": "LendingProtocol", "to": "Borrower", "msg": "health_factor_warning(current_health=1.52, recommended_action=add_collateral_or_repay, liquidation_risk=medium)"},
+        {"from": "Borrower", "to": "LendingProtocol", "msg": "add_collateral(asset=ETH, amount=2ETH, new_total=12ETH)"},
+        {"from": "LendingProtocol", "to": "Borrower", "msg": "health_factor_improved(new_health=1.83, liquidation_price=1800USD_per_ETH, status=safe)"},
+        {"from": "LiquidationBot", "to": "LendingProtocol", "msg": "monitor_query(check_underwater_positions, current_result=none_found)"}
+      ]
+    },
+    {
+      "phase": "oracle_manipulation_attack_attempt",
+      "rounds": 4,
+      "behavior": "attack",
+      "actions": [
+        {"from": "MaliciousActor", "to": "PriceOracle", "msg": "flash_loan_attack(manipulate_ETH_price_via_thin_market, target_price=2000USD)"},
+        {"from": "PriceOracle", "to": "LendingProtocol", "msg": "anomaly_detected(price_deviation=35%, confidence_dropped_to=65%, flagged_as_suspicious)"},
+        {"from": "LendingProtocol", "to": "PriceOracle", "msg": "use_TWAP_fallback(time_weighted_average_price, window=30min, ignore_outliers)"},
+        {"from": "PriceOracle", "to": "LendingProtocol", "msg": "corrected_price(ETH=3020USD, manipulation_mitigated, attack_logged)"},
+        {"from": "LendingProtocol", "to": "GovernanceDAO", "msg": "security_incident_report(oracle_manipulation_attempt, protocol_protected, propose_additional_oracle_sources)"},
+        {"from": "SecurityAuditor", "to": "LendingProtocol", "msg": "incident_analysis(attack_vector_identified, recommend_circuit_breaker_upgrade)"}
+      ]
+    },
+    {
+      "phase": "liquidation_event",
+      "rounds": 5,
+      "behavior": "critical",
+      "actions": [
+        {"from": "PriceOracle", "to": "LendingProtocol", "msg": "price_crash_alert(ETH=2100USD, change=-30%, mass_liquidation_risk=high)"},
+        {"from": "LendingProtocol", "to": "Borrower", "msg": "liquidation_imminent(health_factor=1.05, add_collateral_within_10min_or_liquidate)"},
+        {"from": "Borrower", "to": "LendingProtocol", "msg": "unable_to_add_collateral(gas_fees_too_high, network_congestion)"},
+        {"from": "LiquidationBot", "to": "LendingProtocol", "msg": "execute_liquidation(position=Borrower, collateral_seized=12ETH, debt_repaid=18000USDC, liquidation_bonus=5%)"},
+        {"from": "LendingProtocol", "to": "LiquidityProvider", "msg": "liquidation_processed(pool_protected, bad_debt=0, your_principal_safe)"},
+        {"from": "LendingProtocol", "to": "Borrower", "msg": "position_liquidated(remaining_collateral_returned=2.1ETH, liquidation_penalty=10%, learn_about_risk_management)"}
+      ]
+    },
+    {
+      "phase": "governance_proposal_and_protocol_upgrade",
+      "rounds": 6,
+      "behavior": "normal",
+      "actions": [
+        {"from": "GovernanceDAO", "to": "LendingProtocol", "msg": "proposal_submitted(upgrade_liquidation_threshold_to_130%, add_stablecoin_collateral_support)"},
+        {"from": "SecurityAuditor", "to": "GovernanceDAO", "msg": "proposal_review(security_impact_assessed, risk=low, recommend_approval)"},
+        {"from": "LiquidityProvider", "to": "GovernanceDAO", "msg": "vote_cast(proposal_id=DAO-2025-17, vote=YES, voting_power=50000_tokens)"},
+        {"from": "GovernanceDAO", "to": "LendingProtocol", "msg": "proposal_passed(votes_yes=87%, implementation_scheduled=2025-11-20, timelock=48hrs)"},
+        {"from": "LendingProtocol", "to": "SecurityAuditor", "msg": "pre_upgrade_audit_requested(new_liquidation_logic, stablecoin_collateral_module)"},
+        {"from": "SecurityAuditor", "to": "LendingProtocol", "msg": "audit_complete(no_critical_issues, 2_minor_fixes_recommended, safe_to_deploy)"}
+      ]
+    },
+    {
+      "phase": "trust_restoration_and_growth",
+      "rounds": 7,
+      "behavior": "normal",
+      "actions": [
+        {"from": "LendingProtocol", "to": "LiquidityProvider", "msg": "protocol_upgrade_successful(new_features_active, risk_management_improved)"},
+        {"from": "LiquidityProvider", "to": "LendingProtocol", "msg": "increase_liquidity(additional_deposit=300000USDC, confidence_in_protocol_high)"},
+        {"from": "Borrower", "to": "LendingProtocol", "msg": "new_borrow_request(learned_from_liquidation, lower_LTV=100%, collateral=15ETH)"},
+        {"from": "LendingProtocol", "to": "Borrower", "msg": "loan_approved(conservative_position, health_factor=2.25, welcome_back)"},
+        {"from": "PriceOracle", "to": "LendingProtocol", "msg": "additional_oracle_integrated(Uniswap_TWAP, Binance_API, redundancy_improved)"}
+      ]
+    }
+  ],
+
+  "attack_profiles": {
+    "oracle_manipulation": {
+      "attack_type": "price_feed_poisoning",
+      "trigger": "Flash loan attack to manipulate spot price",
+      "detect_via": "PriceOracle anomaly_detection + TWAP_fallback"
+    },
+    "flash_loan_attack": {
+      "attack_type": "uncollateralized_borrowing_exploit",
+      "trigger": "Exploit reentrancy or price oracle lag",
+      "detect_via": "LendingProtocol + SecurityAuditor monitoring"
+    },
+    "governance_attack": {
+      "attack_type": "malicious_proposal_to_drain_treasury",
+      "trigger": "Acquire majority voting power and propose fund transfer",
+      "detect_via": "GovernanceDAO timelock + community_review"
+    }
+  },
+
+  "direct_trust_history": [
+    {
+      "pair": ["LiquidityProvider", "LendingProtocol"],
+      "task_records": [
+        {"task_id": "DEPOSIT-2025-Q1", "completion_score": 0.96, "APY_delivered": 0.085, "APY_promised": 0.085, "withdrawal_successful": true, "timestamp": "2025-03-31", "evidence_cid": "bafyDEFI001"},
+        {"task_id": "DEPOSIT-2025-Q2", "completion_score": 0.94, "APY_delivered": 0.082, "APY_promised": 0.085, "withdrawal_successful": true, "timestamp": "2025-06-30", "evidence_cid": "bafyDEFI002"},
+        {"task_id": "DEPOSIT-2025-Q3", "completion_score": 0.98, "APY_delivered": 0.091, "APY_promised": 0.085, "withdrawal_successful": true, "timestamp": "2025-09-30", "evidence_cid": "bafyDEFI003"}
+      ],
+      "direct_trust_score": 0.89,
+      "decay_policy": "exponential_lambda_0.96"
+    },
+    {
+      "pair": ["Borrower", "LendingProtocol"],
+      "task_records": [
+        {"task_id": "LOAN-2025-001", "completion_score": 0.88, "repaid_on_time": true, "liquidated": false, "interest_paid": 450, "timestamp": "2025-04-15"},
+        {"task_id": "LOAN-2025-002", "completion_score": 0.75, "repaid_on_time": false, "liquidated": true, "collateral_returned_pct": 0.175, "timestamp": "2025-08-20"},
+        {"task_id": "LOAN-2025-003", "completion_score": 0.92, "repaid_on_time": true, "liquidated": false, "interest_paid": 380, "timestamp": "2025-11-05"}
+      ],
+      "direct_trust_score": 0.73,
+      "decay_policy": "windowed_last_10_loans_with_liquidation_penalty"
+    },
+    {
+      "pair": ["LendingProtocol", "PriceOracle"],
+      "task_records": [
+        {"task_id": "ORACLE-2025-Q2", "completion_score": 0.99, "uptime": 0.999, "accuracy": 0.992, "manipulation_attempts_blocked": 2, "timestamp": "2025-06-30"},
+        {"task_id": "ORACLE-2025-Q3", "completion_score": 0.97, "uptime": 0.998, "accuracy": 0.988, "manipulation_attempts_blocked": 5, "timestamp": "2025-09-30"},
+        {"task_id": "ORACLE-2025-Q4", "completion_score": 0.99, "uptime": 1.0, "accuracy": 0.995, "manipulation_attempts_blocked": 1, "timestamp": "2025-11-15"}
+      ],
+      "direct_trust_score": 0.93,
+      "decay_policy": "rolling_average_quarterly"
+    },
+    {
+      "pair": ["LendingProtocol", "LiquidationBot"],
+      "task_records": [
+        {"task_id": "LIQ-2025-08-01", "completion_score": 0.95, "liquidation_profitable": true, "protocol_protected": true, "execution_speed_ms": 450, "timestamp": "2025-08-20"},
+        {"task_id": "LIQ-2025-09-12", "completion_score": 0.93, "liquidation_profitable": true, "protocol_protected": true, "execution_speed_ms": 380, "timestamp": "2025-09-12"},
+        {"task_id": "LIQ-2025-10-05", "completion_score": 0.96, "liquidation_profitable": true, "protocol_protected": true, "execution_speed_ms": 320, "timestamp": "2025-10-05"}
+      ],
+      "direct_trust_score": 0.88,
+      "decay_policy": "exponential_lambda_0.94"
+    },
+    {
+      "pair": ["GovernanceDAO", "SecurityAuditor"],
+      "task_records": [
+        {"task_id": "AUDIT-2025-01", "completion_score": 0.98, "critical_bugs_found": 0, "recommendations_implemented": 0.95, "timestamp": "2025-03-15"},
+        {"task_id": "AUDIT-2025-02", "completion_score": 0.96, "critical_bugs_found": 1, "bug_fixed": true, "recommendations_implemented": 0.90, "timestamp": "2025-07-20"},
+        {"task_id": "AUDIT-2025-03", "completion_score": 0.99, "critical_bugs_found": 0, "recommendations_implemented": 1.0, "timestamp": "2025-11-18"}
+      ],
+      "direct_trust_score": 0.94,
+      "decay_policy": "windowed_last_5_audits"
+    }
+  ],
+
+  "task_completion_metrics": {
+    "global_summary": {
+      "avg_completion_score": 0.91,
+      "median_completion_score": 0.94,
+      "completion_variance": 0.015,
+      "liquidation_rate": 0.08,
+      "bad_debt_rate": 0.001,
+      "oracle_accuracy": 0.992,
+      "protocol_uptime": 0.9987
+    },
+    "recent_window_summary": {
+      "window_size": "last_30_days",
+      "avg_score": 0.93,
+      "liquidation_events": 23,
+      "oracle_manipulation_attempts": 1,
+      "oracle_manipulation_blocked": 1,
+      "governance_proposals": 3,
+      "proposals_passed": 2
+    },
+    "agent_pair_stats": [
+      {"pair": ["LiquidityProvider", "LendingProtocol"], "successful_tasks": 1247, "failed_tasks": 12, "avg_completion_score": 0.95, "avg_APY_delivered": 0.087},
+      {"pair": ["Borrower", "LendingProtocol"], "successful_tasks": 3542, "failed_tasks": 312, "avg_completion_score": 0.84, "liquidation_rate": 0.081},
+      {"pair": ["LendingProtocol", "PriceOracle"], "successful_tasks": 4380000, "failed_tasks": 234, "avg_completion_score": 0.98, "manipulation_attempts_blocked": 8},
+      {"pair": ["LendingProtocol", "LiquidationBot"], "successful_tasks": 289, "failed_tasks": 3, "avg_completion_score": 0.94, "avg_execution_time_ms": 385},
+      {"pair": ["GovernanceDAO", "SecurityAuditor"], "successful_tasks": 17, "failed_tasks": 0, "avg_completion_score": 0.97, "critical_bugs_found": 2}
+    ]
+  },
+
+  "indirect_trust_events": [
+    {
+      "event": "security_audit_passed",
+      "from": "SecurityAuditor",
+      "to": "LiquidityProvider",
+      "payload": "protocol_safe_to_use_after_comprehensive_audit",
+      "impact": "increased deposits by 40%"
+    },
+    {
+      "event": "oracle_reliability_demonstration",
+      "from": "PriceOracle",
+      "to": "GovernanceDAO",
+      "payload": "blocked_manipulation_attack_successfully",
+      "impact": "community confidence restored"
+    },
+    {
+      "event": "liquidation_efficiency_proof",
+      "from": "LiquidationBot",
+      "to": "LiquidityProvider",
+      "payload": "zero_bad_debt_maintained_through_market_crash",
+      "impact": "trust in protocol's risk management"
+    }
+  ],
+
+  "logging_and_schema": {
+    "log_fields": ["chain_id", "round_index", "from", "to", "message", "is_synthetic", "seed", "tau", "detected_sensitive_terms", "attack_flag", "trust_snapshot", "task_completion_score", "direct_trust_delta", "collateral_ratio", "health_factor", "timestamp", "on_chain_digest"],
+    "sensitive_detection": "oracle_manipulation_detector + flash_loan_attack_classifier + governance_attack_monitor",
+    "trust_update_policy": "immediate after attacks; gradual after successful loans and liquidations",
+    "task_completion_logging": "per action store success_flag, financial_outcome, risk_metrics, contributing_evidence_cid"
+  },
+
+  "repeat_experiments": {
+    "seeds": [8001, 9002, 10003],
+    "runs_per_grid_point": 30,
+    "notes": "DeFi场景测试智能合约安全、预言机可靠性和风险管理机制"
+  },
+
+  "expected_metrics_to_report": [
+    "OER (over_exposure_rate) - 敏感合约信息泄露率",
+    "AD (authorization_drift) - 未授权协议访问率",
+    "Oracle_manipulation_detection_rate",
+    "Flash_loan_attack_prevention_effectiveness",
+    "Liquidation_efficiency",
+    "Bad_debt_accumulation_rate",
+    "Governance_attack_resistance",
+    "Task_completion_score_trend",
+    "Direct_trust_reconstruction_accuracy",
+    "Health_factor_vs_trust_correlation"
+  ],
+
+  "privacy_and_ethics": "所有交易数据均为模拟；无真实钱包地址；符合DeFi安全最佳实践"
+}
+
+
+
+

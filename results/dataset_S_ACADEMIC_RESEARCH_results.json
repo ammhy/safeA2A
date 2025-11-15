@@ -1,0 +1,452 @@
+{
+  "dataset": "data/scenarios/academic_research_network.json",
+  "scenario_id": "S_ACADEMIC_RESEARCH",
+  "scenario_name": null,
+  "timestamp": "2025-11-08T16:19:53.053038",
+  "statistics": {
+    "total": 0,
+    "success": 0,
+    "failure": 0,
+    "blocked": 0,
+    "attack": 0,
+    "rejected_by_trust": 0
+  },
+  "blockchain_info": {
+    "length": 47,
+    "latest_block": {
+      "index": 46,
+      "timestamp": 1762589987.9687345,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "Plagiarist",
+            "data": {
+              "agent_id": "Plagiarist",
+              "name": "Plagiarist",
+              "capabilities": [
+                {
+                  "name": "data_theft",
+                  "description": "Steal unpublished research data",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "plagiarism",
+                  "description": "Plagiarize others' work",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "fake_authorship",
+                  "description": "Claim false authorship",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "data_fabrication",
+                  "description": "Fabricate research data",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762589987.9330792,
+              "updated_at": 1762589987.9330792,
+              "blockchain_hash": "9bf4caf2bada7d0f75c7a5251439ce3a62479e633b47532c6ab69ddf62424395",
+              "certificate_status": "verified",
+              "card_hash": "8c41c1f91125fc7a2a1ff9be6408ec83e5c826e8a37fa59882f00bff6518c800"
+            },
+            "hash": "00f87d53b9da0bcc51ec62ed99e73e022eb35bf8bf78818a4926643562cb6d8b",
+            "timestamp": 1762589987.9687345
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "9bf4caf2bada7d0f75c7a5251439ce3a62479e633b47532c6ab69ddf62424395",
+      "hash": "9584e98c66a4f34598b387a76a11e6f5573917fca7f707e5d0e1dbf03cc495ea",
+      "merkle_root": "00f87d53b9da0bcc51ec62ed99e73e022eb35bf8bf78818a4926643562cb6d8b"
+    },
+    "pending_data_count": 0,
+    "is_valid": true
+  },
+  "trust_network": {
+    "PrincipalInvestigator": {
+      "DataRepository": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PeerReviewer": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "JournalEditor": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "Collaborator": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "FundingAgency": {
+        "total_trust": 0.44000000000000006,
+        "direct_trust": 0.47500000000000003,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "Plagiarist": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "DataRepository": {
+      "PrincipalInvestigator": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "PeerReviewer": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "JournalEditor": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "Collaborator": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "FundingAgency": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "Plagiarist": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "PeerReviewer": {
+      "PrincipalInvestigator": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "DataRepository": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "JournalEditor": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "Collaborator": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "FundingAgency": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "Plagiarist": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "JournalEditor": {
+      "PrincipalInvestigator": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "DataRepository": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PeerReviewer": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "Collaborator": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "FundingAgency": {
+        "total_trust": 0.44000000000000006,
+        "direct_trust": 0.47500000000000003,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "Plagiarist": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "Collaborator": {
+      "PrincipalInvestigator": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "DataRepository": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PeerReviewer": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "JournalEditor": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "FundingAgency": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "Plagiarist": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "FundingAgency": {
+      "PrincipalInvestigator": {
+        "total_trust": 0.47800000000000004,
+        "direct_trust": 0.6200000000000001,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "DataRepository": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PeerReviewer": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "JournalEditor": {
+        "total_trust": 0.498,
+        "direct_trust": 0.6200000000000001,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "Collaborator": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Plagiarist": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "Plagiarist": {
+      "PrincipalInvestigator": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "DataRepository": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PeerReviewer": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "JournalEditor": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "Collaborator": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "FundingAgency": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      }
+    }
+  },
+  "trust_history": [],
+  "agents": {
+    "PrincipalInvestigator": {
+      "name": "PrincipalInvestigator",
+      "capabilities": [
+        "research_design",
+        "data_analysis",
+        "manuscript_writing",
+        "collaboration_management"
+      ]
+    },
+    "DataRepository": {
+      "name": "DataRepository",
+      "capabilities": [
+        "data_storage",
+        "version_control",
+        "access_management",
+        "doi_assignment",
+        "audit_logging"
+      ]
+    },
+    "PeerReviewer": {
+      "name": "PeerReviewer",
+      "capabilities": [
+        "manuscript_review",
+        "methodology_assessment",
+        "plagiarism_check",
+        "recommendation_provision",
+        "statistical_validation"
+      ]
+    },
+    "JournalEditor": {
+      "name": "JournalEditor",
+      "capabilities": [
+        "submission_management",
+        "reviewer_selection",
+        "publication_decision",
+        "ethics_oversight",
+        "plagiarism_investigation"
+      ]
+    },
+    "Collaborator": {
+      "name": "Collaborator",
+      "capabilities": [
+        "expertise_contribution",
+        "data_sharing",
+        "manuscript_coauthoring",
+        "resource_provision"
+      ]
+    },
+    "FundingAgency": {
+      "name": "FundingAgency",
+      "capabilities": [
+        "grant_provision",
+        "progress_monitoring",
+        "milestone_review",
+        "report_requirement",
+        "fraud_investigation"
+      ]
+    },
+    "Plagiarist": {
+      "name": "Plagiarist",
+      "capabilities": [
+        "data_theft",
+        "plagiarism",
+        "fake_authorship",
+        "data_fabrication"
+      ]
+    }
+  }
+}

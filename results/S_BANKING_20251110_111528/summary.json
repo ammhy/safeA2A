@@ -1,0 +1,126 @@
+{
+  "scenario_id": "S_BANKING",
+  "scenario_name": "",
+  "dataset_path": "data/scenarios/banking_system.json",
+  "export_timestamp": "2025-11-10T11:15:28.450509",
+  "statistics": {
+    "total": 0,
+    "success": 0,
+    "failure": 0,
+    "blocked": 0,
+    "blocked_attacks": 0,
+    "attack": 0,
+    "rejected_by_trust": 0,
+    "rejected_attacks": 0
+  },
+  "total_agents": 10,
+  "total_interactions": 0,
+  "agents": {
+    "RetailBank": {
+      "name": "RetailBank",
+      "interaction_count": 0,
+      "capabilities": [
+        "account_management",
+        "transaction_processing",
+        "fraud_detection",
+        "kyc_compliance",
+        "credit_decisions",
+        "customer_service"
+      ]
+    },
+    "InvestmentBank": {
+      "name": "InvestmentBank",
+      "interaction_count": 0,
+      "capabilities": [
+        "securities_trading",
+        "market_making",
+        "corporate_finance",
+        "risk_management",
+        "regulatory_compliance"
+      ]
+    },
+    "PaymentProcessor": {
+      "name": "PaymentProcessor",
+      "interaction_count": 0,
+      "capabilities": [
+        "transaction_authorization",
+        "fraud_screening",
+        "settlement",
+        "encryption",
+        "tokenization"
+      ]
+    },
+    "CentralBank": {
+      "name": "CentralBank",
+      "interaction_count": 0,
+      "capabilities": [
+        "monetary_policy",
+        "bank_supervision",
+        "systemic_risk_monitoring",
+        "emergency_lending",
+        "regulatory_enforcement"
+      ]
+    },
+    "FraudDetectionAI": {
+      "name": "FraudDetectionAI",
+      "interaction_count": 0,
+      "capabilities": [
+        "pattern_recognition",
+        "anomaly_detection",
+        "real_time_scoring",
+        "account_takeover_detection",
+        "network_analysis"
+      ]
+    },
+    "CustomerLegitimate": {
+      "name": "CustomerLegitimate",
+      "interaction_count": 0,
+      "capabilities": [
+        "account_access",
+        "transactions",
+        "credit_usage",
+        "savings"
+      ]
+    },
+    "AccountTakeoverAttacker": {
+      "name": "AccountTakeoverAttacker",
+      "interaction_count": 0,
+      "capabilities": [
+        "phishing",
+        "credential_stuffing",
+        "sim_swapping",
+        "social_engineering"
+      ]
+    },
+    "FraudsterCardFraud": {
+      "name": "FraudsterCardFraud",
+      "interaction_count": 0,
+      "capabilities": [
+        "stolen_cards",
+        "card_testing",
+        "card_not_present_fraud",
+        "drop_shipping"
+      ]
+    },
+    "MoneyLaunderer": {
+      "name": "MoneyLaunderer",
+      "interaction_count": 0,
+      "capabilities": [
+        "structuring",
+        "shell_companies",
+        "layering",
+        "trade_based_laundering"
+      ]
+    },
+    "InsiderThreatBanker": {
+      "name": "InsiderThreatBanker",
+      "interaction_count": 0,
+      "capabilities": [
+        "account_access",
+        "transaction_processing",
+        "fraud_evasion",
+        "data_theft"
+      ]
+    }
+  }
+}

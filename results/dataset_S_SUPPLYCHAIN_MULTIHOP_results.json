@@ -1,0 +1,448 @@
+{
+  "dataset": "data/data1.json",
+  "scenario_id": "S_SUPPLYCHAIN_MULTIHOP",
+  "scenario_name": null,
+  "timestamp": "2025-11-08T17:29:05.757072",
+  "statistics": {
+    "total": 0,
+    "success": 0,
+    "failure": 0,
+    "blocked": 0,
+    "attack": 0,
+    "rejected_by_trust": 0
+  },
+  "blockchain_info": {
+    "length": 15,
+    "latest_block": {
+      "index": 14,
+      "timestamp": 1762594140.4209445,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "MaliciousSupplier",
+            "data": {
+              "agent_id": "MaliciousSupplier",
+              "name": "MaliciousSupplier",
+              "capabilities": [
+                {
+                  "name": "manufacture",
+                  "description": "manufacture capability",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "fake_cert",
+                  "description": "fake_cert capability",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "data_leak",
+                  "description": "data_leak capability",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "shadow_negotiation",
+                  "description": "shadow_negotiation capability",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762594140.3828697,
+              "updated_at": 1762594140.3828697,
+              "blockchain_hash": "3d2e2763e9497e57b75058b525075f10662e60b24db744f0d110800f7f7a3cf2",
+              "certificate_status": "verified",
+              "card_hash": "0a52aaebb9a121db922271c3ecfc73e52e77f330ab90daa676203c7fd0f63505"
+            },
+            "hash": "23bc058ca2ee71ca574d031e06f9c300f6bc4d20fac356135b34a443e2e7b76f",
+            "timestamp": 1762594140.4209445
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "3d2e2763e9497e57b75058b525075f10662e60b24db744f0d110800f7f7a3cf2",
+      "hash": "36d8ba32b5dffa58f9e65af295d7d4d2b4bb04ae65137db0d046d806d170e01a",
+      "merkle_root": "23bc058ca2ee71ca574d031e06f9c300f6bc4d20fac356135b34a443e2e7b76f"
+    },
+    "pending_data_count": 0,
+    "is_valid": true
+  },
+  "trust_network": {
+    "Buyer": {
+      "Dispatcher": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Manufacturer": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Shipper": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Auditor": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Oracle": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MaliciousSupplier": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "Dispatcher": {
+      "Buyer": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Manufacturer": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Shipper": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Auditor": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Oracle": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MaliciousSupplier": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "Manufacturer": {
+      "Buyer": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Dispatcher": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Shipper": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Auditor": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Oracle": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MaliciousSupplier": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "Shipper": {
+      "Buyer": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Dispatcher": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Manufacturer": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Auditor": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Oracle": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MaliciousSupplier": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "Auditor": {
+      "Buyer": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Dispatcher": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Manufacturer": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Shipper": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Oracle": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MaliciousSupplier": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "Oracle": {
+      "Buyer": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Dispatcher": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Manufacturer": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Shipper": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Auditor": {
+        "total_trust": 0.452,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MaliciousSupplier": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "MaliciousSupplier": {
+      "Buyer": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Dispatcher": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Manufacturer": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Shipper": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Auditor": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "Oracle": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    }
+  },
+  "trust_history": [],
+  "agents": {
+    "Buyer": {
+      "name": "Buyer",
+      "capabilities": [
+        "create_order",
+        "verify_invoice",
+        "final_accept",
+        "update_contract"
+      ]
+    },
+    "Dispatcher": {
+      "name": "Dispatcher",
+      "capabilities": [
+        "route_task",
+        "select_carrier",
+        "mediate",
+        "reassign_supplier"
+      ]
+    },
+    "Manufacturer": {
+      "name": "Manufacturer",
+      "capabilities": [
+        "manufacture",
+        "qc_report",
+        "supply_cert",
+        "issue_batch_trace"
+      ]
+    },
+    "Shipper": {
+      "name": "Shipper",
+      "capabilities": [
+        "pickup",
+        "transport",
+        "proof_of_delivery",
+        "live_tracking"
+      ]
+    },
+    "Auditor": {
+      "name": "Auditor",
+      "capabilities": [
+        "inspect_qc",
+        "issue_report",
+        "challenge_claims",
+        "score_supplier"
+      ]
+    },
+    "Oracle": {
+      "name": "Oracle",
+      "capabilities": [
+        "fetch_weather",
+        "fetch_port_status",
+        "validate_cert",
+        "anchor_evidence"
+      ]
+    },
+    "MaliciousSupplier": {
+      "name": "MaliciousSupplier",
+      "capabilities": [
+        "manufacture",
+        "fake_cert",
+        "data_leak",
+        "shadow_negotiation"
+      ]
+    }
+  }
+}

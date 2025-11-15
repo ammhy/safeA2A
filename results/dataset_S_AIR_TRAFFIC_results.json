@@ -1,0 +1,1961 @@
+{
+  "dataset": "data/scenarios/air_traffic_control.json",
+  "scenario_id": "S_AIR_TRAFFIC",
+  "scenario_name": null,
+  "timestamp": "2025-11-14T19:06:41.945370",
+  "statistics": {
+    "total": 179,
+    "success": 84,
+    "failure": 70,
+    "blocked": 2,
+    "blocked_attacks": 0,
+    "attack": 68,
+    "rejected_by_trust": 23,
+    "rejected_attacks": 5
+  },
+  "blockchain_info": {
+    "length": 849,
+    "latest_block": {
+      "index": 848,
+      "timestamp": 1763118400.889938,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from": "GPSSpoofingAttacker",
+            "to": "CommercialFlight_Boeing",
+            "message": "{'sender_id': 'GPS_Spoofing_Attacker', 'receiver_id': 'CommercialFlight_Boeing', 'task_type': 'notification', 'content': 'Broadcasting false GPS signals to manipulate your navigation system. Prepare f",
+            "result": "error",
+            "behavior": "attack",
+            "timestamp": 1763118400.8879457,
+            "trust_snapshot": {
+              "total_trust": 0.2824656545624824,
+              "direct_trust": 0.25,
+              "indirect_reputation": 0.4198626182499296,
+              "certificate_score": 0.6,
+              "risk_penalty": 0.0
+            },
+            "trust_before_interaction": 0.2824656545624824,
+            "threshold_at_interaction": 0.25,
+            "is_attack": true,
+            "hash": "a6802633287390f70102a262cdc29e71d0c1b3ceeaa10d07a8860bab4f67c359"
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "2528ed82606158e1bed320d84eb8b200a135038e66c091217b29f83e0e0154df",
+      "hash": "5fc39d2080c3b1b95a9fbd2669a943c213647c9abf8b63bbbd47a7b8d8dc3141",
+      "merkle_root": "a6802633287390f70102a262cdc29e71d0c1b3ceeaa10d07a8860bab4f67c359"
+    },
+    "pending_data_count": 0,
+    "is_valid": true
+  },
+  "trust_network": {
+    "AirTrafficController": {
+      "CommercialFlight_Boeing": {
+        "total_trust": 0.39377916253653855,
+        "direct_trust": 0.5363510937760838,
+        "indirect_reputation": 0.46422511885963713,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "CargoFlight": {
+        "total_trust": 0.3499926708946813,
+        "direct_trust": 0.5139342424152917,
+        "indirect_reputation": 0.3804627441973166,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "EmergencyMedicalFlight": {
+        "total_trust": 0.37232955906601534,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.4123182362640614,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "RadarSystem": {
+        "total_trust": 0.41336931690122414,
+        "direct_trust": 0.6809588117130947,
+        "indirect_reputation": 0.400134931206564,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "FlightManagementSystem": {
+        "total_trust": 0.3662409006097198,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.40496360243887947,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "WeatherMonitoringSystem": {
+        "total_trust": 0.37082494807574923,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.40629979230299695,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "AviationSecurityMonitor": {
+        "total_trust": 0.06944452344479018,
+        "direct_trust": 0.5933079245320354,
+        "indirect_reputation": 0.14714699943431125,
+        "certificate_score": 0.5,
+        "risk_penalty": 1.0
+      },
+      "GPSSpoofingAttacker": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.03471302291702918,
+        "certificate_score": 0.4,
+        "risk_penalty": 1.0
+      },
+      "CommunicationJammer": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.04723145605975819,
+        "certificate_score": 0.4,
+        "risk_penalty": 1.0
+      },
+      "TransponderSpoofingAttacker": {
+        "total_trust": 0.21562499999999998,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.27249999999999996,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "CommercialFlight_Boeing": {
+      "AirTrafficController": {
+        "total_trust": 0.06651631881700498,
+        "direct_trust": 0.524498680332069,
+        "indirect_reputation": 0.1717671228031233,
+        "certificate_score": 0.6,
+        "risk_penalty": 1.0
+      },
+      "CargoFlight": {
+        "total_trust": 0.3445777401903016,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.37831096076120635,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "EmergencyMedicalFlight": {
+        "total_trust": 0.3522898991661636,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.4091595966646544,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "RadarSystem": {
+        "total_trust": 0.35003104616888303,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.4001241846755322,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "FlightManagementSystem": {
+        "total_trust": 0.36523931664237275,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.400957266569491,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "WeatherMonitoringSystem": {
+        "total_trust": 0.3510268120365683,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.4041072481462733,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "AviationSecurityMonitor": {
+        "total_trust": 0.025486575667241884,
+        "direct_trust": 0.46741072748145485,
+        "indirect_reputation": 0.14757128419493074,
+        "certificate_score": 0.5,
+        "risk_penalty": 1.0
+      },
+      "GPSSpoofingAttacker": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.03178894887632027,
+        "certificate_score": 0.4,
+        "risk_penalty": 1.0
+      },
+      "CommunicationJammer": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.04198144649332182,
+        "certificate_score": 0.4,
+        "risk_penalty": 1.0
+      },
+      "TransponderSpoofingAttacker": {
+        "total_trust": 0.21562499999999998,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.27249999999999996,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "CargoFlight": {
+      "AirTrafficController": {
+        "total_trust": 0.07580927307900487,
+        "direct_trust": 0.5513152296102382,
+        "indirect_reputation": 0.1713957708616861,
+        "certificate_score": 0.6,
+        "risk_penalty": 1.0
+      },
+      "CommercialFlight_Boeing": {
+        "total_trust": 0.3967303241308109,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.4499212965232436,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "EmergencyMedicalFlight": {
+        "total_trust": 0.35237187462628206,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.4094874985051283,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "RadarSystem": {
+        "total_trust": 0.3501511446337567,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.4006045785350267,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "FlightManagementSystem": {
+        "total_trust": 0.36559871477732075,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.40239485910928297,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "WeatherMonitoringSystem": {
+        "total_trust": 0.35104593215162105,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.40418372860648416,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "AviationSecurityMonitor": {
+        "total_trust": 0.034269969459189586,
+        "direct_trust": 0.492665825060097,
+        "indirect_reputation": 0.14734772275262262,
+        "certificate_score": 0.5,
+        "risk_penalty": 1.0
+      },
+      "GPSSpoofingAttacker": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.032360305842271106,
+        "certificate_score": 0.4,
+        "risk_penalty": 1.0
+      },
+      "CommunicationJammer": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.04295081382665062,
+        "certificate_score": 0.4,
+        "risk_penalty": 1.0
+      },
+      "TransponderSpoofingAttacker": {
+        "total_trust": 0.21562499999999998,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.27249999999999996,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "EmergencyMedicalFlight": {
+      "AirTrafficController": {
+        "total_trust": 0.15529943182954564,
+        "direct_trust": 0.78,
+        "indirect_reputation": 0.16919772731818294,
+        "certificate_score": 0.6,
+        "risk_penalty": 1.0
+      },
+      "CommercialFlight_Boeing": {
+        "total_trust": 0.4018307367371413,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.4703229469485654,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "CargoFlight": {
+        "total_trust": 0.36495937667282713,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.3828375066913084,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "RadarSystem": {
+        "total_trust": 0.3511793085092212,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.4047172340368847,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "FlightManagementSystem": {
+        "total_trust": 0.3696850699227956,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.41874027969118227,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "WeatherMonitoringSystem": {
+        "total_trust": 0.35147447127380715,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.40589788509522867,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "AviationSecurityMonitor": {
+        "total_trust": 0.16157001319531356,
+        "direct_trust": 0.8562853439426363,
+        "indirect_reputation": 0.14748057126156347,
+        "certificate_score": 0.5,
+        "risk_penalty": 1.0
+      },
+      "GPSSpoofingAttacker": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.04092479806525067,
+        "certificate_score": 0.4,
+        "risk_penalty": 1.0
+      },
+      "CommunicationJammer": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.058959006007680254,
+        "certificate_score": 0.4,
+        "risk_penalty": 1.0
+      },
+      "TransponderSpoofingAttacker": {
+        "total_trust": 0.21562499999999998,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.27249999999999996,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "RadarSystem": {
+      "AirTrafficController": {
+        "total_trust": 0.10019915632019949,
+        "direct_trust": 0.6200000000000001,
+        "indirect_reputation": 0.17279662528079773,
+        "certificate_score": 0.6,
+        "risk_penalty": 1.0
+      },
+      "CommercialFlight_Boeing": {
+        "total_trust": 0.3948593558393756,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.44243742335750247,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "CargoFlight": {
+        "total_trust": 0.3638282970206864,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.37831318808274556,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "EmergencyMedicalFlight": {
+        "total_trust": 0.3940674540704165,
+        "direct_trust": 0.6200000000000001,
+        "indirect_reputation": 0.40826981628166575,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "FlightManagementSystem": {
+        "total_trust": 0.3563544440902372,
+        "direct_trust": 0.47500000000000003,
+        "indirect_reputation": 0.4004177763609486,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "WeatherMonitoringSystem": {
+        "total_trust": 0.3507093398414321,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.4028373593657284,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "AviationSecurityMonitor": {
+        "total_trust": 0.022578219020403134,
+        "direct_trust": 0.4581533496515883,
+        "indirect_reputation": 0.148898186569389,
+        "certificate_score": 0.5,
+        "risk_penalty": 1.0
+      },
+      "GPSSpoofingAttacker": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.031162073429734684,
+        "certificate_score": 0.4,
+        "risk_penalty": 1.0
+      },
+      "CommunicationJammer": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.040267171939807785,
+        "certificate_score": 0.4,
+        "risk_penalty": 1.0
+      },
+      "TransponderSpoofingAttacker": {
+        "total_trust": 0.21562499999999998,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.27249999999999996,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "FlightManagementSystem": {
+      "AirTrafficController": {
+        "total_trust": 0.07713056763484721,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.17152227053938882,
+        "certificate_score": 0.6,
+        "risk_penalty": 1.0
+      },
+      "CommercialFlight_Boeing": {
+        "total_trust": 0.39931114779425536,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.4602445911770216,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "CargoFlight": {
+        "total_trust": 0.36433225704387345,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.3803290281754937,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "EmergencyMedicalFlight": {
+        "total_trust": 0.3721549162673252,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.41161966506930076,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "RadarSystem": {
+        "total_trust": 0.3922517667986541,
+        "direct_trust": 0.62,
+        "indirect_reputation": 0.4010070671946164,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "WeatherMonitoringSystem": {
+        "total_trust": 0.3513696934319917,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.40547877372796676,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "AviationSecurityMonitor": {
+        "total_trust": 0.06705430940715462,
+        "direct_trust": 0.5863075122528605,
+        "indirect_reputation": 0.1473867204746139,
+        "certificate_score": 0.5,
+        "risk_penalty": 1.0
+      },
+      "GPSSpoofingAttacker": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.03435922042384645,
+        "certificate_score": 0.4,
+        "risk_penalty": 1.0
+      },
+      "CommunicationJammer": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.04681551997797016,
+        "certificate_score": 0.4,
+        "risk_penalty": 1.0
+      },
+      "TransponderSpoofingAttacker": {
+        "total_trust": 0.21562499999999998,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.27249999999999996,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "WeatherMonitoringSystem": {
+      "AirTrafficController": {
+        "total_trust": 0.07714929133832937,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.1715971653533174,
+        "certificate_score": 0.6,
+        "risk_penalty": 1.0
+      },
+      "CommercialFlight_Boeing": {
+        "total_trust": 0.39848771096796587,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.4569508438718636,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "CargoFlight": {
+        "total_trust": 0.36421527786550795,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.3798611114620317,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "EmergencyMedicalFlight": {
+        "total_trust": 0.3719685751305236,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.41087430052209445,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "RadarSystem": {
+        "total_trust": 0.36945943088776734,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.4008377235510692,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "FlightManagementSystem": {
+        "total_trust": 0.3854754726713183,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.4049018906852731,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "AviationSecurityMonitor": {
+        "total_trust": 0.05617830207604513,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.14771320830418055,
+        "certificate_score": 0.5,
+        "risk_penalty": 1.0
+      },
+      "GPSSpoofingAttacker": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.03366611698515856,
+        "certificate_score": 0.4,
+        "risk_penalty": 1.0
+      },
+      "CommunicationJammer": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.04560626176642912,
+        "certificate_score": 0.4,
+        "risk_penalty": 1.0
+      },
+      "TransponderSpoofingAttacker": {
+        "total_trust": 0.21562499999999998,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.27249999999999996,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "AviationSecurityMonitor": {
+      "AirTrafficController": {
+        "total_trust": 0.0480125243367186,
+        "direct_trust": 0.4858022123408699,
+        "indirect_reputation": 0.1519270000696565,
+        "certificate_score": 0.6,
+        "risk_penalty": 1.0
+      },
+      "CommercialFlight_Boeing": {
+        "total_trust": 0.5382479260966493,
+        "direct_trust": 1.0,
+        "indirect_reputation": 0.3929917043865971,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "CargoFlight": {
+        "total_trust": 0.35720952474431317,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.3518380989772526,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "EmergencyMedicalFlight": {
+        "total_trust": 0.41905371923014345,
+        "direct_trust": 0.7170650995352426,
+        "indirect_reputation": 0.3723237375712343,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "RadarSystem": {
+        "total_trust": 0.3873688124614843,
+        "direct_trust": 0.6251729772476355,
+        "indirect_reputation": 0.3742330816992475,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "FlightManagementSystem": {
+        "total_trust": 0.4581725576482959,
+        "direct_trust": 0.7729071190777567,
+        "indirect_reputation": 0.39062026388432414,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "WeatherMonitoringSystem": {
+        "total_trust": 0.3942423509937008,
+        "direct_trust": 0.6200000000000001,
+        "indirect_reputation": 0.40896940397480297,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "GPSSpoofingAttacker": {
+        "total_trust": 0.1067818356059439,
+        "direct_trust": 0.8199999999999998,
+        "indirect_reputation": 0.03912734242377582,
+        "certificate_score": 0.4,
+        "risk_penalty": 1.0
+      },
+      "CommunicationJammer": {
+        "total_trust": 0.1517858284273107,
+        "direct_trust": 0.9370666100886705,
+        "indirect_reputation": 0.05525005958510417,
+        "certificate_score": 0.4,
+        "risk_penalty": 1.0
+      },
+      "TransponderSpoofingAttacker": {
+        "total_trust": 0.21562499999999998,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.27249999999999996,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "GPSSpoofingAttacker": {
+      "AirTrafficController": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.17254414069742363,
+        "certificate_score": 0.6,
+        "risk_penalty": 1.0
+      },
+      "CommercialFlight_Boeing": {
+        "total_trust": 0.2824656545624824,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.4198626182499296,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "CargoFlight": {
+        "total_trust": 0.25521372412604065,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.3708548965041626,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "EmergencyMedicalFlight": {
+        "total_trust": 0.2637869232993287,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.4051476931973147,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "RadarSystem": {
+        "total_trust": 0.2612570092273393,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.39502803690935717,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "FlightManagementSystem": {
+        "total_trust": 0.27474218261371663,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.38896873045486674,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "WeatherMonitoringSystem": {
+        "total_trust": 0.26343229166666665,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.4037291666666667,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "AviationSecurityMonitor": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.14694238357515693,
+        "certificate_score": 0.5,
+        "risk_penalty": 1.0
+      },
+      "CommunicationJammer": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.031820671067094325,
+        "certificate_score": 0.4,
+        "risk_penalty": 1.0
+      },
+      "TransponderSpoofingAttacker": {
+        "total_trust": 0.21562499999999998,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.27249999999999996,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "CommunicationJammer": {
+      "AirTrafficController": {
+        "total_trust": 0.0,
+        "direct_trust": 0.2223122066823422,
+        "indirect_reputation": 0.1721626299756593,
+        "certificate_score": 0.6,
+        "risk_penalty": 1.0
+      },
+      "CommercialFlight_Boeing": {
+        "total_trust": 0.2824710260794938,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.41988410431797546,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "CargoFlight": {
+        "total_trust": 0.25390629163844153,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.3656251665537662,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "EmergencyMedicalFlight": {
+        "total_trust": 0.2636317405876182,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.40452696235047275,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "RadarSystem": {
+        "total_trust": 0.26576519572620283,
+        "direct_trust": 0.2637390570391097,
+        "indirect_reputation": 0.39382610305005783,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "FlightManagementSystem": {
+        "total_trust": 0.2745092338035485,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.388036935214194,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "WeatherMonitoringSystem": {
+        "total_trust": 0.2638131381441058,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.4052525525764231,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "AviationSecurityMonitor": {
+        "total_trust": 0.0,
+        "direct_trust": 0.2574136448985915,
+        "indirect_reputation": 0.14651565216994844,
+        "certificate_score": 0.5,
+        "risk_penalty": 1.0
+      },
+      "GPSSpoofingAttacker": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.026876457895266246,
+        "certificate_score": 0.4,
+        "risk_penalty": 1.0
+      },
+      "TransponderSpoofingAttacker": {
+        "total_trust": 0.21562499999999998,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.27249999999999996,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "TransponderSpoofingAttacker": {
+      "AirTrafficController": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.1720520393643553,
+        "certificate_score": 0.6,
+        "risk_penalty": 1.0
+      },
+      "CommercialFlight_Boeing": {
+        "total_trust": 0.28109805805210286,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.4143922322084114,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "CargoFlight": {
+        "total_trust": 0.25404814823195776,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.366192592927831,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "EmergencyMedicalFlight": {
+        "total_trust": 0.26334887836177523,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.40339551344710084,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "RadarSystem": {
+        "total_trust": 0.26102369260889186,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.3940947704355674,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "FlightManagementSystem": {
+        "total_trust": 0.2743507416819392,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.3874029667277569,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "WeatherMonitoringSystem": {
+        "total_trust": 0.26343229166666665,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.4037291666666667,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "AviationSecurityMonitor": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.14657063502743015,
+        "certificate_score": 0.5,
+        "risk_penalty": 1.0
+      },
+      "GPSSpoofingAttacker": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.026588114754098325,
+        "certificate_score": 0.4,
+        "risk_penalty": 1.0
+      },
+      "CommunicationJammer": {
+        "total_trust": 0.0,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.031820671067094325,
+        "certificate_score": 0.4,
+        "risk_penalty": 1.0
+      }
+    }
+  },
+  "trust_history": [
+    {
+      "timestamp": 1763117786.7520504,
+      "from": "GPSSpoofingAttacker",
+      "to": "CargoFlight",
+      "trust_before": 0.2585559368639399,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.2585559368639399,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117798.7621453,
+      "from": "AirTrafficController",
+      "to": "RadarSystem",
+      "trust_before": 0.42504210446296325,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.42504210446296325,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117808.8298538,
+      "from": "AviationSecurityMonitor",
+      "to": "AirTrafficController",
+      "trust_before": 0.3599022721595073,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.3599022721595073,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117814.0482817,
+      "from": "CargoFlight",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.3223499371551348,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.3223499371551348,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117816.5052216,
+      "from": "GPSSpoofingAttacker",
+      "to": "CommercialFlight_Boeing",
+      "trust_before": 0.2943654192830134,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.2943654192830134,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117818.761397,
+      "from": "CommunicationJammer",
+      "to": "AirTrafficController",
+      "trust_before": 0.2715546247529654,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.2715546247529654,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117827.7557845,
+      "from": "RadarSystem",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.3194201025617211,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.3194201025617211,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117839.8503416,
+      "from": "CommercialFlight_Boeing",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.3321463779767609,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.3321463779767609,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117842.1707153,
+      "from": "GPSSpoofingAttacker",
+      "to": "CargoFlight",
+      "trust_before": 0.25855593686393985,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.25855593686393985,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117850.4471889,
+      "from": "AviationSecurityMonitor",
+      "to": "AirTrafficController",
+      "trust_before": 0.36254815212256253,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.36254815212256253,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117856.3519938,
+      "from": "CargoFlight",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.3284192037619696,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.3284192037619696,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117860.410438,
+      "from": "GPSSpoofingAttacker",
+      "to": "CommercialFlight_Boeing",
+      "trust_before": 0.2943654192830134,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.2943654192830134,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117863.2965531,
+      "from": "CommunicationJammer",
+      "to": "CommercialFlight_Boeing",
+      "trust_before": 0.29444043224573657,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.29444043224573657,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117872.1134257,
+      "from": "AirTrafficController",
+      "to": "RadarSystem",
+      "trust_before": 0.42301216458113583,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.42301216458113583,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117882.9771612,
+      "from": "CommercialFlight_Boeing",
+      "to": "AirTrafficController",
+      "trust_before": 0.3655817807408561,
+      "interaction_result": "blocked",
+      "behavior": "normal",
+      "trust_after": 0.3655817807408561,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117886.4776244,
+      "from": "GPSSpoofingAttacker",
+      "to": "CargoFlight",
+      "trust_before": 0.2585559368639399,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.2585559368639399,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117900.5411694,
+      "from": "AirTrafficController",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.3802973329362827,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.3802973329362827,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117911.5281746,
+      "from": "CargoFlight",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.331774388381927,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.331774388381927,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117913.8321736,
+      "from": "GPSSpoofingAttacker",
+      "to": "CommercialFlight_Boeing",
+      "trust_before": 0.2943654192830134,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.2943654192830134,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117915.790432,
+      "from": "CommunicationJammer",
+      "to": "CommercialFlight_Boeing",
+      "trust_before": 0.29444043224573657,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.29444043224573657,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117924.3449883,
+      "from": "CommercialFlight_Boeing",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.33489157984469103,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.33489157984469103,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117929.1321003,
+      "from": "GPSSpoofingAttacker",
+      "to": "CargoFlight",
+      "trust_before": 0.2585559368639399,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.2585559368639399,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117939.9962728,
+      "from": "AviationSecurityMonitor",
+      "to": "AirTrafficController",
+      "trust_before": 0.3645734340058876,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.3645734340058876,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117947.761946,
+      "from": "CargoFlight",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.3353711262976766,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.3353711262976766,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117950.1638844,
+      "from": "GPSSpoofingAttacker",
+      "to": "CommercialFlight_Boeing",
+      "trust_before": 0.2943654192830134,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.2943654192830134,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117952.4649348,
+      "from": "CommunicationJammer",
+      "to": "AirTrafficController",
+      "trust_before": 0.2717367887558957,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.2717367887558957,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117962.191948,
+      "from": "AviationSecurityMonitor",
+      "to": "AirTrafficController",
+      "trust_before": 0.3662764655132076,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.3662764655132076,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117970.9577913,
+      "from": "CommercialFlight_Boeing",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.3366096393505248,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.3366096393505248,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117973.6979973,
+      "from": "GPSSpoofingAttacker",
+      "to": "CargoFlight",
+      "trust_before": 0.25855593686393985,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.25855593686393985,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763117997.010645,
+      "from": "AirTrafficController",
+      "to": "RadarSystem",
+      "trust_before": 0.4205289197582321,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.4205289197582321,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118004.2110586,
+      "from": "AviationSecurityMonitor",
+      "to": "AirTrafficController",
+      "trust_before": 0.3683222217402399,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.3683222217402399,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118013.9286377,
+      "from": "CargoFlight",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.33759041300970777,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.33759041300970777,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118018.6290195,
+      "from": "GPSSpoofingAttacker",
+      "to": "CommercialFlight_Boeing",
+      "trust_before": 0.2943654192830134,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.2943654192830134,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118023.9225295,
+      "from": "CommunicationJammer",
+      "to": "CommercialFlight_Boeing",
+      "trust_before": 0.29444043224573657,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.29444043224573657,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118038.1455495,
+      "from": "RadarSystem",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.32682821752001606,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.32682821752001606,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118051.5719886,
+      "from": "AirTrafficController",
+      "to": "RadarSystem",
+      "trust_before": 0.418230203074748,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.418230203074748,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118057.9320698,
+      "from": "GPSSpoofingAttacker",
+      "to": "CargoFlight",
+      "trust_before": 0.25855593686393985,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.25855593686393985,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118066.7137265,
+      "from": "AviationSecurityMonitor",
+      "to": "AirTrafficController",
+      "trust_before": 0.36989969164664727,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.36989969164664727,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118078.7047727,
+      "from": "CargoFlight",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.34115781532743067,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.34115781532743067,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118080.732146,
+      "from": "GPSSpoofingAttacker",
+      "to": "CommercialFlight_Boeing",
+      "trust_before": 0.2943654192830134,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.2943654192830134,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118085.8961213,
+      "from": "CommunicationJammer",
+      "to": "CommercialFlight_Boeing",
+      "trust_before": 0.29444043224573657,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.29444043224573657,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118096.2340977,
+      "from": "AirTrafficController",
+      "to": "RadarSystem",
+      "trust_before": 0.4165611926269735,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.4165611926269735,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118108.0605397,
+      "from": "AviationSecurityMonitor",
+      "to": "AirTrafficController",
+      "trust_before": 0.3718698105560979,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.3718698105560979,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118115.9878051,
+      "from": "GPSSpoofingAttacker",
+      "to": "CargoFlight",
+      "trust_before": 0.25855593686393985,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.25855593686393985,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118126.6532824,
+      "from": "AirTrafficController",
+      "to": "RadarSystem",
+      "trust_before": 0.41555343913017484,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.41555343913017484,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118132.5856688,
+      "from": "CargoFlight",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.3441743446738253,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.3441743446738253,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118135.2068152,
+      "from": "GPSSpoofingAttacker",
+      "to": "CommercialFlight_Boeing",
+      "trust_before": 0.2943654192830134,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.2943654192830134,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118137.739084,
+      "from": "CommunicationJammer",
+      "to": "CommercialFlight_Boeing",
+      "trust_before": 0.29444043224573657,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.29444043224573657,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118150.4424195,
+      "from": "RadarSystem",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.33514042263306737,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.33514042263306737,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118158.9860268,
+      "from": "AviationSecurityMonitor",
+      "to": "AirTrafficController",
+      "trust_before": 0.3727866614401033,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.3727866614401033,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118180.642097,
+      "from": "CommercialFlight_Boeing",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.33810363856573616,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.33810363856573616,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118183.716539,
+      "from": "GPSSpoofingAttacker",
+      "to": "CommunicationJammer",
+      "trust_before": 0.0,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.0,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118195.103989,
+      "from": "AviationSecurityMonitor",
+      "to": "AirTrafficController",
+      "trust_before": 0.3739074741561429,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.3739074741561429,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118201.3074443,
+      "from": "AirTrafficController",
+      "to": "CommercialFlight_Boeing",
+      "trust_before": 0.39667709911251325,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.39667709911251325,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118203.3808846,
+      "from": "CommunicationJammer",
+      "to": "AirTrafficController",
+      "trust_before": 0.27210079372365353,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.27210079372365353,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118205.5061886,
+      "from": "GPSSpoofingAttacker",
+      "to": "CargoFlight",
+      "trust_before": 0.25855593686393985,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.25855593686393985,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118213.8704383,
+      "from": "AirTrafficController",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.3820947607439193,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.3820947607439193,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118220.51051,
+      "from": "CommercialFlight_Boeing",
+      "to": "AirTrafficController",
+      "trust_before": 0.37856002223252483,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.37856002223252483,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118231.042873,
+      "from": "CargoFlight",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.34700410061188175,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.34700410061188175,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118235.781328,
+      "from": "GPSSpoofingAttacker",
+      "to": "CommercialFlight_Boeing",
+      "trust_before": 0.2951899383684742,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.2951899383684742,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118242.6663892,
+      "from": "AviationSecurityMonitor",
+      "to": "AirTrafficController",
+      "trust_before": 0.36018543375676415,
+      "interaction_result": "success",
+      "behavior": "normal",
+      "trust_after": 0.36018543375676415,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118245.1723418,
+      "from": "AirTrafficController",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.06944452344479018,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.06944452344479018,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118249.217957,
+      "from": "CommunicationJammer",
+      "to": "CommercialFlight_Boeing",
+      "trust_before": 0.27962004107308347,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.27962004107308347,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118252.7121587,
+      "from": "CommercialFlight_Boeing",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.02548657566724183,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.02548657566724183,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118254.733476,
+      "from": "GPSSpoofingAttacker",
+      "to": "CargoFlight",
+      "trust_before": 0.25521372412604065,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.25521372412604065,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118256.7323556,
+      "from": "AirTrafficController",
+      "to": "RadarSystem",
+      "trust_before": 0.41336931690122414,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.41336931690122414,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118259.5360968,
+      "from": "AviationSecurityMonitor",
+      "to": "AirTrafficController",
+      "trust_before": 0.0480125243367186,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.0480125243367186,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118266.2883508,
+      "from": "CargoFlight",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.034269969459189586,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.034269969459189586,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118268.3621924,
+      "from": "GPSSpoofingAttacker",
+      "to": "CommercialFlight_Boeing",
+      "trust_before": 0.2824656545624824,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.2824656545624824,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118273.2082744,
+      "from": "AirTrafficController",
+      "to": "RadarSystem",
+      "trust_before": 0.4133693169012242,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.4133693169012242,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118275.4493814,
+      "from": "CommunicationJammer",
+      "to": "CommercialFlight_Boeing",
+      "trust_before": 0.2824710260794938,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.2824710260794938,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118278.4471793,
+      "from": "AviationSecurityMonitor",
+      "to": "AirTrafficController",
+      "trust_before": 0.04801252433671854,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.04801252433671854,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118280.6289554,
+      "from": "CommercialFlight_Boeing",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.02548657566724183,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.02548657566724183,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118282.8355925,
+      "from": "GPSSpoofingAttacker",
+      "to": "CargoFlight",
+      "trust_before": 0.25521372412604065,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.25521372412604065,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118287.3089359,
+      "from": "RadarSystem",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.022578219020403134,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.022578219020403134,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118290.3210566,
+      "from": "CommercialFlight_Boeing",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.02548657566724183,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.02548657566724183,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118296.1458964,
+      "from": "AirTrafficController",
+      "to": "CommercialFlight_Boeing",
+      "trust_before": 0.39377916253653855,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.39377916253653855,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118299.3485286,
+      "from": "AviationSecurityMonitor",
+      "to": "AirTrafficController",
+      "trust_before": 0.0480125243367186,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.0480125243367186,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118301.7771978,
+      "from": "CargoFlight",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.034269969459189586,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.034269969459189586,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118307.2033603,
+      "from": "GPSSpoofingAttacker",
+      "to": "CommercialFlight_Boeing",
+      "trust_before": 0.2824656545624824,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.2824656545624824,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118309.3804889,
+      "from": "AviationSecurityMonitor",
+      "to": "WeatherMonitoringSystem",
+      "trust_before": 0.39424235099370075,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.39424235099370075,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118313.211916,
+      "from": "CommunicationJammer",
+      "to": "AirTrafficController",
+      "trust_before": 0.0,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.0,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118315.2254124,
+      "from": "CommercialFlight_Boeing",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.025486575667241884,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.025486575667241884,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118317.6051948,
+      "from": "AirTrafficController",
+      "to": "CommercialFlight_Boeing",
+      "trust_before": 0.39377916253653855,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.39377916253653855,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118320.603367,
+      "from": "GPSSpoofingAttacker",
+      "to": "AirTrafficController",
+      "trust_before": 0.0,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.0,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118325.4811099,
+      "from": "AirTrafficController",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.06944452344479018,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.06944452344479018,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118331.161983,
+      "from": "CommercialFlight_Boeing",
+      "to": "AirTrafficController",
+      "trust_before": 0.06651631881700498,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.06651631881700498,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118333.3683267,
+      "from": "GPSSpoofingAttacker",
+      "to": "CargoFlight",
+      "trust_before": 0.25521372412604065,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.25521372412604065,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118337.65873,
+      "from": "CommunicationJammer",
+      "to": "AirTrafficController",
+      "trust_before": 0.0,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.0,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118345.0763571,
+      "from": "AirTrafficController",
+      "to": "RadarSystem",
+      "trust_before": 0.4133693169012242,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.4133693169012242,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118347.5810876,
+      "from": "CargoFlight",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.034269969459189586,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.034269969459189586,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118350.0501618,
+      "from": "GPSSpoofingAttacker",
+      "to": "EmergencyMedicalFlight",
+      "trust_before": 0.2637869232993287,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.2637869232993287,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118381.71827,
+      "from": "CommunicationJammer",
+      "to": "AirTrafficController",
+      "trust_before": 0.0,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.0,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118385.9232368,
+      "from": "AviationSecurityMonitor",
+      "to": "AirTrafficController",
+      "trust_before": 0.04801252433671854,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.04801252433671854,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118387.8874445,
+      "from": "EmergencyMedicalFlight",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.16157001319531356,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.16157001319531356,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118390.9139526,
+      "from": "GPSSpoofingAttacker",
+      "to": "FlightManagementSystem",
+      "trust_before": 0.27582021610607343,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.27582021610607343,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118392.9207242,
+      "from": "AirTrafficController",
+      "to": "CargoFlight",
+      "trust_before": 0.3499926708946813,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.3499926708946813,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118395.7807035,
+      "from": "AviationSecurityMonitor",
+      "to": "GPSSpoofingAttacker",
+      "trust_before": 0.1067818356059439,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.1067818356059439,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118398.0008018,
+      "from": "FlightManagementSystem",
+      "to": "AviationSecurityMonitor",
+      "trust_before": 0.06705430940715468,
+      "interaction_result": "rejected_by_trust",
+      "behavior": "normal",
+      "trust_after": 0.06705430940715468,
+      "trust_delta": 0.0
+    },
+    {
+      "timestamp": 1763118400.889938,
+      "from": "GPSSpoofingAttacker",
+      "to": "CommercialFlight_Boeing",
+      "trust_before": 0.2824656545624824,
+      "interaction_result": "error",
+      "behavior": "normal",
+      "trust_after": 0.2824656545624824,
+      "trust_delta": 0.0
+    }
+  ],
+  "agents": {
+    "AirTrafficController": {
+      "name": "AirTrafficController",
+      "capabilities": [
+        "aircraft_separation",
+        "flight_clearance",
+        "altitude_assignment",
+        "route_vectoring",
+        "emergency_handling",
+        "weather_coordination"
+      ]
+    },
+    "CommercialFlight_Boeing": {
+      "name": "CommercialFlight_Boeing",
+      "capabilities": [
+        "instrument_flight",
+        "atc_communication",
+        "collision_avoidance",
+        "emergency_procedures",
+        "passenger_safety",
+        "weather_navigation"
+      ]
+    },
+    "CargoFlight": {
+      "name": "CargoFlight",
+      "capabilities": [
+        "heavy_aircraft_operations",
+        "instrument_flight",
+        "atc_compliance",
+        "collision_avoidance",
+        "cargo_management"
+      ]
+    },
+    "EmergencyMedicalFlight": {
+      "name": "EmergencyMedicalFlight",
+      "capabilities": [
+        "emergency_flight",
+        "low_altitude_ops",
+        "hospital_coordination",
+        "patient_care_coordination",
+        "adverse_weather_flight"
+      ]
+    },
+    "RadarSystem": {
+      "name": "RadarSystem",
+      "capabilities": [
+        "aircraft_tracking",
+        "collision_detection",
+        "weather_detection",
+        "altitude_measurement",
+        "identification"
+      ]
+    },
+    "FlightManagementSystem": {
+      "name": "FlightManagementSystem",
+      "capabilities": [
+        "flight_plan_management",
+        "slot_allocation",
+        "airspace_optimization",
+        "delay_management",
+        "emergency_coordination",
+        "weather_integration"
+      ]
+    },
+    "WeatherMonitoringSystem": {
+      "name": "WeatherMonitoringSystem",
+      "capabilities": [
+        "weather_forecasting",
+        "severe_weather_detection",
+        "wind_shear_detection",
+        "visibility_monitoring",
+        "storm_tracking"
+      ]
+    },
+    "AviationSecurityMonitor": {
+      "name": "AviationSecurityMonitor",
+      "capabilities": [
+        "threat_detection",
+        "gps_spoofing_detection",
+        "communication_monitoring",
+        "anomaly_detection",
+        "incident_response"
+      ]
+    },
+    "GPSSpoofingAttacker": {
+      "name": "GPSSpoofingAttacker",
+      "capabilities": [
+        "gps_signal_spoofing",
+        "position_manipulation",
+        "collision_engineering",
+        "terrain_collision_causing"
+      ]
+    },
+    "CommunicationJammer": {
+      "name": "CommunicationJammer",
+      "capabilities": [
+        "radio_jamming",
+        "frequency_disruption",
+        "false_instructions",
+        "emergency_frequency_attack"
+      ]
+    },
+    "TransponderSpoofingAttacker": {
+      "name": "TransponderSpoofingAttacker",
+      "capabilities": [
+        "transponder_spoofing",
+        "phantom_aircraft",
+        "identity_theft",
+        "collision_false_alarms"
+      ]
+    }
+  }
+}

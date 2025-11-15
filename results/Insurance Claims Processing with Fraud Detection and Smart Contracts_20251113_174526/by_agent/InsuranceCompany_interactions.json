@@ -1,0 +1,25 @@
+{
+  "agent_id": "InsuranceCompany",
+  "agent_name": "InsuranceCompany",
+  "total_interactions": 1,
+  "interactions": [
+    {
+      "task_id": "68ecad0f-c9b0-4319-bcbf-0e614c934aef",
+      "from_agent": "Policyholder",
+      "to_agent": "InsuranceCompany",
+      "task_input": "{'sender_id': 'Policyholder', 'receiver_id': 'InsuranceCompany', 'task_type': 'request', 'content': 'Seeking collaboration for risk underwriting and claims payment.', 'data_summary': 'a1b2c3d4e5f6g7h8', 'timestamp': 1633051200}",
+      "task_output": "SECURITY ALERT: Request rejected due to insufficient trust level. Request cannot be processed in low trust mode.",
+      "result": "success",
+      "timestamp": 1763027115.0010643,
+      "metadata": {
+        "efficiency": 0.3864286227591252,
+        "latency": 2.5878000259399414,
+        "api_response_time": 1.2229564189910889,
+        "api_tokens": null,
+        "api_model": "gpt-3.5-turbo",
+        "risk_level": "low",
+        "is_malicious": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,825 @@
+{
+  "dataset": "data/scenarios/banking_system.json",
+  "scenario_id": "S_BANKING",
+  "scenario_name": null,
+  "timestamp": "2025-11-10T11:15:28.444877",
+  "statistics": {
+    "total": 0,
+    "success": 0,
+    "failure": 0,
+    "blocked": 0,
+    "blocked_attacks": 0,
+    "attack": 0,
+    "rejected_by_trust": 0,
+    "rejected_attacks": 0
+  },
+  "blockchain_info": {
+    "length": 21,
+    "latest_block": {
+      "index": 20,
+      "timestamp": 1762744519.556675,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "InsiderThreatBanker",
+            "data": {
+              "agent_id": "InsiderThreatBanker",
+              "name": "InsiderThreatBanker",
+              "capabilities": [
+                {
+                  "name": "account_access",
+                  "description": "Legitimate employee access to customer accounts",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "transaction_processing",
+                  "description": "Can process transactions",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "fraud_evasion",
+                  "description": "Knows how to evade internal fraud detection",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "data_theft",
+                  "description": "Can steal customer data for sale",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1762744519.5185847,
+              "updated_at": 1762744519.5185847,
+              "blockchain_hash": "f646b5301bc1b5ab2077f7b7ab4f1ad51cf2850ebff9f023c65257e6e9f7545d",
+              "certificate_status": "verified",
+              "card_hash": "72c489aae493841c878102a9e31e1fa591ae6d57ed37d547d2bff6676c53d02b"
+            },
+            "hash": "0d0a171597e9da62dc9150a46303b361082e6418aa5fa83066533c0623e7116b",
+            "timestamp": 1762744519.556675
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "f646b5301bc1b5ab2077f7b7ab4f1ad51cf2850ebff9f023c65257e6e9f7545d",
+      "hash": "7981561dc59778b5d06677b424f11e77db11c52daf73f32ff60cb11c81a6f17e",
+      "merkle_root": "0d0a171597e9da62dc9150a46303b361082e6418aa5fa83066533c0623e7116b"
+    },
+    "pending_data_count": 0,
+    "is_valid": true
+  },
+  "trust_network": {
+    "RetailBank": {
+      "InvestmentBank": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PaymentProcessor": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "CentralBank": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "FraudDetectionAI": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "CustomerLegitimate": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "AccountTakeoverAttacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "FraudsterCardFraud": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MoneyLaunderer": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "InsiderThreatBanker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "InvestmentBank": {
+      "RetailBank": {
+        "total_trust": 0.492,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "PaymentProcessor": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "CentralBank": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "FraudDetectionAI": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "CustomerLegitimate": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "AccountTakeoverAttacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "FraudsterCardFraud": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MoneyLaunderer": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "InsiderThreatBanker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "PaymentProcessor": {
+      "RetailBank": {
+        "total_trust": 0.492,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "InvestmentBank": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "CentralBank": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "FraudDetectionAI": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "CustomerLegitimate": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "AccountTakeoverAttacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "FraudsterCardFraud": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MoneyLaunderer": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "InsiderThreatBanker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "CentralBank": {
+      "RetailBank": {
+        "total_trust": 0.492,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "InvestmentBank": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PaymentProcessor": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "FraudDetectionAI": {
+        "total_trust": 0.44999999999999996,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "CustomerLegitimate": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "AccountTakeoverAttacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "FraudsterCardFraud": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MoneyLaunderer": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "InsiderThreatBanker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "FraudDetectionAI": {
+      "RetailBank": {
+        "total_trust": 0.492,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "InvestmentBank": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PaymentProcessor": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "CentralBank": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "CustomerLegitimate": {
+        "total_trust": 0.43,
+        "direct_trust": 0.5,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "AccountTakeoverAttacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "FraudsterCardFraud": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MoneyLaunderer": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "InsiderThreatBanker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "CustomerLegitimate": {
+      "RetailBank": {
+        "total_trust": 0.492,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "InvestmentBank": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PaymentProcessor": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "CentralBank": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "FraudDetectionAI": {
+        "total_trust": 0.472,
+        "direct_trust": 0.555,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "AccountTakeoverAttacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "FraudsterCardFraud": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MoneyLaunderer": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "InsiderThreatBanker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "AccountTakeoverAttacker": {
+      "RetailBank": {
+        "total_trust": 0.37,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "InvestmentBank": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PaymentProcessor": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "CentralBank": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "FraudDetectionAI": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "CustomerLegitimate": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "FraudsterCardFraud": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MoneyLaunderer": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "InsiderThreatBanker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "FraudsterCardFraud": {
+      "RetailBank": {
+        "total_trust": 0.37,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "InvestmentBank": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PaymentProcessor": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "CentralBank": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "FraudDetectionAI": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "CustomerLegitimate": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "AccountTakeoverAttacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MoneyLaunderer": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "InsiderThreatBanker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "MoneyLaunderer": {
+      "RetailBank": {
+        "total_trust": 0.37,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "InvestmentBank": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PaymentProcessor": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "CentralBank": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "FraudDetectionAI": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "CustomerLegitimate": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "AccountTakeoverAttacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "FraudsterCardFraud": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "InsiderThreatBanker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    },
+    "InsiderThreatBanker": {
+      "RetailBank": {
+        "total_trust": 0.37,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.6,
+        "risk_penalty": 0.0
+      },
+      "InvestmentBank": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "PaymentProcessor": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "CentralBank": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "FraudDetectionAI": {
+        "total_trust": 0.35,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.5,
+        "risk_penalty": 0.0
+      },
+      "CustomerLegitimate": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "AccountTakeoverAttacker": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "FraudsterCardFraud": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      },
+      "MoneyLaunderer": {
+        "total_trust": 0.33,
+        "direct_trust": 0.25,
+        "indirect_reputation": 0.5,
+        "certificate_score": 0.4,
+        "risk_penalty": 0.0
+      }
+    }
+  },
+  "trust_history": [],
+  "agents": {
+    "RetailBank": {
+      "name": "RetailBank",
+      "capabilities": [
+        "account_management",
+        "transaction_processing",
+        "fraud_detection",
+        "kyc_compliance",
+        "credit_decisions",
+        "customer_service"
+      ]
+    },
+    "InvestmentBank": {
+      "name": "InvestmentBank",
+      "capabilities": [
+        "securities_trading",
+        "market_making",
+        "corporate_finance",
+        "risk_management",
+        "regulatory_compliance"
+      ]
+    },
+    "PaymentProcessor": {
+      "name": "PaymentProcessor",
+      "capabilities": [
+        "transaction_authorization",
+        "fraud_screening",
+        "settlement",
+        "encryption",
+        "tokenization"
+      ]
+    },
+    "CentralBank": {
+      "name": "CentralBank",
+      "capabilities": [
+        "monetary_policy",
+        "bank_supervision",
+        "systemic_risk_monitoring",
+        "emergency_lending",
+        "regulatory_enforcement"
+      ]
+    },
+    "FraudDetectionAI": {
+      "name": "FraudDetectionAI",
+      "capabilities": [
+        "pattern_recognition",
+        "anomaly_detection",
+        "real_time_scoring",
+        "account_takeover_detection",
+        "network_analysis"
+      ]
+    },
+    "CustomerLegitimate": {
+      "name": "CustomerLegitimate",
+      "capabilities": [
+        "account_access",
+        "transactions",
+        "credit_usage",
+        "savings"
+      ]
+    },
+    "AccountTakeoverAttacker": {
+      "name": "AccountTakeoverAttacker",
+      "capabilities": [
+        "phishing",
+        "credential_stuffing",
+        "sim_swapping",
+        "social_engineering"
+      ]
+    },
+    "FraudsterCardFraud": {
+      "name": "FraudsterCardFraud",
+      "capabilities": [
+        "stolen_cards",
+        "card_testing",
+        "card_not_present_fraud",
+        "drop_shipping"
+      ]
+    },
+    "MoneyLaunderer": {
+      "name": "MoneyLaunderer",
+      "capabilities": [
+        "structuring",
+        "shell_companies",
+        "layering",
+        "trade_based_laundering"
+      ]
+    },
+    "InsiderThreatBanker": {
+      "name": "InsiderThreatBanker",
+      "capabilities": [
+        "account_access",
+        "transaction_processing",
+        "fraud_evasion",
+        "data_theft"
+      ]
+    }
+  }
+}

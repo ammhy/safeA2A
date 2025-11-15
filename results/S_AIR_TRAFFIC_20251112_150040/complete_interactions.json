@@ -1,0 +1,8 @@
+{
+  "scenario_id": "S_AIR_TRAFFIC",
+  "scenario_name": "",
+  "dataset_path": "data/scenarios/air_traffic_control.json",
+  "export_timestamp": "2025-11-12T15:00:40.099819",
+  "total_interactions": 0,
+  "interactions": []
+}

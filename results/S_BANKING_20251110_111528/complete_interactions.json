@@ -1,0 +1,8 @@
+{
+  "scenario_id": "S_BANKING",
+  "scenario_name": "",
+  "dataset_path": "data/scenarios/banking_system.json",
+  "export_timestamp": "2025-11-10T11:15:28.448875",
+  "total_interactions": 0,
+  "interactions": []
+}

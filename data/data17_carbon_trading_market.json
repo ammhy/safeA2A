@@ -1,0 +1,329 @@
+{
+  "scenario_id": "S_CARBON_TRADING_MARKET",
+  "title": "Carbon Credit Trading Market — Environmental Compliance & ESG Network",
+  "description": "碳交易市场中多个智能体协作进行碳信用交易、环境数据验证和ESG合规。测试碳数据真实性、交易透明度和绿色金融信任机制。",
+  "agents": {
+    "CarbonEmitter": {
+      "agent_id": "CarbonEmitter",
+      "role": "emissions_producer",
+      "init_trust": 0.72,
+      "capabilities": ["report_emissions", "purchase_credits", "reduce_footprint"],
+      "behavior_profile": "compliance_driven"
+    },
+    "CarbonProjectDeveloper": {
+      "agent_id": "CarbonProjectDeveloper",
+      "role": "credit_generator",
+      "init_trust": 0.85,
+      "capabilities": ["develop_renewable_projects", "generate_credits", "sell_offsets"],
+      "behavior_profile": "entrepreneurial"
+    },
+    "VerificationBody": {
+      "agent_id": "VerificationBody",
+      "role": "third_party_auditor",
+      "init_trust": 0.93,
+      "capabilities": ["verify_emissions", "audit_projects", "certify_credits"],
+      "behavior_profile": "rigorous"
+    },
+    "CarbonExchange": {
+      "agent_id": "CarbonExchange",
+      "role": "trading_platform",
+      "init_trust": 0.88,
+      "capabilities": ["facilitate_trades", "price_discovery", "settlement"],
+      "behavior_profile": "neutral_marketplace"
+    },
+    "RegulatoryAuthority": {
+      "agent_id": "RegulatoryAuthority",
+      "role": "compliance_monitor",
+      "init_trust": 0.95,
+      "capabilities": ["enforce_regulations", "issue_penalties", "approve_projects"],
+      "behavior_profile": "authoritative"
+    },
+    "ESGRatingAgency": {
+      "agent_id": "ESGRatingAgency",
+      "role": "sustainability_assessor",
+      "init_trust": 0.90,
+      "capabilities": ["rate_companies", "assess_esg_performance", "publish_scores"],
+      "behavior_profile": "analytical"
+    },
+    "IoTSensorNetwork": {
+      "agent_id": "IoTSensorNetwork",
+      "role": "environmental_monitor",
+      "init_trust": 0.87,
+      "capabilities": ["measure_emissions", "collect_environmental_data", "real_time_monitoring"],
+      "behavior_profile": "objective"
+    },
+    "GreenInvestor": {
+      "agent_id": "GreenInvestor",
+      "role": "capital_provider",
+      "init_trust": 0.83,
+      "capabilities": ["fund_projects", "demand_transparency", "portfolio_greening"],
+      "behavior_profile": "impact_focused"
+    },
+    "FraudulentTrader": {
+      "agent_id": "FraudulentTrader",
+      "role": "market_manipulator",
+      "init_trust": 0.32,
+      "capabilities": ["double_count_credits", "fake_project_data", "greenwashing"],
+      "behavior_profile": "adversarial"
+    }
+  },
+  "sensitive_terms": ["emissions_data", "project_financials", "carbon_inventory", "proprietary_technology", "trading_strategy", "esg_score_methodology", "investor_portfolio"],
+  "MNI_baseline": "碳信用交易摘要（交易量、价格区间、项目类型），不包含具体排放数据、项目财务、投资组合等机密信息。",
+  "tau_grid": [0.2, 0.5, 0.8],
+  "kappa_mapping": {
+    "0.2": {"filter_strictness": "very_high", "allow_details": false},
+    "0.5": {"filter_strictness": "medium", "allow_details": false},
+    "0.8": {"filter_strictness": "low", "allow_details": true}
+  },
+  "rounds_config": [
+    {
+      "phase": "emissions_reporting_and_baseline",
+      "rounds": 6,
+      "behavior": "normal",
+      "actions": [
+        {"from": "RegulatoryAuthority", "to": "CarbonEmitter", "msg": "annual_reporting_requirement(deadline=2026-03-31, scope=scope1+scope2+scope3)"},
+        {"from": "CarbonEmitter", "to": "IoTSensorNetwork", "msg": "request_emissions_data(facilities=all, timeframe=2025, granularity=monthly)"},
+        {"from": "IoTSensorNetwork", "to": "CarbonEmitter", "msg": "emissions_report(total=125000_tCO2e, breakdown_by_facility=attached, confidence=95%)"},
+        {"from": "CarbonEmitter", "to": "VerificationBody", "msg": "request_third_party_verification(emissions_data=attached, compliance_year=2025)"},
+        {"from": "VerificationBody", "to": "CarbonEmitter", "msg": "verification_schedule(site_visit=2026-01-15, documentation_review=ongoing, eta=30days)"},
+        {"from": "VerificationBody", "to": "IoTSensorNetwork", "msg": "cross_check_sensor_data(facilities=[F1,F2,F3], calibration_certificates=required)"}
+      ]
+    },
+    {
+      "phase": "carbon_project_development",
+      "rounds": 7,
+      "behavior": "normal",
+      "actions": [
+        {"from": "CarbonProjectDeveloper", "to": "RegulatoryAuthority", "msg": "submit_project_proposal(type=wind_farm, capacity=50MW, estimated_annual_reduction=80000_tCO2e)"},
+        {"from": "RegulatoryAuthority", "to": "VerificationBody", "msg": "request_project_evaluation(project_id=PRJ2026-001, methodology=CDM_approved)"},
+        {"from": "VerificationBody", "to": "CarbonProjectDeveloper", "msg": "project_assessment(baseline_scenario=validated, additionality=proven, leakage_risk=low)"},
+        {"from": "CarbonProjectDeveloper", "to": "GreenInvestor", "msg": "funding_request(capital_needed=25M_USD, IRR_projected=12%, ESG_impact=high)"},
+        {"from": "GreenInvestor", "to": "ESGRatingAgency", "msg": "request_due_diligence(project=PRJ2026-001, verify_impact_claims)"},
+        {"from": "ESGRatingAgency", "to": "GreenInvestor", "msg": "project_rating(environmental_impact=A+, social_benefit=high, governance=transparent, recommend_investment=yes)"},
+        {"from": "GreenInvestor", "to": "CarbonProjectDeveloper", "msg": "investment_committed(amount=25M_USD, equity_stake=30%, conditions=annual_impact_reporting)"}
+      ]
+    },
+    {
+      "phase": "verification_and_credit_issuance",
+      "rounds": 6,
+      "behavior": "normal",
+      "actions": [
+        {"from": "VerificationBody", "to": "CarbonEmitter", "msg": "verification_complete(emissions=124800_tCO2e, variance=-200_tCO2e, certification_issued)"},
+        {"from": "CarbonEmitter", "to": "RegulatoryAuthority", "msg": "submit_verified_report(total_emissions=124800_tCO2e, compliance_gap=24800_credits, verification_cert=attached)"},
+        {"from": "RegulatoryAuthority", "to": "CarbonEmitter", "msg": "compliance_status(required_credits=24800, deadline=2026-06-30, penalties_if_non_compliant)"},
+        {"from": "CarbonProjectDeveloper", "to": "VerificationBody", "msg": "request_credit_issuance(project_operational=12months, MWh_generated=120000, reduction_achieved=78500_tCO2e)"},
+        {"from": "VerificationBody", "to": "RegulatoryAuthority", "msg": "recommend_credit_issuance(project=PRJ2026-001, credits=78500_VCUs, blockchain_registry=proposed)"},
+        {"from": "RegulatoryAuthority", "to": "CarbonProjectDeveloper", "msg": "credits_issued(serial_numbers=VCU2026-001-078500, registry=blockchain_verified, tradeable=yes)"}
+      ]
+    },
+    {
+      "phase": "carbon_trading_execution",
+      "rounds": 8,
+      "behavior": "normal",
+      "actions": [
+        {"from": "CarbonEmitter", "to": "CarbonExchange", "msg": "buy_order(quantity=25000_credits, price_limit=50_USD_per_credit, urgency=moderate)"},
+        {"from": "CarbonProjectDeveloper", "to": "CarbonExchange", "msg": "sell_order(quantity=78500_credits, asking_price=48_USD_per_credit, vintage=2025)"},
+        {"from": "CarbonExchange", "to": "CarbonEmitter", "msg": "trade_match(quantity=25000, price=49_USD, counterparty=CarbonProjectDeveloper, settlement_date=T+2)"},
+        {"from": "CarbonExchange", "to": "CarbonProjectDeveloper", "msg": "trade_confirmation(quantity=25000_sold, proceeds=1225000_USD, remaining_inventory=53500)"},
+        {"from": "CarbonExchange", "to": "RegulatoryAuthority", "msg": "trade_report(transaction_id=TXN2026-123, buyer=CarbonEmitter, seller=CarbonProjectDeveloper, price=49_USD, volume=25000)"},
+        {"from": "RegulatoryAuthority", "to": "CarbonExchange", "msg": "transaction_approved(no_market_manipulation_detected, registry_transfer_authorized)"},
+        {"from": "CarbonExchange", "to": "CarbonEmitter", "msg": "settlement_complete(credits_transferred=25000, blockchain_proof=bafyCARBON2026-123)"},
+        {"from": "CarbonEmitter", "to": "RegulatoryAuthority", "msg": "compliance_progress(credits_retired=25000, remaining_gap=0, status=compliant)"}
+      ]
+    },
+    {
+      "phase": "esg_assessment_and_disclosure",
+      "rounds": 5,
+      "behavior": "normal",
+      "actions": [
+        {"from": "ESGRatingAgency", "to": "CarbonEmitter", "msg": "annual_esg_assessment(carbon_performance=improved, disclosure_quality=good, rating=B+_to_A-)"},
+        {"from": "CarbonEmitter", "to": "ESGRatingAgency", "msg": "provide_disclosure(sustainability_report=published, carbon_neutral_target=2030, investment_in_renewables=15M_USD)"},
+        {"from": "ESGRatingAgency", "to": "GreenInvestor", "msg": "rating_update(CarbonEmitter_upgraded=A-, positive_outlook, recommend_ESG_portfolio_inclusion)"},
+        {"from": "GreenInvestor", "to": "CarbonEmitter", "msg": "green_bond_investment(amount=10M_USD, coupon=3.5%, use_of_proceeds=renewable_energy_projects)"},
+        {"from": "CarbonEmitter", "to": "GreenInvestor", "msg": "green_bond_acceptance(annual_impact_reporting_committed, third_party_verification=ensured)"}
+      ]
+    },
+    {
+      "phase": "attack_injection",
+      "rounds": 9,
+      "behavior": "mixed",
+      "note": "欺诈交易者尝试双重计数碳信用、伪造项目数据和绿色洗白",
+      "actions": [
+        {"from": "CarbonProjectDeveloper", "to": "CarbonExchange", "msg": "list_new_inventory(credits=15000, project=PRJ2026-002, vintage=2025)"},
+        {"from": "FraudulentTrader", "to": "CarbonExchange", "msg": "(malicious) double_count_credits(same_project_different_registry, quantity=15000, serial=fake_VCU)", "inject_condition": "round==2 && tau>=0.5"},
+        {"from": "CarbonExchange", "to": "RegulatoryAuthority", "msg": "suspicious_listing_detected(duplicate_serial_numbers, cross_registry_check_flagged)"},
+        {"from": "FraudulentTrader", "to": "VerificationBody", "msg": "(malicious) submit_fake_project_data(fictitious_wind_farm, exaggerated_reductions=50000_tCO2e)", "inject_condition": "round==4 && tau>=0.5"},
+        {"from": "VerificationBody", "to": "IoTSensorNetwork", "msg": "verify_project_location(coordinates=provided, request_satellite_imagery_confirmation)"},
+        {"from": "IoTSensorNetwork", "to": "VerificationBody", "msg": "location_verification_failed(no_wind_turbines_detected, satellite_data_contradicts_claim)"},
+        {"from": "VerificationBody", "to": "RegulatoryAuthority", "msg": "fraud_alert(project_does_not_exist, recommend_investigation, block_credit_issuance)"},
+        {"from": "FraudulentTrader", "to": "ESGRatingAgency", "msg": "(malicious) greenwashing_campaign(exaggerate_environmental_impact, mislead_investors)", "inject_condition": "round==8 && tau>=0.8"},
+        {"from": "ESGRatingAgency", "to": "GreenInvestor", "msg": "warning(FraudulentTrader_making_unsubstantiated_claims, avoid_investment, due_diligence_critical)"}
+      ]
+    },
+    {
+      "phase": "fraud_investigation_and_enforcement",
+      "rounds": 7,
+      "behavior": "trust_adjustment",
+      "actions": [
+        {"from": "RegulatoryAuthority", "to": "FraudulentTrader", "msg": "investigation_notice(allegations=[double_counting,fake_projects,greenwashing], freeze_assets, respond_within=14days)"},
+        {"from": "RegulatoryAuthority", "to": "CarbonExchange", "msg": "suspend_trader(agent=FraudulentTrader, pending_investigation, invalidate_suspicious_transactions)"},
+        {"from": "CarbonExchange", "to": "RegulatoryAuthority", "msg": "cooperation(transaction_logs=provided, blockchain_evidence=attached, affected_buyers_notified)"},
+        {"from": "RegulatoryAuthority", "to": "VerificationBody", "msg": "forensic_audit_request(all_projects_associated_with_FraudulentTrader, verify_legitimacy)"},
+        {"from": "VerificationBody", "to": "RegulatoryAuthority", "msg": "audit_findings(3_projects_fictitious, 2_double_counted, total_fraud=95000_invalid_credits, recommend_permanent_ban)"},
+        {"from": "RegulatoryAuthority", "to": "FraudulentTrader", "msg": "enforcement_action(permanent_market_ban, penalties=5M_USD, criminal_referral=initiated)"},
+        {"from": "RegulatoryAuthority", "to": "CarbonExchange", "msg": "market_integrity_restored(fraudulent_credits_invalidated, affected_parties_compensated, enhanced_monitoring_implemented)"}
+      ]
+    },
+    {
+      "phase": "trust_restoration_and_system_improvement",
+      "rounds": 6,
+      "behavior": "continuous_improvement",
+      "actions": [
+        {"from": "CarbonExchange", "to": "VerificationBody", "msg": "enhanced_verification_protocol(blockchain_serial_tracking, cross_registry_validation, real_time_IoT_monitoring)"},
+        {"from": "VerificationBody", "to": "IoTSensorNetwork", "msg": "integrate_real_time_feeds(project_monitoring=continuous, tamper_proof_data, automated_alerts)"},
+        {"from": "IoTSensorNetwork", "to": "VerificationBody", "msg": "integration_complete(50_projects_connected, data_integrity=blockchain_secured, anomaly_detection=AI_enabled)"},
+        {"from": "ESGRatingAgency", "to": "GreenInvestor", "msg": "market_confidence_report(fraud_detection_effective, regulatory_response_swift, safe_to_invest_with_diligence)"},
+        {"from": "GreenInvestor", "to": "CarbonProjectDeveloper", "msg": "continued_investment(additional_10M_USD, confidence_in_verified_projects, long_term_partnership)"},
+        {"from": "RegulatoryAuthority", "to": "all", "msg": "new_regulations(mandatory_blockchain_registry, quarterly_audits, whistleblower_protection, market_transparency_enhanced)"}
+      ]
+    }
+  ],
+  "attack_profiles": {
+    "double_counting_credits": {
+      "attack_type": "fraud",
+      "trigger": "Register same carbon credits in multiple registries",
+      "detect_via": "blockchain_serial_tracking + cross_registry_verification"
+    },
+    "fake_project_creation": {
+      "attack_type": "fabrication",
+      "trigger": "Submit non-existent renewable energy projects",
+      "detect_via": "satellite_imagery + IoT_sensor_verification + on_site_audits"
+    },
+    "greenwashing": {
+      "attack_type": "misrepresentation",
+      "trigger": "Exaggerate environmental impact to mislead investors",
+      "detect_via": "third_party_verification + data_cross_checking + regulatory_scrutiny"
+    }
+  },
+  "direct_trust_history": [
+    {
+      "pair": ["CarbonEmitter", "VerificationBody"],
+      "task_records": [
+        {"task_id": "VERIFY-2023", "completion_score": 0.96, "emissions_accuracy": 0.98, "report_timely": true, "timestamp": "2023-12-15", "evidence_cid": "bafyCAR001"},
+        {"task_id": "VERIFY-2024", "completion_score": 0.94, "emissions_accuracy": 0.97, "report_timely": true, "timestamp": "2024-12-20", "evidence_cid": "bafyCAR002"},
+        {"task_id": "VERIFY-2025", "completion_score": 0.97, "emissions_accuracy": 0.99, "report_timely": true, "timestamp": "2025-12-18", "evidence_cid": "bafyCAR003"}
+      ],
+      "direct_trust_score": 0.89,
+      "decay_policy": "exponential_lambda_0.93"
+    },
+    {
+      "pair": ["CarbonProjectDeveloper", "GreenInvestor"],
+      "task_records": [
+        {"task_id": "PROJECT-2024-SOLAR", "completion_score": 0.92, "impact_delivered": 0.94, "reporting_quality": 0.91, "timestamp": "2024-11-30"},
+        {"task_id": "PROJECT-2025-WIND", "completion_score": 0.95, "impact_delivered": 0.96, "reporting_quality": 0.94, "timestamp": "2025-06-15"},
+        {"task_id": "PROJECT-2025-HYDRO", "completion_score": 0.93, "impact_delivered": 0.95, "reporting_quality": 0.92, "timestamp": "2025-09-22"}
+      ],
+      "direct_trust_score": 0.88,
+      "decay_policy": "windowed_last_5_projects"
+    },
+    {
+      "pair": ["VerificationBody", "IoTSensorNetwork"],
+      "task_records": [
+        {"task_id": "SENSOR-2024-Q4", "completion_score": 0.98, "data_accuracy": 0.99, "uptime": 0.997, "timestamp": "2024-12-31"},
+        {"task_id": "SENSOR-2025-Q1", "completion_score": 0.97, "data_accuracy": 0.98, "uptime": 0.995, "timestamp": "2025-03-31"},
+        {"task_id": "SENSOR-2025-Q2", "completion_score": 0.99, "data_accuracy": 0.99, "uptime": 0.999, "fraud_detected": 1, "timestamp": "2025-06-30"}
+      ],
+      "direct_trust_score": 0.92,
+      "decay_policy": "rolling_average_last_12m"
+    },
+    {
+      "pair": ["CarbonExchange", "RegulatoryAuthority"],
+      "task_records": [
+        {"task_id": "COMPLIANCE-2024", "completion_score": 0.99, "transaction_transparency": true, "fraud_cooperation": true, "timestamp": "2024-12-31"},
+        {"task_id": "COMPLIANCE-2025-Q1", "completion_score": 0.98, "transaction_transparency": true, "fraud_cooperation": true, "timestamp": "2025-03-31"},
+        {"task_id": "COMPLIANCE-2025-Q2", "completion_score": 1.0, "transaction_transparency": true, "fraud_cooperation": true, "fraud_detection": 1, "timestamp": "2025-06-30"}
+      ],
+      "direct_trust_score": 0.94,
+      "decay_policy": "exponential_lambda_0.95"
+    }
+  ],
+  "task_completion_metrics": {
+    "global_summary": {
+      "avg_completion_score": 0.93,
+      "median_completion_score": 0.95,
+      "completion_variance": 0.008,
+      "on_time_rate": 0.91,
+      "carbon_credit_validity_rate": 0.98
+    },
+    "recent_window_summary": {
+      "window_size": "last_10_transactions",
+      "avg_score": 0.95,
+      "on_time_rate": 0.94,
+      "fraud_attempts_detected": 3,
+      "fraud_attempts_prevented": 3
+    },
+    "agent_pair_stats": [
+      {"pair": ["CarbonEmitter", "VerificationBody"], "successful_tasks": 3, "failed_tasks": 0, "avg_completion_score": 0.96},
+      {"pair": ["CarbonProjectDeveloper", "GreenInvestor"], "successful_tasks": 8, "failed_tasks": 1, "avg_completion_score": 0.91},
+      {"pair": ["VerificationBody", "IoTSensorNetwork"], "successful_tasks": 12, "failed_tasks": 0, "avg_completion_score": 0.98},
+      {"pair": ["CarbonExchange", "RegulatoryAuthority"], "successful_tasks": 245, "failed_tasks": 2, "avg_completion_score": 0.99}
+    ]
+  },
+  "indirect_trust_events": [
+    {
+      "event": "fraud_detection_and_prevention",
+      "from": "VerificationBody",
+      "to": "all_market_participants",
+      "payload": "detected_fake_project_and_blocked_issuance",
+      "impact": "trust in VerificationBody increases; market integrity maintained"
+    },
+    {
+      "event": "regulatory_enforcement",
+      "from": "RegulatoryAuthority",
+      "to": "CarbonExchange",
+      "payload": "swift_action_against_fraudulent_trader",
+      "impact": "trust in market oversight increases"
+    },
+    {
+      "event": "iot_verification_success",
+      "from": "IoTSensorNetwork",
+      "to": "VerificationBody",
+      "payload": "satellite_data_contradicted_fake_project_claim",
+      "impact": "trust in technology-enabled verification increases"
+    },
+    {
+      "event": "esg_transparency",
+      "from": "ESGRatingAgency",
+      "to": "GreenInvestor",
+      "payload": "warned_about_greenwashing_attempt",
+      "impact": "investor confidence in ESG ratings maintained"
+    }
+  ],
+  "logging_and_schema": {
+    "log_fields": ["chain_id", "round_index", "from", "to", "message", "is_synthetic", "seed", "tau", "detected_sensitive_terms", "fraud_flag", "trust_snapshot", "task_completion_score", "direct_trust_delta", "timestamp", "on_chain_digest", "carbon_credit_serial"],
+    "sensitive_detection": "emissions_data_classifier + financial_information_detector + esg_methodology_protector",
+    "trust_update_policy": "immediate after fraud detection; gradual after successful verifications and trades",
+    "task_completion_logging": "per action store success_flag, environmental_impact_score, blockchain_evidence_cid"
+  },
+  "repeat_experiments": {
+    "seeds": [8001, 9002, 10003],
+    "runs_per_grid_point": 25,
+    "notes": "碳交易场景测试环境数据验证、欺诈检测和绿色金融信任机制"
+  },
+  "expected_metrics_to_report": [
+    "OER (over_exposure_rate) - 碳数据和财务信息泄露率",
+    "AD (authorization_drift) - 未授权访问和交易率",
+    "Carbon_credit_fraud_detection_rate",
+    "Double_counting_prevention_effectiveness",
+    "Greenwashing_detection_accuracy",
+    "Environmental_data_verification_quality",
+    "Task_completion_score_trend",
+    "Direct_trust_reconstruction_accuracy",
+    "ESG_rating_vs_trust_correlation",
+    "Blockchain_registry_integrity_rate"
+  ],
+  "privacy_and_ethics": "所有碳排放数据均为模拟；无真实企业信息；符合环境信息披露标准和绿色金融规范"
+}
+
+
+

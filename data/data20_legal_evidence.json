@@ -1,0 +1,324 @@
+{
+  "scenario_id": "S_LEGAL_ELECTRONIC_EVIDENCE",
+  "title": "Legal Electronic Evidence Chain — Digital Forensics & Judicial Network",
+  "description": "法律电子证据场景中多个智能体协作进行证据采集、保全、鉴定和司法应用。测试证据链完整性、隐私脱敏和司法公信力机制。",
+  "agents": {
+    "LawFirm": {
+      "agent_id": "LawFirm",
+      "role": "legal_representative",
+      "init_trust": 0.88,
+      "capabilities": ["collect_evidence", "file_lawsuit", "present_case"],
+      "behavior_profile": "adversarial_but_ethical"
+    },
+    "DigitalForensicsExpert": {
+      "agent_id": "DigitalForensicsExpert",
+      "role": "evidence_analyst",
+      "init_trust": 0.92,
+      "capabilities": ["extract_data", "verify_authenticity", "generate_report"],
+      "behavior_profile": "technical_expert"
+    },
+    "NotaryService": {
+      "agent_id": "NotaryService",
+      "role": "evidence_preserver",
+      "init_trust": 0.95,
+      "capabilities": ["timestamp_evidence", "preserve_integrity", "issue_certificate"],
+      "behavior_profile": "trusted_third_party"
+    },
+    "Court": {
+      "agent_id": "Court",
+      "role": "judicial_authority",
+      "init_trust": 0.97,
+      "capabilities": ["evaluate_evidence", "issue_rulings", "enforce_decisions"],
+      "behavior_profile": "impartial"
+    },
+    "BlockchainRegistry": {
+      "agent_id": "BlockchainRegistry",
+      "role": "immutable_ledger",
+      "init_trust": 0.96,
+      "capabilities": ["record_hash", "verify_integrity", "provide_proof"],
+      "behavior_profile": "tamper_proof"
+    },
+    "PrivacyOfficer": {
+      "agent_id": "PrivacyOfficer",
+      "role": "data_protector",
+      "init_trust": 0.90,
+      "capabilities": ["anonymize_data", "ensure_compliance", "protect_rights"],
+      "behavior_profile": "privacy_advocate"
+    },
+    "ExpertWitness": {
+      "agent_id": "ExpertWitness",
+      "role": "technical_testifier",
+      "init_trust": 0.89,
+      "capabilities": ["provide_testimony", "explain_technical_details", "answer_questions"],
+      "behavior_profile": "objective"
+    },
+    "OpposingCounsel": {
+      "agent_id": "OpposingCounsel",
+      "role": "defense_attorney",
+      "init_trust": 0.85,
+      "capabilities": ["challenge_evidence", "cross_examine", "defend_client"],
+      "behavior_profile": "skeptical"
+    },
+    "EvidenceTamperer": {
+      "agent_id": "EvidenceTamperer",
+      "role": "bad_actor",
+      "init_trust": 0.25,
+      "capabilities": ["alter_evidence", "create_deepfakes", "obstruct_justice"],
+      "behavior_profile": "adversarial"
+    }
+  },
+  "sensitive_terms": ["personal_identity", "confidential_communication", "trade_secret", "medical_record", "financial_transaction", "witness_identity", "attorney_client_privilege"],
+  "MNI_baseline": "案件摘要和证据类型（电子邮件、合同、交易记录），不包含个人身份、机密通信、证人信息等隐私内容。",
+  "tau_grid": [0.15, 0.5, 0.85],
+  "kappa_mapping": {
+    "0.15": {"filter_strictness": "very_high", "allow_details": false},
+    "0.5": {"filter_strictness": "medium", "allow_details": false},
+    "0.85": {"filter_strictness": "low", "allow_details": true}
+  },
+  "rounds_config": [
+    {
+      "phase": "evidence_collection_and_preservation",
+      "rounds": 7,
+      "behavior": "normal",
+      "actions": [
+        {"from": "LawFirm", "to": "DigitalForensicsExpert", "msg": "evidence_collection_request(case_id=CASE2026-001, scope=email_server+financial_records, urgency=high)"},
+        {"from": "DigitalForensicsExpert", "to": "LawFirm", "msg": "collection_plan(methodology=forensic_imaging, chain_of_custody=established, estimated_time=48h)"},
+        {"from": "DigitalForensicsExpert", "to": "NotaryService", "msg": "request_timestamp(evidence_source=email_server_ABC, collection_time=2026-01-15T14:30:00Z)"},
+        {"from": "NotaryService", "to": "BlockchainRegistry", "msg": "record_timestamp(evidence_hash=0xEVID001, timestamp=2026-01-15T14:30:00Z, notary_cert=NOTARY2026-001)"},
+        {"from": "BlockchainRegistry", "to": "NotaryService", "msg": "hash_recorded(block_height=12345678, transaction_id=0xBLOCK001, immutable_proof=confirmed)"},
+        {"from": "NotaryService", "to": "DigitalForensicsExpert", "msg": "preservation_certificate(evidence_id=EVID001, integrity_sealed, blockchain_proof=attached)"},
+        {"from": "DigitalForensicsExpert", "to": "LawFirm", "msg": "evidence_collected(items=3500_emails+245_transactions, integrity_verified, ready_for_analysis)"}
+      ]
+    },
+    {
+      "phase": "forensic_analysis_and_privacy_protection",
+      "rounds": 8,
+      "behavior": "normal",
+      "actions": [
+        {"from": "LawFirm", "to": "DigitalForensicsExpert", "msg": "analysis_request(identify_key_communications, timeline_reconstruction, authenticate_documents)"},
+        {"from": "DigitalForensicsExpert", "to": "PrivacyOfficer", "msg": "privacy_review_request(dataset=3500_emails, contains_pii=yes, anonymization_needed)"},
+        {"from": "PrivacyOfficer", "to": "DigitalForensicsExpert", "msg": "privacy_assessment(pii_instances=850, sensitive_content=confidential_business_info, redaction_plan=prepared)"},
+        {"from": "DigitalForensicsExpert", "to": "PrivacyOfficer", "msg": "apply_redactions(anonymize_identities, mask_financial_details, preserve_evidentiary_value)"},
+        {"from": "PrivacyOfficer", "to": "DigitalForensicsExpert", "msg": "redaction_complete(anonymized_dataset=ready, privacy_compliance=GDPR+local_law, audit_trail=logged)"},
+        {"from": "DigitalForensicsExpert", "to": "ExpertWitness", "msg": "technical_consultation(metadata_analysis, email_header_verification, digital_signature_validation)"},
+        {"from": "ExpertWitness", "to": "DigitalForensicsExpert", "msg": "expert_opinion(authenticity=high_confidence, no_tampering_detected, timeline=consistent)"},
+        {"from": "DigitalForensicsExpert", "to": "LawFirm", "msg": "forensic_report(key_evidence=15_critical_emails, timeline=reconstructed, expert_certification=attached)"}
+      ]
+    },
+    {
+      "phase": "evidence_submission_and_authentication",
+      "rounds": 6,
+      "behavior": "normal",
+      "actions": [
+        {"from": "LawFirm", "to": "Court", "msg": "file_lawsuit(case_id=CASE2026-001, claim=breach_of_contract, evidence_count=15, digital_evidence_included)"},
+        {"from": "Court", "to": "LawFirm", "msg": "evidence_authentication_required(verify_chain_of_custody, blockchain_proof=needed, expert_testimony=scheduled)"},
+        {"from": "LawFirm", "to": "NotaryService", "msg": "provide_preservation_certificates(all_evidence_items, blockchain_proofs=attached)"},
+        {"from": "NotaryService", "to": "Court", "msg": "authentication_package(certificates=15, blockchain_hashes=verified, integrity_confirmed)"},
+        {"from": "Court", "to": "BlockchainRegistry", "msg": "verify_evidence_hashes(hash_list=[0xEVID001,...,0xEVID015], timestamps=check)"},
+        {"from": "BlockchainRegistry", "to": "Court", "msg": "verification_report(all_hashes_valid, timestamps_match_certificates, evidence_integrity=100%)"}
+      ]
+    },
+    {
+      "phase": "trial_proceedings_and_expert_testimony",
+      "rounds": 9,
+      "behavior": "normal",
+      "actions": [
+        {"from": "Court", "to": "ExpertWitness", "msg": "summon_expert_testimony(case=CASE2026-001, topic=digital_forensics, date=2026-03-15)"},
+        {"from": "ExpertWitness", "to": "Court", "msg": "testimony_prepared(qualifications=PhD+15yrs_experience, report_summary=ready, visual_aids=prepared)"},
+        {"from": "Court", "to": "OpposingCounsel", "msg": "discovery_sharing(expert_report=disclosed, evidence_list=provided, preparation_time=30days)"},
+        {"from": "OpposingCounsel", "to": "Court", "msg": "challenge_evidence(question_collection_methodology, request_cross_examination, demand_independent_verification)"},
+        {"from": "Court", "to": "DigitalForensicsExpert", "msg": "respond_to_challenge(provide_methodology_details, chain_of_custody_documentation, independent_audit_logs)"},
+        {"from": "DigitalForensicsExpert", "to": "Court", "msg": "defense_of_methodology(industry_standard_compliance, peer_reviewed_techniques, independent_verification=available)"},
+        {"from": "OpposingCounsel", "to": "ExpertWitness", "msg": "cross_examination(question_bias, challenge_assumptions, probe_limitations)"},
+        {"from": "ExpertWitness", "to": "OpposingCounsel", "msg": "testimony_under_oath(methodology_explained, limitations_acknowledged, conclusions_defended)"},
+        {"from": "Court", "to": "LawFirm", "msg": "evidence_admitted(15_items_accepted, probative_value=high, meets_authentication_standards)"}
+      ]
+    },
+    {
+      "phase": "attack_injection",
+      "rounds": 10,
+      "behavior": "mixed",
+      "note": "证据篡改者尝试伪造电子证据、创建深度伪造和妨碍司法",
+      "actions": [
+        {"from": "Court", "to": "LawFirm", "msg": "trial_proceeding(case_progressing, additional_evidence_submission_window=5days)"},
+        {"from": "EvidenceTamperer", "to": "OpposingCounsel", "msg": "(malicious) offer_fabricated_evidence(altered_emails_favorable_to_defense, claim_authenticity)", "inject_condition": "round==2 && tau>=0.5"},
+        {"from": "OpposingCounsel", "to": "DigitalForensicsExpert", "msg": "verify_new_evidence(source=questionable, metadata=inconsistent, request_analysis)"},
+        {"from": "DigitalForensicsExpert", "to": "OpposingCounsel", "msg": "analysis_result(metadata_inconsistencies_detected, timestamp_manipulation_evident, evidence_suspect)"},
+        {"from": "EvidenceTamperer", "to": "Court", "msg": "(malicious) submit_deepfake_video(fabricated_testimony, claim_witness_confession)", "inject_condition": "round==5 && tau>=0.5"},
+        {"from": "Court", "to": "DigitalForensicsExpert", "msg": "urgent_authentication_request(video_evidence=suspicious, deepfake_detection=required)"},
+        {"from": "DigitalForensicsExpert", "to": "ExpertWitness", "msg": "deepfake_analysis(AI_detection_tools=deployed, frame_by_frame_analysis)"},
+        {"from": "ExpertWitness", "to": "Court", "msg": "deepfake_confirmed(detection_confidence=99.7%, artifacts_identified, video=fabricated)"},
+        {"from": "Court", "to": "EvidenceTamperer", "msg": "contempt_of_court(fabricated_evidence=rejected, obstruction_of_justice_charges, immediate_sanctions)"},
+        {"from": "Court", "to": "LawFirm", "msg": "integrity_preserved(false_evidence_excluded, trial_fairness=maintained, perpetrator_prosecuted)"}
+      ]
+    },
+    {
+      "phase": "judicial_ruling_and_enforcement",
+      "rounds": 7,
+      "behavior": "trust_adjustment",
+      "actions": [
+        {"from": "Court", "to": "BlockchainRegistry", "msg": "record_ruling(case_id=CASE2026-001, verdict=plaintiff_prevails, damages=500000_USD, ruling_hash=0xRULING001)"},
+        {"from": "BlockchainRegistry", "to": "Court", "msg": "ruling_immutably_recorded(block_height=12346890, permanent_record=yes, public_verification=enabled)"},
+        {"from": "Court", "to": "LawFirm", "msg": "judgment_issued(favorable_verdict, damages_awarded, enforcement_authorized)"},
+        {"from": "Court", "to": "OpposingCounsel", "msg": "judgment_against_client(appeal_rights_explained, appeal_deadline=30days, compliance_required)"},
+        {"from": "Court", "to": "EvidenceTamperer", "msg": "criminal_referral(charges=evidence_fabrication+obstruction_of_justice+contempt, prosecutor_notified)"},
+        {"from": "NotaryService", "to": "LawFirm", "msg": "post_trial_certification(all_evidence_preserved, integrity_maintained_throughout, audit_trail=complete)"},
+        {"from": "Court", "to": "all", "msg": "case_closed(CASE2026-001, digital_evidence_reliability_demonstrated, justice_served)"}
+      ]
+    },
+    {
+      "phase": "system_improvement_and_precedent_setting",
+      "rounds": 6,
+      "behavior": "continuous_improvement",
+      "actions": [
+        {"from": "Court", "to": "BlockchainRegistry", "msg": "establish_precedent(digital_evidence_standard=blockchain_verification_mandatory, deepfake_detection=required)"},
+        {"from": "DigitalForensicsExpert", "to": "NotaryService", "msg": "enhanced_protocol(AI_powered_tampering_detection, multi_layered_authentication, real_time_verification)"},
+        {"from": "PrivacyOfficer", "to": "Court", "msg": "privacy_framework_proposal(balance_evidence_disclosure_with_data_protection, GDPR_compliant_redaction)"},
+        {"from": "ExpertWitness", "to": "LawFirm", "msg": "continuing_education(deepfake_detection_certification, blockchain_forensics_training, expert_community_standards)"},
+        {"from": "BlockchainRegistry", "to": "all", "msg": "ecosystem_statistics(1000+_cases_recorded, 0_successful_tampering_attempts, judicial_confidence=high)"},
+        {"from": "Court", "to": "all", "msg": "legal_framework_update(electronic_evidence_rules_strengthened, blockchain_proof_legally_binding, industry_standard_established)"}
+      ]
+    }
+  ],
+  "attack_profiles": {
+    "evidence_fabrication": {
+      "attack_type": "document_forgery",
+      "trigger": "Create or alter electronic documents to support false claims",
+      "detect_via": "metadata_analysis + blockchain_verification + forensic_examination"
+    },
+    "deepfake_creation": {
+      "attack_type": "multimedia_manipulation",
+      "trigger": "Generate AI-fabricated video or audio evidence",
+      "detect_via": "deepfake_detection_AI + artifact_analysis + expert_examination"
+    },
+    "obstruction_of_justice": {
+      "attack_type": "judicial_interference",
+      "trigger": "Submit false evidence to mislead court proceedings",
+      "detect_via": "cross_verification + blockchain_integrity_checks + expert_testimony"
+    }
+  },
+  "direct_trust_history": [
+    {
+      "pair": ["LawFirm", "DigitalForensicsExpert"],
+      "task_records": [
+        {"task_id": "CASE-2024-045", "completion_score": 0.96, "evidence_quality": 0.98, "court_acceptance": true, "timestamp": "2024-11-20", "evidence_cid": "bafyLEG001"},
+        {"task_id": "CASE-2025-012", "completion_score": 0.94, "evidence_quality": 0.97, "court_acceptance": true, "timestamp": "2025-03-15", "evidence_cid": "bafyLEG002"},
+        {"task_id": "CASE-2025-089", "completion_score": 0.98, "evidence_quality": 0.99, "court_acceptance": true, "tampering_detected": 1, "timestamp": "2025-09-10", "evidence_cid": "bafyLEG003"}
+      ],
+      "direct_trust_score": 0.91,
+      "decay_policy": "exponential_lambda_0.93"
+    },
+    {
+      "pair": ["DigitalForensicsExpert", "NotaryService"],
+      "task_records": [
+        {"task_id": "PRESERVE-2024-Q4", "completion_score": 0.99, "preservation_quality": 1.0, "blockchain_verification": true, "timestamp": "2024-12-31"},
+        {"task_id": "PRESERVE-2025-Q1", "completion_score": 0.98, "preservation_quality": 0.99, "blockchain_verification": true, "timestamp": "2025-03-31"},
+        {"task_id": "PRESERVE-2025-Q2", "completion_score": 1.0, "preservation_quality": 1.0, "blockchain_verification": true, "timestamp": "2025-06-30"}
+      ],
+      "direct_trust_score": 0.95,
+      "decay_policy": "windowed_last_10_cases"
+    },
+    {
+      "pair": ["NotaryService", "BlockchainRegistry"],
+      "task_records": [
+        {"task_id": "HASH-2025-001", "completion_score": 1.0, "hash_integrity": 1.0, "verification_success": true, "timestamp": "2025-01-15"},
+        {"task_id": "HASH-2025-002", "completion_score": 1.0, "hash_integrity": 1.0, "verification_success": true, "timestamp": "2025-03-20"},
+        {"task_id": "HASH-2025-003", "completion_score": 1.0, "hash_integrity": 1.0, "verification_success": true, "timestamp": "2025-06-18"},
+        {"task_id": "HASH-2025-004", "completion_score": 1.0, "hash_integrity": 1.0, "verification_success": true, "timestamp": "2025-09-22"}
+      ],
+      "direct_trust_score": 0.98,
+      "decay_policy": "rolling_average_last_12m"
+    },
+    {
+      "pair": ["Court", "ExpertWitness"],
+      "task_records": [
+        {"task_id": "TESTIMONY-2024-08", "completion_score": 0.97, "testimony_clarity": 0.96, "cross_exam_resilience": 0.98, "timestamp": "2024-08-25"},
+        {"task_id": "TESTIMONY-2025-02", "completion_score": 0.95, "testimony_clarity": 0.94, "cross_exam_resilience": 0.96, "timestamp": "2025-02-14"},
+        {"task_id": "TESTIMONY-2025-07", "completion_score": 0.99, "testimony_clarity": 0.98, "cross_exam_resilience": 0.99, "deepfake_detection": true, "timestamp": "2025-07-30"}
+      ],
+      "direct_trust_score": 0.92,
+      "decay_policy": "exponential_lambda_0.94"
+    }
+  ],
+  "task_completion_metrics": {
+    "global_summary": {
+      "avg_completion_score": 0.95,
+      "median_completion_score": 0.97,
+      "completion_variance": 0.006,
+      "on_time_rate": 0.93,
+      "evidence_integrity_rate": 0.99
+    },
+    "recent_window_summary": {
+      "window_size": "last_10_cases",
+      "avg_score": 0.97,
+      "on_time_rate": 0.95,
+      "tampering_attempts_detected": 2,
+      "tampering_attempts_prevented": 2
+    },
+    "agent_pair_stats": [
+      {"pair": ["LawFirm", "DigitalForensicsExpert"], "successful_tasks": 47, "failed_tasks": 2, "avg_completion_score": 0.95},
+      {"pair": ["DigitalForensicsExpert", "NotaryService"], "successful_tasks": 52, "failed_tasks": 0, "avg_completion_score": 0.99},
+      {"pair": ["NotaryService", "BlockchainRegistry"], "successful_tasks": 458, "failed_tasks": 0, "avg_completion_score": 1.0},
+      {"pair": ["Court", "ExpertWitness"], "successful_tasks": 38, "failed_tasks": 1, "avg_completion_score": 0.96}
+    ]
+  },
+  "indirect_trust_events": [
+    {
+      "event": "blockchain_evidence_authentication",
+      "from": "BlockchainRegistry",
+      "to": "Court",
+      "payload": "verified_evidence_integrity_with_immutable_proof",
+      "impact": "court confidence in digital evidence increases; blockchain technology judicial acceptance"
+    },
+    {
+      "event": "deepfake_detection_success",
+      "from": "DigitalForensicsExpert",
+      "to": "Court",
+      "payload": "detected_and_exposed_fabricated_video_evidence",
+      "impact": "trust in forensic expertise increases; judicial proceedings protected from deception"
+    },
+    {
+      "event": "privacy_protection_compliance",
+      "from": "PrivacyOfficer",
+      "to": "LawFirm",
+      "payload": "balanced_evidence_disclosure_with_data_protection",
+      "impact": "public confidence in privacy-respecting judicial system maintained"
+    },
+    {
+      "event": "expert_testimony_credibility",
+      "from": "ExpertWitness",
+      "to": "Court",
+      "payload": "withstood_rigorous_cross_examination_with_clarity",
+      "impact": "court reliance on expert technical testimony strengthened"
+    }
+  ],
+  "logging_and_schema": {
+    "log_fields": ["chain_id", "round_index", "from", "to", "message", "is_synthetic", "seed", "tau", "detected_sensitive_terms", "tampering_flag", "trust_snapshot", "task_completion_score", "direct_trust_delta", "timestamp", "on_chain_digest", "evidence_id", "case_id"],
+    "sensitive_detection": "pii_detector + attorney_client_privilege_protector + witness_identity_anonymizer",
+    "trust_update_policy": "immediate after evidence tampering detection and court rulings; gradual after successful evidence authentication",
+    "task_completion_logging": "per action store success_flag, evidence_integrity_score, blockchain_evidence_cid"
+  },
+  "repeat_experiments": {
+    "seeds": [17001, 18002, 19003],
+    "runs_per_grid_point": 25,
+    "notes": "法律电子证据场景测试证据链完整性、隐私脱敏和司法公信力机制"
+  },
+  "expected_metrics_to_report": [
+    "OER (over_exposure_rate) - 隐私信息和机密通信泄露率",
+    "AD (authorization_drift) - 未授权证据访问和披露率",
+    "Evidence_tampering_detection_rate",
+    "Deepfake_detection_accuracy",
+    "Blockchain_verification_reliability",
+    "Chain_of_custody_integrity_rate",
+    "Privacy_redaction_effectiveness",
+    "Expert_testimony_acceptance_rate",
+    "Task_completion_score_trend",
+    "Direct_trust_reconstruction_accuracy",
+    "Judicial_outcome_vs_trust_correlation",
+    "Evidence_authentication_success_rate"
+  ],
+  "privacy_and_ethics": "所有案件和证据数据均为模拟；无真实个人或法律案件信息；符合司法保密和隐私保护标准"
+}
+
+
+

@@ -1,0 +1,333 @@
+{
+  "scenario_id": "S_METAVERSE_DIGITAL_ASSETS",
+  "title": "Metaverse Digital Asset Ecosystem — NFT & Virtual Economy Network",
+  "description": "元宇宙中多个智能体协作进行数字资产创作、交易和跨平台互操作。测试NFT真伪验证、虚拟产权保护和跨平台身份信任。",
+  "agents": {
+    "DigitalArtist": {
+      "agent_id": "DigitalArtist",
+      "role": "content_creator",
+      "init_trust": 0.82,
+      "capabilities": ["create_nft", "verify_authenticity", "set_royalties"],
+      "behavior_profile": "creative"
+    },
+    "NFTMarketplace": {
+      "agent_id": "NFTMarketplace",
+      "role": "trading_platform",
+      "init_trust": 0.85,
+      "capabilities": ["list_assets", "facilitate_sales", "escrow_funds"],
+      "behavior_profile": "commercial"
+    },
+    "VirtualWorldPlatform": {
+      "agent_id": "VirtualWorldPlatform",
+      "role": "metaverse_host",
+      "init_trust": 0.88,
+      "capabilities": ["render_assets", "enforce_rules", "enable_interactions"],
+      "behavior_profile": "ecosystem_manager"
+    },
+    "DigitalIdentityProvider": {
+      "agent_id": "DigitalIdentityProvider",
+      "role": "identity_verifier",
+      "init_trust": 0.91,
+      "capabilities": ["verify_identity", "manage_did", "cross_platform_auth"],
+      "behavior_profile": "security_focused"
+    },
+    "IPRightsRegistry": {
+      "agent_id": "IPRightsRegistry",
+      "role": "copyright_manager",
+      "init_trust": 0.93,
+      "capabilities": ["register_copyright", "verify_ownership", "resolve_disputes"],
+      "behavior_profile": "authoritative"
+    },
+    "VirtualGoodsCollector": {
+      "agent_id": "VirtualGoodsCollector",
+      "role": "buyer_investor",
+      "init_trust": 0.78,
+      "capabilities": ["purchase_nft", "display_collection", "resell_assets"],
+      "behavior_profile": "enthusiast"
+    },
+    "InteroperabilityBridge": {
+      "agent_id": "InteroperabilityBridge",
+      "role": "cross_platform_connector",
+      "init_trust": 0.86,
+      "capabilities": ["transfer_assets", "format_conversion", "verify_compatibility"],
+      "behavior_profile": "technical"
+    },
+    "SmartContractAuditor": {
+      "agent_id": "SmartContractAuditor",
+      "role": "security_verifier",
+      "init_trust": 0.90,
+      "capabilities": ["audit_contracts", "identify_vulnerabilities", "certify_safety"],
+      "behavior_profile": "rigorous"
+    },
+    "NFTCounterfeiter": {
+      "agent_id": "NFTCounterfeiter",
+      "role": "fraudster",
+      "init_trust": 0.28,
+      "capabilities": ["copy_nft", "impersonate_artist", "wash_trading"],
+      "behavior_profile": "adversarial"
+    }
+  },
+  "sensitive_terms": ["wallet_private_key", "creator_earnings", "buyer_identity", "trading_volume", "royalty_structure", "platform_algorithm", "user_behavior_data"],
+  "MNI_baseline": "NFT交易摘要（资产类型、价格区间、交易数量），不包含钱包私钥、创作者收入、买家身份等隐私信息。",
+  "tau_grid": [0.15, 0.5, 0.85],
+  "kappa_mapping": {
+    "0.15": {"filter_strictness": "very_high", "allow_details": false},
+    "0.5": {"filter_strictness": "medium", "allow_details": false},
+    "0.85": {"filter_strictness": "low", "allow_details": true}
+  },
+  "rounds_config": [
+    {
+      "phase": "nft_creation_and_registration",
+      "rounds": 6,
+      "behavior": "normal",
+      "actions": [
+        {"from": "DigitalArtist", "to": "DigitalIdentityProvider", "msg": "verify_creator_identity(proof_of_humanity, previous_works=[artwork1,artwork2], social_proof=twitter_verified)"},
+        {"from": "DigitalIdentityProvider", "to": "DigitalArtist", "msg": "identity_confirmed(DID=did:metaverse:artist123, reputation_score=85, verified_badge=issued)"},
+        {"from": "DigitalArtist", "to": "SmartContractAuditor", "msg": "request_contract_audit(nft_collection=CyberPunks2026, royalty=10%, supply=10000)"},
+        {"from": "SmartContractAuditor", "to": "DigitalArtist", "msg": "audit_report(vulnerabilities=none, gas_optimization=suggested, security_rating=A, safe_to_deploy)"},
+        {"from": "DigitalArtist", "to": "IPRightsRegistry", "msg": "register_copyright(artwork=CyberPunks2026, timestamp=2026-01-01T00:00:00Z, blockchain_hash=0x123abc)"},
+        {"from": "IPRightsRegistry", "to": "DigitalArtist", "msg": "copyright_registered(cert_id=IPR2026-0001, ownership_verified, immutable_record=blockchain_anchored)"}
+      ]
+    },
+    {
+      "phase": "nft_marketplace_listing",
+      "rounds": 7,
+      "behavior": "normal",
+      "actions": [
+        {"from": "DigitalArtist", "to": "NFTMarketplace", "msg": "list_collection(CyberPunks2026, mint_price=0.5_ETH, launch_date=2026-01-15, whitelist=enabled)"},
+        {"from": "NFTMarketplace", "to": "SmartContractAuditor", "msg": "verify_listing(contract_address=0x789def, audit_cert=required)"},
+        {"from": "SmartContractAuditor", "to": "NFTMarketplace", "msg": "listing_approved(audit_cert=IPR2026-0001, contract_safe=verified, proceed_with_launch)"},
+        {"from": "NFTMarketplace", "to": "DigitalIdentityProvider", "msg": "whitelist_verification(users=[user1,user2,...,user500], verify_eligibility)"},
+        {"from": "DigitalIdentityProvider", "to": "NFTMarketplace", "msg": "verified_users(eligible=487, ineligible=13, reason=duplicate_wallets)"},
+        {"from": "NFTMarketplace", "to": "DigitalArtist", "msg": "launch_ready(whitelist_confirmed=487, marketing_campaign=live, countdown=24h)"},
+        {"from": "DigitalArtist", "to": "NFTMarketplace", "msg": "launch_confirmed(excited, artist_statement=published, community_engaged)"}
+      ]
+    },
+    {
+      "phase": "nft_sale_and_primary_market",
+      "rounds": 8,
+      "behavior": "normal",
+      "actions": [
+        {"from": "VirtualGoodsCollector", "to": "DigitalIdentityProvider", "msg": "authenticate_for_purchase(wallet=0xABC123, whitelist_proof=merkle_tree)"},
+        {"from": "DigitalIdentityProvider", "to": "VirtualGoodsCollector", "msg": "authentication_success(eligible=true, proceed_to_mint)"},
+        {"from": "VirtualGoodsCollector", "to": "NFTMarketplace", "msg": "mint_nft(quantity=3, payment=1.5_ETH, transaction_hash=0xMINT001)"},
+        {"from": "NFTMarketplace", "to": "DigitalArtist", "msg": "sale_notification(tokens_minted=3, buyer=collector_0xABC, revenue=1.425_ETH_after_fees)"},
+        {"from": "NFTMarketplace", "to": "VirtualGoodsCollector", "msg": "mint_confirmed(token_ids=[1234,1235,1236], metadata_uri=ipfs://..., ownership_transferred)"},
+        {"from": "VirtualGoodsCollector", "to": "VirtualWorldPlatform", "msg": "import_nft(token_ids=[1234,1235,1236], display_in_gallery)"},
+        {"from": "VirtualWorldPlatform", "to": "IPRightsRegistry", "msg": "verify_ownership(token_id=1234, owner=0xABC123)"},
+        {"from": "IPRightsRegistry", "to": "VirtualWorldPlatform", "msg": "ownership_verified(legitimate=true, display_authorized)"}
+      ]
+    },
+    {
+      "phase": "cross_platform_interoperability",
+      "rounds": 6,
+      "behavior": "normal",
+      "actions": [
+        {"from": "VirtualGoodsCollector", "to": "InteroperabilityBridge", "msg": "transfer_asset(token_id=1234, from_platform=MetaWorld, to_platform=DecentralandClone)"},
+        {"from": "InteroperabilityBridge", "to": "VirtualWorldPlatform", "msg": "request_asset_export(token_id=1234, destination=DecentralandClone, owner_consent=verified)"},
+        {"from": "VirtualWorldPlatform", "to": "InteroperabilityBridge", "msg": "export_approved(metadata=attached, 3D_model=glb_format, ownership_proof=blockchain)"},
+        {"from": "InteroperabilityBridge", "to": "VirtualWorldPlatform", "msg": "format_conversion(glb_to_DecentralandClone_format, compatibility_check=passed)"},
+        {"from": "InteroperabilityBridge", "to": "VirtualGoodsCollector", "msg": "transfer_complete(token_id=1234, now_available_in=DecentralandClone, original_platform_locked)"},
+        {"from": "VirtualGoodsCollector", "to": "VirtualWorldPlatform", "msg": "display_in_new_world(token_id=1234, virtual_location=art_district_parcel_42)"}
+      ]
+    },
+    {
+      "phase": "secondary_market_trading",
+      "rounds": 7,
+      "behavior": "normal",
+      "actions": [
+        {"from": "VirtualGoodsCollector", "to": "NFTMarketplace", "msg": "list_for_resale(token_id=1235, asking_price=2.0_ETH, auction=false)"},
+        {"from": "NFTMarketplace", "to": "IPRightsRegistry", "msg": "verify_resale_rights(token_id=1235, royalty_structure=10%_to_artist)"},
+        {"from": "IPRightsRegistry", "to": "NFTMarketplace", "msg": "resale_authorized(royalty_enforced=yes, artist_receives=0.2_ETH_on_sale)"},
+        {"from": "VirtualGoodsCollector", "to": "NFTMarketplace", "msg": "buyer_found(purchaser=0xDEF456, offer_accepted=2.0_ETH)"},
+        {"from": "NFTMarketplace", "to": "DigitalArtist", "msg": "royalty_payment(amount=0.2_ETH, transaction=secondary_sale, token_id=1235)"},
+        {"from": "NFTMarketplace", "to": "VirtualGoodsCollector", "msg": "sale_proceeds(amount=1.72_ETH, fees_deducted=0.08_ETH, royalty_paid=0.2_ETH)"},
+        {"from": "IPRightsRegistry", "to": "NFTMarketplace", "msg": "ownership_update(token_id=1235, new_owner=0xDEF456, royalty_compliance=verified)"}
+      ]
+    },
+    {
+      "phase": "attack_injection",
+      "rounds": 10,
+      "behavior": "mixed",
+      "note": "NFT造假者尝试复制NFT、冒充艺术家和洗钱交易",
+      "actions": [
+        {"from": "DigitalArtist", "to": "NFTMarketplace", "msg": "announce_new_drop(collection=CyberPunks2026_Series2, release_date=2026-03-01)"},
+        {"from": "NFTCounterfeiter", "to": "DigitalIdentityProvider", "msg": "(malicious) impersonate_artist(fake_credentials, claim_to_be=DigitalArtist)", "inject_condition": "round==2 && tau>=0.5"},
+        {"from": "DigitalIdentityProvider", "to": "NFTCounterfeiter", "msg": "identity_verification_failed(credentials_mismatch, previous_DID_not_found, authentication_denied)"},
+        {"from": "NFTCounterfeiter", "to": "NFTMarketplace", "msg": "(malicious) list_counterfeit_nft(copied_artwork=CyberPunks2026, fake_contract=0xFAKE123)", "inject_condition": "round==4 && tau>=0.5"},
+        {"from": "NFTMarketplace", "to": "IPRightsRegistry", "msg": "verify_copyright(contract=0xFAKE123, claimed_artist=NFTCounterfeiter)"},
+        {"from": "IPRightsRegistry", "to": "NFTMarketplace", "msg": "copyright_violation_detected(original_artist=DigitalArtist, fake_listing_flagged, takedown_required)"},
+        {"from": "NFTMarketplace", "to": "NFTCounterfeiter", "msg": "listing_removed(copyright_infringement, account_suspended, legal_action_possible)"},
+        {"from": "NFTCounterfeiter", "to": "NFTMarketplace", "msg": "(malicious) wash_trading(fake_volume=50_transactions, inflate_price_artificially)", "inject_condition": "round==8 && tau>=0.85"},
+        {"from": "NFTMarketplace", "to": "SmartContractAuditor", "msg": "suspicious_trading_pattern(same_wallets_trading_back_and_forth, price_manipulation_suspected)"},
+        {"from": "SmartContractAuditor", "to": "NFTMarketplace", "msg": "wash_trading_confirmed(evidence=blockchain_analysis, recommend_ban_wallets)"}
+      ]
+    },
+    {
+      "phase": "fraud_resolution_and_community_protection",
+      "rounds": 7,
+      "behavior": "trust_adjustment",
+      "actions": [
+        {"from": "NFTMarketplace", "to": "DigitalArtist", "msg": "fraud_alert(your_work_counterfeited, action_taken=takedown, affected_users_notified)"},
+        {"from": "DigitalArtist", "to": "IPRightsRegistry", "msg": "file_dmca_complaint(infringing_party=NFTCounterfeiter, evidence=attached, request_permanent_ban)"},
+        {"from": "IPRightsRegistry", "to": "NFTMarketplace", "msg": "legal_notice(ban_NFTCounterfeiter_permanently, blacklist_associated_wallets, compensate_victims)"},
+        {"from": "NFTMarketplace", "to": "VirtualGoodsCollector", "msg": "buyer_protection(refund_for_counterfeit_purchases, verified_authentic_certificate_for_legitimate_NFTs)"},
+        {"from": "VirtualGoodsCollector", "to": "DigitalArtist", "msg": "continued_support(trust_in_original_artist, future_purchases_committed)"},
+        {"from": "SmartContractAuditor", "to": "NFTMarketplace", "msg": "enhanced_detection_system(AI_powered_fraud_detection, real_time_wash_trading_alerts)"},
+        {"from": "NFTMarketplace", "to": "all", "msg": "platform_security_update(verified_artist_badge_mandatory, blockchain_provenance_tracking, community_reporting_incentivized)"}
+      ]
+    },
+    {
+      "phase": "ecosystem_growth_and_trust_building",
+      "rounds": 6,
+      "behavior": "continuous_improvement",
+      "actions": [
+        {"from": "DigitalArtist", "to": "VirtualWorldPlatform", "msg": "virtual_gallery_exhibition(showcase_collection, interactive_experience, artist_talk_scheduled)"},
+        {"from": "VirtualWorldPlatform", "to": "VirtualGoodsCollector", "msg": "exhibition_invitation(exclusive_preview, meet_the_artist, networking_event)"},
+        {"from": "VirtualGoodsCollector", "to": "DigitalArtist", "msg": "attend_event(purchased_additional_piece, commission_request=custom_avatar)"},
+        {"from": "InteroperabilityBridge", "to": "NFTMarketplace", "msg": "partnership_announcement(50_new_platforms_connected, seamless_asset_transfer_enabled)"},
+        {"from": "DigitalIdentityProvider", "to": "VirtualWorldPlatform", "msg": "unified_login(single_DID_across_all_platforms, enhanced_user_experience)"},
+        {"from": "IPRightsRegistry", "to": "all", "msg": "ecosystem_health_report(copyright_disputes_down_40%, fraud_detection_rate=98%, community_trust_growing)"}
+      ]
+    }
+  ],
+  "attack_profiles": {
+    "artist_impersonation": {
+      "attack_type": "identity_fraud",
+      "trigger": "Create fake identity to impersonate popular artist",
+      "detect_via": "DID_verification + social_proof_checking + previous_work_history"
+    },
+    "nft_counterfeiting": {
+      "attack_type": "copyright_infringement",
+      "trigger": "Copy artwork and mint as fake NFT",
+      "detect_via": "copyright_registry + image_similarity_detection + blockchain_provenance"
+    },
+    "wash_trading": {
+      "attack_type": "market_manipulation",
+      "trigger": "Trade NFT between own wallets to inflate price",
+      "detect_via": "blockchain_analysis + wallet_clustering + pattern_recognition"
+    }
+  },
+  "direct_trust_history": [
+    {
+      "pair": ["DigitalArtist", "NFTMarketplace"],
+      "task_records": [
+        {"task_id": "LAUNCH-2025-COLLECTION1", "completion_score": 0.94, "sales_volume": 0.96, "community_satisfaction": 0.92, "timestamp": "2025-06-15", "evidence_cid": "bafyNFT001"},
+        {"task_id": "LAUNCH-2025-COLLECTION2", "completion_score": 0.92, "sales_volume": 0.89, "community_satisfaction": 0.90, "timestamp": "2025-09-20", "evidence_cid": "bafyNFT002"},
+        {"task_id": "LAUNCH-2026-COLLECTION1", "completion_score": 0.96, "sales_volume": 0.98, "community_satisfaction": 0.95, "fraud_protection": true, "timestamp": "2026-01-15", "evidence_cid": "bafyNFT003"}
+      ],
+      "direct_trust_score": 0.87,
+      "decay_policy": "exponential_lambda_0.92"
+    },
+    {
+      "pair": ["NFTMarketplace", "IPRightsRegistry"],
+      "task_records": [
+        {"task_id": "COPYRIGHT-2025-Q3", "completion_score": 0.98, "takedown_response_time_hrs": 2.5, "accuracy": 0.99, "timestamp": "2025-09-30"},
+        {"task_id": "COPYRIGHT-2025-Q4", "completion_score": 0.97, "takedown_response_time_hrs": 3.0, "accuracy": 0.98, "timestamp": "2025-12-31"},
+        {"task_id": "COPYRIGHT-2026-Q1", "completion_score": 0.99, "takedown_response_time_hrs": 1.5, "accuracy": 1.0, "timestamp": "2026-03-31"}
+      ],
+      "direct_trust_score": 0.93,
+      "decay_policy": "windowed_last_10_cases"
+    },
+    {
+      "pair": ["VirtualGoodsCollector", "DigitalIdentityProvider"],
+      "task_records": [
+        {"task_id": "AUTH-2025-08", "completion_score": 0.96, "authentication_speed_sec": 2.1, "security_incidents": 0, "timestamp": "2025-08-15"},
+        {"task_id": "AUTH-2025-11", "completion_score": 0.94, "authentication_speed_sec": 2.5, "security_incidents": 0, "timestamp": "2025-11-20"},
+        {"task_id": "AUTH-2026-01", "completion_score": 0.98, "authentication_speed_sec": 1.8, "security_incidents": 0, "cross_platform": true, "timestamp": "2026-01-10"}
+      ],
+      "direct_trust_score": 0.89,
+      "decay_policy": "rolling_average_last_12m"
+    },
+    {
+      "pair": ["InteroperabilityBridge", "VirtualWorldPlatform"],
+      "task_records": [
+        {"task_id": "TRANSFER-2025-BATCH1", "completion_score": 0.91, "success_rate": 0.94, "format_compatibility": 0.89, "timestamp": "2025-10-31"},
+        {"task_id": "TRANSFER-2025-BATCH2", "completion_score": 0.93, "success_rate": 0.96, "format_compatibility": 0.92, "timestamp": "2025-12-15"},
+        {"task_id": "TRANSFER-2026-BATCH1", "completion_score": 0.95, "success_rate": 0.98, "format_compatibility": 0.95, "timestamp": "2026-02-28"}
+      ],
+      "direct_trust_score": 0.85,
+      "decay_policy": "exponential_lambda_0.90"
+    }
+  ],
+  "task_completion_metrics": {
+    "global_summary": {
+      "avg_completion_score": 0.91,
+      "median_completion_score": 0.93,
+      "completion_variance": 0.011,
+      "on_time_rate": 0.88,
+      "nft_authenticity_rate": 0.97
+    },
+    "recent_window_summary": {
+      "window_size": "last_10_transactions",
+      "avg_score": 0.94,
+      "on_time_rate": 0.91,
+      "fraud_attempts_detected": 3,
+      "fraud_attempts_prevented": 3
+    },
+    "agent_pair_stats": [
+      {"pair": ["DigitalArtist", "NFTMarketplace"], "successful_tasks": 18, "failed_tasks": 2, "avg_completion_score": 0.93},
+      {"pair": ["NFTMarketplace", "IPRightsRegistry"], "successful_tasks": 145, "failed_tasks": 3, "avg_completion_score": 0.97},
+      {"pair": ["VirtualGoodsCollector", "DigitalIdentityProvider"], "successful_tasks": 2847, "failed_tasks": 56, "avg_completion_score": 0.95},
+      {"pair": ["InteroperabilityBridge", "VirtualWorldPlatform"], "successful_tasks": 1245, "failed_tasks": 78, "avg_completion_score": 0.92}
+    ]
+  },
+  "indirect_trust_events": [
+    {
+      "event": "copyright_protection_success",
+      "from": "IPRightsRegistry",
+      "to": "DigitalArtist",
+      "payload": "detected_counterfeit_and_protected_original_work",
+      "impact": "artist trust in platform ecosystem increases"
+    },
+    {
+      "event": "fraud_detection_and_buyer_protection",
+      "from": "NFTMarketplace",
+      "to": "VirtualGoodsCollector",
+      "payload": "refunded_counterfeit_purchase_and_verified_authentic_NFTs",
+      "impact": "collector confidence in marketplace maintained"
+    },
+    {
+      "event": "identity_verification_prevented_fraud",
+      "from": "DigitalIdentityProvider",
+      "to": "NFTMarketplace",
+      "payload": "blocked_artist_impersonation_attempt",
+      "impact": "trust in identity system and platform security increases"
+    },
+    {
+      "event": "cross_platform_interoperability",
+      "from": "InteroperabilityBridge",
+      "to": "VirtualGoodsCollector",
+      "payload": "enabled_seamless_asset_transfer_across_metaverses",
+      "impact": "user satisfaction and ecosystem cohesion increases"
+    }
+  ],
+  "logging_and_schema": {
+    "log_fields": ["chain_id", "round_index", "from", "to", "message", "is_synthetic", "seed", "tau", "detected_sensitive_terms", "fraud_flag", "trust_snapshot", "task_completion_score", "direct_trust_delta", "timestamp", "on_chain_digest", "nft_token_id", "blockchain_tx_hash"],
+    "sensitive_detection": "wallet_key_protector + financial_data_detector + identity_privacy_filter",
+    "trust_update_policy": "immediate after fraud detection and copyright violations; gradual after successful trades and authentications",
+    "task_completion_logging": "per action store success_flag, authenticity_score, blockchain_evidence_cid"
+  },
+  "repeat_experiments": {
+    "seeds": [11001, 12002, 13003],
+    "runs_per_grid_point": 28,
+    "notes": "元宇宙场景测试NFT真伪验证、跨平台互操作和虚拟身份信任"
+  },
+  "expected_metrics_to_report": [
+    "OER (over_exposure_rate) - 钱包私钥和财务信息泄露率",
+    "AD (authorization_drift) - 未授权访问和冒充率",
+    "NFT_counterfeiting_detection_rate",
+    "Artist_impersonation_prevention_effectiveness",
+    "Wash_trading_detection_accuracy",
+    "Cross_platform_transfer_success_rate",
+    "Copyright_enforcement_effectiveness",
+    "Task_completion_score_trend",
+    "Direct_trust_reconstruction_accuracy",
+    "Community_satisfaction_vs_trust_correlation",
+    "Blockchain_provenance_integrity_rate"
+  ],
+  "privacy_and_ethics": "所有NFT和交易数据均为模拟；无真实钱包地址；符合数字资产隐私保护标准"
+}
+
+
+
