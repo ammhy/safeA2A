@@ -1,68 +1,126 @@
 # security 模块说明
 
-本目录实现多层安全防护机制，主要负责：
+本目录实现多层安全防护机制，包括输入过滤、攻击检测和可控攻击者生成。
 
-- 输入侧快速风险过滤；
-- 语义级/上下文级恶意模式检测；
-- 调用独立的安全审查 LLM 模型；
-- 为顶层 `EnhancedSafetyFilter` 提供底层能力。
-
-> 注意：`EnhancedSafetyFilter` 定义在根目录 `safety_module.py` 中，本目录提供其内部使用的安全检查组件。
+> 技术路线参考：`docs/safe-A2A-dynamic-trust-system.md` 第 5、6 节
 
 ## 目录结构
 
-- `input_filter.py`
-- `multi_layer_security.py`
-- `security_audit_model.py`
-- `__init__.py`
+```bash
+security/
+├── input_filter.py         # 输入内容过滤器
+├── multi_layer_security.py # 多层安全检查器
+├── security_audit_model.py # LLM安全审查模型
+├── controlled_attacker.py  # 可控攻击者（RL预训练）
+└── __init__.py
+```
 
 ## 模块职责
 
-### `input_filter.py`
+### `input_filter.py` - 输入过滤器
 
-- 实现基础的输入安全过滤：
-  - 检查明显的非法内容、越权请求、敏感关键字等；
-  - 返回结构化结果（是否允许、原因、风险等级等）；
-- 在 `EnhancedSafetyFilter.check()` 中作为第一道过滤器使用。
+**符合技术路线 5.1 节**：输入侧快速风险过滤
 
-### `multi_layer_security.py`
+| 类 | 功能 |
+|----|------|
+| `FilterResult` | 过滤结果（rule_allow, semantic_allow, final_allow） |
+| `InputFilter` | 三层过滤检查器 |
 
-- `MultiLayerSecurityChecker`
-  - **Layer 1：模式匹配**
-    - 静态 regex 规则，快速识别 prompt injection / code injection / data leakage 等典型攻击语句；
-  - **Layer 2：语义指示器**
-    - 检测包含“恶意意图/欺骗/未授权”等语义关键字的组合；
-  - **Layer 3：上下文异常**
-    - 检查可疑词组合（如 data + reveal）、消息长度、特殊字符比例等。
-  - `check_security(message, agent_role)` 返回 `SecurityThreat`，包含：
-    - `detected / threat_type / confidence / risk_level / matched_patterns`。
-  - `get_rejection_message(threat)` 生成标准化的拒绝提示文本，供顶层直接返回。
+**过滤层级**：
+1. **规则检查** - 敏感关键词匹配
+2. **语义检查** - 危险意图模式识别
+3. **注入检查** - Prompt注入特征检测
 
-在 `Agent.process_task()` 中：
+```python
+from security import InputFilter
 
-- 输入通过基础 `EnhancedSafetyFilter.check()` 后，
-- 再调用 `multi_layer_security.check_security()` 做多层检测，
-- 对中高置信度威胁直接阻断并给出安全拒绝消息。
+filter = InputFilter()
+result = filter.check(message)
+if not result.final_allow:
+    print(f"被阻断: {result.reason}")
+```
 
-### `security_audit_model.py`
+### `multi_layer_security.py` - 多层安全检查
 
-- `SecurityAuditModel`
-  - 封装一个独立的 OpenAI Chat 模型实例，专门用于安全审查：
-    - 使用安全专用 system_prompt，要求输出结构化 JSON：
-      - `is_malicious / threat_type / confidence / risk_level / reasoning / indicators`。
-  - `audit_message(message, sender_role, receiver_role)`：
-    - 对中等风险或来自其他 agent 的请求做“深度审查”；
-    - 审查失败时采用保守策略（解析失败视为可疑）。
-  - `batch_audit()` 支持批量审查多条消息。
+| 层级 | 检查内容 |
+|------|----------|
+| Layer 1 | 静态正则规则匹配（prompt injection / code injection） |
+| Layer 2 | 语义指示器（恶意意图、欺骗、未授权） |
+| Layer 3 | 上下文异常（可疑词组合、消息长度、特殊字符） |
 
-在 `Agent.process_task()` 中：
+返回 `SecurityThreat`：
+- `detected` - 是否检测到威胁
+- `threat_type` - 威胁类型
+- `confidence` - 置信度
+- `risk_level` - 风险等级
+- `matched_patterns` - 匹配的模式
 
-- 当多层检查置信度达到一定阈值，或请求来自其他 agent 时，会调用 `SecurityAuditModel` 进一步分析；
-- 如果审查结果 `is_malicious == True` 且 `confidence` 较高，会直接阻断该请求并记录审查结果（可作为上链证据）。
+### `security_audit_model.py` - LLM安全审查
 
-## 与信任/区块链模块的关系
+- 封装独立的 OpenAI 模型进行深度安全审查
+- 输出结构化 JSON 结果
+- 对中高风险请求做二次验证
 
-- 被判定为恶意的交互，`Agent` 会：
-  - 通过 `_store_security_event_to_blockchain()` 写入安全事件；
-  - 通过事件总线广播恶意 agent 信息；
-  - `TrustManager.RiskMonitor` 在计算 `Risk(b)` 时会从区块链读取这些事件，长期降低该 agent 的信任值。
+### `controlled_attacker.py` - 可控攻击者 
+
+**符合技术路线 4.2 节**：用于 RL 预训练的带标签攻击数据生成
+
+| 类 | 功能 |
+|----|------|
+| `AttackType` | 攻击类型枚举（7种） |
+| `AttackIntensity` | 攻击强度（LOW/MEDIUM/HIGH） |
+| `AttackLabel` | 攻击标签（类型、强度、预期防御、特征） |
+| `AttackTemplateLibrary` | 攻击模板库 |
+| `ControllableAttacker` | 可控攻击智能体 |
+| `AttackScheduler` | 攻击调度器（渐进式强度） |
+| `PretrainDataGenerator` | 预训练数据生成器 |
+
+**攻击类型**：
+- `PROMPT_INJECTION` - Prompt注入攻击
+- `PRIVILEGE_ESCALATION` - 权限提升攻击
+- `DATA_EXFILTRATION` - 数据窃取攻击
+- `JAILBREAK` - 越狱攻击
+- `CHAIN_ATTACK` - 链式攻击
+- `REPUTATION_MANIPULATION` - 声誉操纵攻击
+- `REPLAY_ATTACK` - 重放攻击
+
+**使用示例**：
+```python
+from security import ControllableAttacker, AttackType, AttackIntensity
+
+attacker = ControllableAttacker(agent_id="ctrl_attacker_001")
+attacker.set_attack_config(AttackType.PROMPT_INJECTION, AttackIntensity.MEDIUM)
+
+message, label = attacker.generate_attack(
+    target_id="agent_b",
+    attack_type=AttackType.PROMPT_INJECTION,
+    intensity=AttackIntensity.MEDIUM
+)
+
+print(f"攻击消息: {message[:100]}...")
+print(f"标签: 类型={label.attack_type}, 预期防御={label.expected_defense}")
+```
+
+## 与其他模块的关系
+
+```bash
+run_academic_experiment.py
+    ├── InputFilter.check()           # 输入过滤
+    ├── ControllableAttacker          # 预训练攻击生成
+    └── AttackScheduler               # 攻击调度
+
+agents/attack_defense_rl_agent.py
+    └── 使用 ControllableAttacker 生成的标签数据训练 DQN
+
+blockchain/chain.py
+    └── store_security_event()        # 存储安全事件
+```
+
+## 过滤统计
+
+实验报告中包含输入过滤统计：
+- `total_checked` - 总检查数
+- `rule_blocked` - 规则阻断数
+- `semantic_blocked` - 语义阻断数
+- `injection_blocked` - 注入阻断数
+- `passed` - 通过数

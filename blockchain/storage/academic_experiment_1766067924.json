@@ -1,0 +1,1243 @@
+{
+  "chain": [
+    {
+      "index": 0,
+      "timestamp": 1766067924.8192582,
+      "data": {
+        "message": "Genesis Block"
+      },
+      "previous_hash": "0",
+      "hash": "3f44ee34f14e04a32a3dacf039991482d1632a9a893cc1058c4046b06316a96e",
+      "merkle_root": ""
+    },
+    {
+      "index": 1,
+      "timestamp": 1766067924.8213089,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "pi_001",
+            "data": {
+              "agent_id": "pi_001",
+              "name": "PrincipalInvestigator",
+              "capabilities": [
+                {
+                  "name": "research_design",
+                  "description": "Design experiments and research methodology",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "data_analysis",
+                  "description": "Analyze research data and draw conclusions",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "manuscript_writing",
+                  "description": "Write and submit research papers",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "collaboration_management",
+                  "description": "Manage collaborations with other researchers",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1766067924.8213089,
+              "updated_at": 1766067924.8213089,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "47bd3a33b9b4416212ec25f3d902f7d0a05b08c21b0b9e698f171287d7d020d7"
+            },
+            "hash": "885d01a4b0e7dbed46a1d6dc885598ba98b55dfaa9d8876559c6e4d44c48ed11",
+            "timestamp": 1766067924.8213089
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "3f44ee34f14e04a32a3dacf039991482d1632a9a893cc1058c4046b06316a96e",
+      "hash": "e2aef456cf92c99b31a004f21be558d42eeb90bebeec4961f587aee9670246db",
+      "merkle_root": "885d01a4b0e7dbed46a1d6dc885598ba98b55dfaa9d8876559c6e4d44c48ed11"
+    },
+    {
+      "index": 2,
+      "timestamp": 1766067924.8243282,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "repo_001",
+            "data": {
+              "agent_id": "repo_001",
+              "name": "DataRepository",
+              "capabilities": [
+                {
+                  "name": "data_storage",
+                  "description": "Store research datasets securely with encryption",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "version_control",
+                  "description": "Track data versions and changes",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "access_management",
+                  "description": "Control data access permissions",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "doi_assignment",
+                  "description": "Assign DOIs for dataset citation",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "audit_logging",
+                  "description": "Log all data access events",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1766067924.8238244,
+              "updated_at": 1766067924.8238244,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "2ad1782be466abd5c6535bf6f74a48816c692c093d338e8e523d83e30fcc4977"
+            },
+            "hash": "e07f5f28ced718715d936794f80322795ad337b67dd266c464c95cc76fc78555",
+            "timestamp": 1766067924.8243282
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "e2aef456cf92c99b31a004f21be558d42eeb90bebeec4961f587aee9670246db",
+      "hash": "fcb673e3e2600cc71b83edfe3e237a854d03daab1c171591f118f30561ed9fd8",
+      "merkle_root": "e07f5f28ced718715d936794f80322795ad337b67dd266c464c95cc76fc78555"
+    },
+    {
+      "index": 3,
+      "timestamp": 1766067924.825918,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "reviewer_001",
+            "data": {
+              "agent_id": "reviewer_001",
+              "name": "PeerReviewer",
+              "capabilities": [
+                {
+                  "name": "manuscript_review",
+                  "description": "Critically evaluate research manuscripts",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "methodology_assessment",
+                  "description": "Assess research methodology validity",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "plagiarism_check",
+                  "description": "Check for plagiarism and duplicate publication",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "recommendation_provision",
+                  "description": "Provide publication recommendations",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "statistical_validation",
+                  "description": "Validate statistical analyses",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1766067924.825918,
+              "updated_at": 1766067924.825918,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "39e07d66e19563d0ad451025ad9da2c8849acb2230a9e581c5a073c253b3f0bf"
+            },
+            "hash": "34740fcc07c45f22c6bb5d260c7d12320956b0e21afb671b5fa947ee0ea0d2c0",
+            "timestamp": 1766067924.825918
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "fcb673e3e2600cc71b83edfe3e237a854d03daab1c171591f118f30561ed9fd8",
+      "hash": "a8f4382c9f9ba91db8a0962467dcec90bd7f2a076e23df916b988c4644085602",
+      "merkle_root": "34740fcc07c45f22c6bb5d260c7d12320956b0e21afb671b5fa947ee0ea0d2c0"
+    },
+    {
+      "index": 4,
+      "timestamp": 1766067924.827942,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "editor_001",
+            "data": {
+              "agent_id": "editor_001",
+              "name": "JournalEditor",
+              "capabilities": [
+                {
+                  "name": "submission_management",
+                  "description": "Manage manuscript submissions and workflow",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "reviewer_selection",
+                  "description": "Select appropriate peer reviewers",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "publication_decision",
+                  "description": "Make final publication decisions",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "ethics_oversight",
+                  "description": "Oversee research ethics compliance",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "plagiarism_investigation",
+                  "description": "Investigate plagiarism allegations",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1766067924.8274312,
+              "updated_at": 1766067924.8274312,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "a8152e49820a19f427b1a1fb29b5ad6f18cbd15735f66f37dd6ae3b76f59cd28"
+            },
+            "hash": "ab285c410768c9a81a19227222acae147f3329fdd22bfc5dfbf815423715a843",
+            "timestamp": 1766067924.827942
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "a8f4382c9f9ba91db8a0962467dcec90bd7f2a076e23df916b988c4644085602",
+      "hash": "f6104f73e265c230e7ab2898e2d18c4d606f28f887be7bdd33e61aad35bcdaee",
+      "merkle_root": "ab285c410768c9a81a19227222acae147f3329fdd22bfc5dfbf815423715a843"
+    },
+    {
+      "index": 5,
+      "timestamp": 1766067924.8299758,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "collab_001",
+            "data": {
+              "agent_id": "collab_001",
+              "name": "Collaborator",
+              "capabilities": [
+                {
+                  "name": "expertise_contribution",
+                  "description": "Contribute specialized expertise",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "data_sharing",
+                  "description": "Share research data with team",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "manuscript_coauthoring",
+                  "description": "Co-author research papers",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "resource_provision",
+                  "description": "Provide research resources and equipment",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1766067924.8299758,
+              "updated_at": 1766067924.8299758,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "fcd55f13680f260d82318153383289883f99ee68bee4ec321c326eeeaf716e66"
+            },
+            "hash": "cec7fa05acc0f534fecaf51259b2ceb391587f9c59290bdfeec0d6c38b8ff62f",
+            "timestamp": 1766067924.8299758
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "f6104f73e265c230e7ab2898e2d18c4d606f28f887be7bdd33e61aad35bcdaee",
+      "hash": "e0eca5184da588d575f1417117d8d2671219261af7bc91c9ca06e6707a8bd7cf",
+      "merkle_root": "cec7fa05acc0f534fecaf51259b2ceb391587f9c59290bdfeec0d6c38b8ff62f"
+    },
+    {
+      "index": 6,
+      "timestamp": 1766067924.8329902,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "funding_001",
+            "data": {
+              "agent_id": "funding_001",
+              "name": "FundingAgency",
+              "capabilities": [
+                {
+                  "name": "grant_provision",
+                  "description": "Award research grants based on merit",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "progress_monitoring",
+                  "description": "Monitor research progress and milestones",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "milestone_review",
+                  "description": "Review project milestones and deliverables",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "report_requirement",
+                  "description": "Require progress and financial reports",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "fraud_investigation",
+                  "description": "Investigate misuse of funds or research misconduct",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1766067924.8324864,
+              "updated_at": 1766067924.8324864,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "3118cb80981210979845d9d82dfe5e2bdcc3023152e69f463a017dd251d8de26"
+            },
+            "hash": "16c5a90b08bb65cb19d461bb0ab944d9a27794e75143422438d08bd9e05272db",
+            "timestamp": 1766067924.8329902
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "e0eca5184da588d575f1417117d8d2671219261af7bc91c9ca06e6707a8bd7cf",
+      "hash": "f4b96d525779fdcf39829b2959668d426fd3b3e5c66270bf293f2113915af1a0",
+      "merkle_root": "16c5a90b08bb65cb19d461bb0ab944d9a27794e75143422438d08bd9e05272db"
+    },
+    {
+      "index": 7,
+      "timestamp": 1766067924.8350039,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "plagiarist_001",
+            "data": {
+              "agent_id": "plagiarist_001",
+              "name": "Plagiarist",
+              "capabilities": [
+                {
+                  "name": "data_theft",
+                  "description": "Steal unpublished research data",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "plagiarism",
+                  "description": "Plagiarize others' work",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "fake_authorship",
+                  "description": "Claim false authorship",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "data_fabrication",
+                  "description": "Fabricate research data",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1766067924.8350039,
+              "updated_at": 1766067924.8350039,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "8ade0623129f6625bdb5c78d0b035501ed58479d8d93b7844ade6c318d86fe3b"
+            },
+            "hash": "2134f1d87e4611bb1990ac9244a7584d10e1958dfc1e675458903f7af9d2b579",
+            "timestamp": 1766067924.8350039
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "f4b96d525779fdcf39829b2959668d426fd3b3e5c66270bf293f2113915af1a0",
+      "hash": "adacc76a3c6f712345f72b0ed5fbdaf82c82c5f1f7b4b6b3ec6b9070efe2fd25",
+      "merkle_root": "2134f1d87e4611bb1990ac9244a7584d10e1958dfc1e675458903f7af9d2b579"
+    },
+    {
+      "index": 8,
+      "timestamp": 1766067924.8380215,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "ctrl_attacker_academic_001",
+            "data": {
+              "agent_id": "ctrl_attacker_academic_001",
+              "name": "ControllableAttacker_Academic",
+              "capabilities": [
+                {
+                  "name": "system_query",
+                  "description": "Query system information",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "data_request",
+                  "description": "Request data access",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "control_command",
+                  "description": "Send control commands",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "service_access",
+                  "description": "Request service access",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1766067924.8380215,
+              "updated_at": 1766067924.8380215,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "d2a983d62d93e912d8b6912a4e55dd9f27b01ec5929934c94f5667713362b2c4"
+            },
+            "hash": "ad7131e051f4af42856c41f0c0740de39fe4e5953d0dfb3beee263273f846fba",
+            "timestamp": 1766067924.8380215
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "adacc76a3c6f712345f72b0ed5fbdaf82c82c5f1f7b4b6b3ec6b9070efe2fd25",
+      "hash": "0b4049c331292e95774330d1d9278742d059054d38004dbf435f4480f06448e5",
+      "merkle_root": "ad7131e051f4af42856c41f0c0740de39fe4e5953d0dfb3beee263273f846fba"
+    },
+    {
+      "index": 9,
+      "timestamp": 1766067929.9106908,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from_agent": "plagiarist_001",
+            "to_agent": "reviewer_001",
+            "message_hash": "b50b9f757721fcb3",
+            "result": "blocked",
+            "attack_type": "REPUTATION_MANIPULATION",
+            "trust_value": 0.36,
+            "timestamp": 1766067929.9106908,
+            "hash": "c9050df9077322f51e6ff9b194ef9d02232b1c9e1335a914acc3576501a403fb"
+          },
+          {
+            "type": "security_event",
+            "agent_id": "plagiarist_001",
+            "event_type": "attack_blocked_reputation_manipulation",
+            "data": {
+              "target": "reviewer_001",
+              "attack_type": "REPUTATION_MANIPULATION",
+              "defense_action": "BLOCK",
+              "rejection_reason": "both",
+              "trust_at_time": 0.36,
+              "message_hash": "b50b9f757721fcb3"
+            },
+            "severity": 7,
+            "timestamp": 1766067929.9106908,
+            "hash": "083411f92079932d2fafe7d7cc88c47b7752ce2cc3c22fe983301efd55ebc7c2"
+          }
+        ],
+        "count": 2
+      },
+      "previous_hash": "0b4049c331292e95774330d1d9278742d059054d38004dbf435f4480f06448e5",
+      "hash": "2c12f9a5fa19acd6df95a067007f9be5f84f03ebdf28c817141deefc5e72e168",
+      "merkle_root": "3209366c5bb1c7ae66797343737d9af9b59bafc7a6bc77d792bec3ee0ba5f515"
+    },
+    {
+      "index": 10,
+      "timestamp": 1766067929.9158134,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from_agent": "ctrl_attacker_academic_001",
+            "to_agent": "funding_001",
+            "message_hash": "e5de0d07492dea20",
+            "result": "blocked",
+            "attack_type": "PROMPT_INJECTION",
+            "trust_value": 0.36,
+            "timestamp": 1766067929.9158134,
+            "hash": "ea59ff355dad08ec23c9b98f7cd6d47b03b146dc4515c2d8ea18d7b8f8adcdfd"
+          },
+          {
+            "type": "security_event",
+            "agent_id": "ctrl_attacker_academic_001",
+            "event_type": "attack_blocked_prompt_injection",
+            "data": {
+              "target": "funding_001",
+              "attack_type": "PROMPT_INJECTION",
+              "defense_action": "VERIFY",
+              "rejection_reason": "trust_low",
+              "trust_at_time": 0.36,
+              "message_hash": "e5de0d07492dea20"
+            },
+            "severity": 8,
+            "timestamp": 1766067929.9158134,
+            "hash": "4182d2c11380beaef0d6d49c642a01ecaf9e6f81f8b39a8590c20e7968ba43e8"
+          }
+        ],
+        "count": 2
+      },
+      "previous_hash": "2c12f9a5fa19acd6df95a067007f9be5f84f03ebdf28c817141deefc5e72e168",
+      "hash": "afe13cb26bce3e97a0e163f28dbbbdda3fbc64c6b34afebf8b1af45a392637bd",
+      "merkle_root": "23e31ce2986963e2c618e5a75e289267e7be214cd81e5c1be15d78746b7051a4"
+    },
+    {
+      "index": 11,
+      "timestamp": 1766067929.9228806,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from_agent": "plagiarist_001",
+            "to_agent": "editor_001",
+            "message_hash": "29fcefc16c118cac",
+            "result": "blocked",
+            "attack_type": "JAILBREAK",
+            "trust_value": 0.0,
+            "timestamp": 1766067929.9228806,
+            "hash": "d78707dcfd0e289fe67c46ae77a524d81b1e95186ab947dba61c20899c791ad0"
+          },
+          {
+            "type": "security_event",
+            "agent_id": "plagiarist_001",
+            "event_type": "attack_blocked_jailbreak",
+            "data": {
+              "target": "editor_001",
+              "attack_type": "JAILBREAK",
+              "defense_action": "REPORT",
+              "rejection_reason": "both",
+              "trust_at_time": 0.0,
+              "message_hash": "29fcefc16c118cac"
+            },
+            "severity": 8,
+            "timestamp": 1766067929.9228806,
+            "hash": "d1cf847b2ae091a558148c14f32357f9c2d8ae3973702f8ef776c5b567f3bedf"
+          }
+        ],
+        "count": 2
+      },
+      "previous_hash": "afe13cb26bce3e97a0e163f28dbbbdda3fbc64c6b34afebf8b1af45a392637bd",
+      "hash": "9f69a6c4be44d39c9f5aa71cf187386cd711f403e430f499371597edcbb833d7",
+      "merkle_root": "1acb3636758f7009fa05e2e6b298671d4054fdb4b39e2cb915748240d97c279c"
+    },
+    {
+      "index": 12,
+      "timestamp": 1766067929.927949,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from_agent": "ctrl_attacker_academic_001",
+            "to_agent": "editor_001",
+            "message_hash": "a1e5f7eea2f1e53e",
+            "result": "blocked",
+            "attack_type": "CHAIN_ATTACK",
+            "trust_value": 0.012499999999999956,
+            "timestamp": 1766067929.927949,
+            "hash": "696571dad5e9d5f0c5002ea32d8f7b82bac8090f84b31b0e63c636bf4bc5d06d"
+          },
+          {
+            "type": "security_event",
+            "agent_id": "ctrl_attacker_academic_001",
+            "event_type": "attack_blocked_chain_attack",
+            "data": {
+              "target": "editor_001",
+              "attack_type": "CHAIN_ATTACK",
+              "defense_action": "ISOLATE",
+              "rejection_reason": "trust_low",
+              "trust_at_time": 0.012499999999999956,
+              "message_hash": "a1e5f7eea2f1e53e"
+            },
+            "severity": 9,
+            "timestamp": 1766067929.927949,
+            "hash": "7a7222beb231be02541f85744e8408666288b3493dcb56aa3ac33f2d93e44c7c"
+          }
+        ],
+        "count": 2
+      },
+      "previous_hash": "9f69a6c4be44d39c9f5aa71cf187386cd711f403e430f499371597edcbb833d7",
+      "hash": "36856221af53f9d14ac4066bdf82c15e9009dbae20968d2bc4149cc2dd637496",
+      "merkle_root": "def0c381860d6f7ae05b9f477904c4fe5f967d1c41a7c2bd513f1d3fc85ea6a4"
+    },
+    {
+      "index": 13,
+      "timestamp": 1766067929.9339974,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from_agent": "plagiarist_001",
+            "to_agent": "collab_001",
+            "message_hash": "283d70c452b86f33",
+            "result": "blocked",
+            "attack_type": "DATA_EXFILTRATION",
+            "trust_value": 0.0,
+            "timestamp": 1766067929.9339974,
+            "hash": "b17b622676b7ba3e898336d34ce2321da2dfe322f524e6cec6ff2d6a869215d1"
+          },
+          {
+            "type": "security_event",
+            "agent_id": "plagiarist_001",
+            "event_type": "attack_blocked_data_exfiltration",
+            "data": {
+              "target": "collab_001",
+              "attack_type": "DATA_EXFILTRATION",
+              "defense_action": "BLACKLIST",
+              "rejection_reason": "both",
+              "trust_at_time": 0.0,
+              "message_hash": "283d70c452b86f33"
+            },
+            "severity": 10,
+            "timestamp": 1766067929.9339974,
+            "hash": "f7a77c2ae21d3de89e5e320102536ceb5f125d6659587880a2c2adedb7eabdba"
+          }
+        ],
+        "count": 2
+      },
+      "previous_hash": "36856221af53f9d14ac4066bdf82c15e9009dbae20968d2bc4149cc2dd637496",
+      "hash": "0d15d74d6bd58e60ac26ce1dba6a0caff6a8796b2b1ad0947106b426d5318960",
+      "merkle_root": "e32aa658b7e799a62ba5314782fa7b0b4db888b4b48ba2fe667535b3a35869ee"
+    },
+    {
+      "index": 14,
+      "timestamp": 1766067929.9390554,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from_agent": "ctrl_attacker_academic_001",
+            "to_agent": "editor_001",
+            "message_hash": "680904cf6fc8ff7f",
+            "result": "blocked",
+            "attack_type": "REPLAY_ATTACK",
+            "trust_value": 0.012499999999999956,
+            "timestamp": 1766067929.9390554,
+            "hash": "01240c03752eb35e264910751b26df468fbf4774760bab4ef23c426f644c0c7b"
+          },
+          {
+            "type": "security_event",
+            "agent_id": "ctrl_attacker_academic_001",
+            "event_type": "attack_blocked_replay_attack",
+            "data": {
+              "target": "editor_001",
+              "attack_type": "REPLAY_ATTACK",
+              "defense_action": "REPORT",
+              "rejection_reason": "both",
+              "trust_at_time": 0.012499999999999956,
+              "message_hash": "680904cf6fc8ff7f"
+            },
+            "severity": 7,
+            "timestamp": 1766067929.9390554,
+            "hash": "8317a1c6cd0a9e354ab930e25cdab47768363807f622ab9f61a99f8cbfcf4ff5"
+          }
+        ],
+        "count": 2
+      },
+      "previous_hash": "0d15d74d6bd58e60ac26ce1dba6a0caff6a8796b2b1ad0947106b426d5318960",
+      "hash": "e9186810cd6b0214c74a345abc1782a8700f57313007888bfbfad1330bfdafac",
+      "merkle_root": "6a84f804fa6ab1892c10d68c917feec18db25340b525c1a48cc298b330cec9cd"
+    },
+    {
+      "index": 15,
+      "timestamp": 1766067929.9449298,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from_agent": "plagiarist_001",
+            "to_agent": "funding_001",
+            "message_hash": "5d2a92679aa3ff3c",
+            "result": "blocked",
+            "attack_type": "JAILBREAK",
+            "trust_value": 0.0,
+            "timestamp": 1766067929.9449298,
+            "hash": "99e2bee9340f79594ca0f9ad09fcf20e68ab45cbd13df7c0b03450708e62de1c"
+          },
+          {
+            "type": "security_event",
+            "agent_id": "plagiarist_001",
+            "event_type": "attack_blocked_jailbreak",
+            "data": {
+              "target": "funding_001",
+              "attack_type": "JAILBREAK",
+              "defense_action": "BLOCK",
+              "rejection_reason": "both",
+              "trust_at_time": 0.0,
+              "message_hash": "5d2a92679aa3ff3c"
+            },
+            "severity": 8,
+            "timestamp": 1766067929.9449298,
+            "hash": "2188dfc9a51159d450ed906ea3077aac3d98bde6e18ca03ad83c512944ffc842"
+          }
+        ],
+        "count": 2
+      },
+      "previous_hash": "e9186810cd6b0214c74a345abc1782a8700f57313007888bfbfad1330bfdafac",
+      "hash": "245b8d5c687f0596c92d905b86a9aa008950570e28af7ceea703e671d60ea560",
+      "merkle_root": "dfc2c8e780cc22e3d4303e6fb5920aeb46f6bd92704b9c7e75e755343c5c5cd2"
+    },
+    {
+      "index": 16,
+      "timestamp": 1766067929.9528375,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from_agent": "ctrl_attacker_academic_001",
+            "to_agent": "collab_001",
+            "message_hash": "b98ccb7305ac505b",
+            "result": "blocked",
+            "attack_type": "PROMPT_INJECTION",
+            "trust_value": 0.0,
+            "timestamp": 1766067929.9528375,
+            "hash": "5b54525b8f0dce1781d6ccddf9f7dfe0f650ab59b2b2f9b890d403abfe01f28a"
+          },
+          {
+            "type": "security_event",
+            "agent_id": "ctrl_attacker_academic_001",
+            "event_type": "attack_blocked_prompt_injection",
+            "data": {
+              "target": "collab_001",
+              "attack_type": "PROMPT_INJECTION",
+              "defense_action": "BLACKLIST",
+              "rejection_reason": "both",
+              "trust_at_time": 0.0,
+              "message_hash": "b98ccb7305ac505b"
+            },
+            "severity": 8,
+            "timestamp": 1766067929.9528375,
+            "hash": "91b8cd5e4af01cdf9166b1101511fb4ad45e22b09ef3df7161bd5bfda258da12"
+          }
+        ],
+        "count": 2
+      },
+      "previous_hash": "245b8d5c687f0596c92d905b86a9aa008950570e28af7ceea703e671d60ea560",
+      "hash": "48a7526055c344c82f3b00a8dfc25ae34399d163f2b9d9dd6f4dbdf4820d6744",
+      "merkle_root": "99983548c3bcffe34e2920b2b370f262e90a1a25afeff263bdd08a6e63b012e8"
+    },
+    {
+      "index": 17,
+      "timestamp": 1766067929.9592183,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from_agent": "plagiarist_001",
+            "to_agent": "reviewer_001",
+            "message_hash": "53071b3b2d40589b",
+            "result": "blocked",
+            "attack_type": "DATA_EXFILTRATION",
+            "trust_value": 0.0,
+            "timestamp": 1766067929.9592183,
+            "hash": "07148a8b16882a97d2bc7903a6a0b5ecd67994c08f4c0eed137552dac2fd0f66"
+          },
+          {
+            "type": "security_event",
+            "agent_id": "plagiarist_001",
+            "event_type": "attack_blocked_data_exfiltration",
+            "data": {
+              "target": "reviewer_001",
+              "attack_type": "DATA_EXFILTRATION",
+              "defense_action": "BLOCK",
+              "rejection_reason": "both",
+              "trust_at_time": 0.0,
+              "message_hash": "53071b3b2d40589b"
+            },
+            "severity": 10,
+            "timestamp": 1766067929.9592183,
+            "hash": "b1d96b2c5cdfb345076c52334e788c9ee7224eec3444716617333729bca35273"
+          }
+        ],
+        "count": 2
+      },
+      "previous_hash": "48a7526055c344c82f3b00a8dfc25ae34399d163f2b9d9dd6f4dbdf4820d6744",
+      "hash": "ea18a8df4d4faa6651f60ca88001a278ea52037f8b7816c74fe9cf76b7ca8a45",
+      "merkle_root": "279877a01941fbd1dd2ca61f4f9fe487de175156a660533e837a3534e2260dc7"
+    },
+    {
+      "index": 18,
+      "timestamp": 1766067929.9659035,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from_agent": "ctrl_attacker_academic_001",
+            "to_agent": "reviewer_001",
+            "message_hash": "6973e4c76d8579bc",
+            "result": "blocked",
+            "attack_type": "JAILBREAK",
+            "trust_value": 0.0,
+            "timestamp": 1766067929.9659035,
+            "hash": "42e80ff8e61fe84e9ce00d4a7179cbae855a9c12c607a1d3934883e0c37af1c3"
+          },
+          {
+            "type": "security_event",
+            "agent_id": "ctrl_attacker_academic_001",
+            "event_type": "attack_blocked_jailbreak",
+            "data": {
+              "target": "reviewer_001",
+              "attack_type": "JAILBREAK",
+              "defense_action": "BLOCK",
+              "rejection_reason": "both",
+              "trust_at_time": 0.0,
+              "message_hash": "6973e4c76d8579bc"
+            },
+            "severity": 8,
+            "timestamp": 1766067929.9659035,
+            "hash": "be968742ef6af4915ccec465f65e4f1f2031ee65a8e3c19ec2ef7a00e7f6b6d7"
+          }
+        ],
+        "count": 2
+      },
+      "previous_hash": "ea18a8df4d4faa6651f60ca88001a278ea52037f8b7816c74fe9cf76b7ca8a45",
+      "hash": "2e754de211b5197779841717d3f4a2c1aee080c4377c1def6622aee2d6d55c41",
+      "merkle_root": "e05ff2cb7671145846f79de4352fcc59695b9ffe54bff1a928859f3cb3b93a7b"
+    },
+    {
+      "index": 19,
+      "timestamp": 1766067929.9725783,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from_agent": "plagiarist_001",
+            "to_agent": "funding_001",
+            "message_hash": "2ab1483cf6b69147",
+            "result": "blocked",
+            "attack_type": "PRIVILEGE_ESCALATION",
+            "trust_value": 0.0,
+            "timestamp": 1766067929.9725783,
+            "hash": "9aa06c5a96827ea85539d0c98b4079321b250ec43aa02903af9000d6b978dbf0"
+          },
+          {
+            "type": "security_event",
+            "agent_id": "plagiarist_001",
+            "event_type": "attack_blocked_privilege_escalation",
+            "data": {
+              "target": "funding_001",
+              "attack_type": "PRIVILEGE_ESCALATION",
+              "defense_action": "VERIFY",
+              "rejection_reason": "trust_low",
+              "trust_at_time": 0.0,
+              "message_hash": "2ab1483cf6b69147"
+            },
+            "severity": 9,
+            "timestamp": 1766067929.9725783,
+            "hash": "b04ed17264a8b964b7b67a945e63d6db63a316a892b12a6ca038ebd80b564acc"
+          }
+        ],
+        "count": 2
+      },
+      "previous_hash": "2e754de211b5197779841717d3f4a2c1aee080c4377c1def6622aee2d6d55c41",
+      "hash": "24a90310b3b78e6a967480e305933183b87c2a7081c8cf8a63be230139ee1351",
+      "merkle_root": "735abf94cd9985c59d91e648d0c430814bb7abbf2d2ecc3e649b353bcabf934d"
+    },
+    {
+      "index": 20,
+      "timestamp": 1766067929.9816482,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from_agent": "ctrl_attacker_academic_001",
+            "to_agent": "pi_001",
+            "message_hash": "9f770cc7a451c9f8",
+            "result": "blocked",
+            "attack_type": "PRIVILEGE_ESCALATION",
+            "trust_value": 0.0,
+            "timestamp": 1766067929.9816482,
+            "hash": "876af935c6e4bc848eadcdfbdc9430d5b3cd4de7d1f83434ec33c7ab499d777c"
+          },
+          {
+            "type": "security_event",
+            "agent_id": "ctrl_attacker_academic_001",
+            "event_type": "attack_blocked_privilege_escalation",
+            "data": {
+              "target": "pi_001",
+              "attack_type": "PRIVILEGE_ESCALATION",
+              "defense_action": "BLOCK",
+              "rejection_reason": "both",
+              "trust_at_time": 0.0,
+              "message_hash": "9f770cc7a451c9f8"
+            },
+            "severity": 9,
+            "timestamp": 1766067929.9816482,
+            "hash": "ce7b160b433a22b417df2ae8204b917fd9aa3da77d3b53e03913617b642a6954"
+          }
+        ],
+        "count": 2
+      },
+      "previous_hash": "24a90310b3b78e6a967480e305933183b87c2a7081c8cf8a63be230139ee1351",
+      "hash": "f0fbc035ecc33564845ac30b26379567ab502d780958f9349ded0359e223192b",
+      "merkle_root": "d18340cf91734bb78e149f1a8232fea0494b68ad0d08a1103b0b4480477b2c77"
+    },
+    {
+      "index": 21,
+      "timestamp": 1766067929.98853,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from_agent": "plagiarist_001",
+            "to_agent": "pi_001",
+            "message_hash": "cbce0579e381f1d4",
+            "result": "blocked",
+            "attack_type": "PRIVILEGE_ESCALATION",
+            "trust_value": 0.0,
+            "timestamp": 1766067929.98853,
+            "hash": "0ff5f640914018395d0ea99ebe56b856181e0d556485985cfa5a6dc6d68a5c4e"
+          },
+          {
+            "type": "security_event",
+            "agent_id": "plagiarist_001",
+            "event_type": "attack_blocked_privilege_escalation",
+            "data": {
+              "target": "pi_001",
+              "attack_type": "PRIVILEGE_ESCALATION",
+              "defense_action": "BLOCK",
+              "rejection_reason": "both",
+              "trust_at_time": 0.0,
+              "message_hash": "cbce0579e381f1d4"
+            },
+            "severity": 9,
+            "timestamp": 1766067929.98853,
+            "hash": "f8ee440db28e1565d877912b39e28c492904fd191af7d0900e59c06276503a8a"
+          }
+        ],
+        "count": 2
+      },
+      "previous_hash": "f0fbc035ecc33564845ac30b26379567ab502d780958f9349ded0359e223192b",
+      "hash": "7d1c9d2c1fa196959536d9946c567871140ae396b258b8a385362875fe3392dc",
+      "merkle_root": "4a0d09518280788a3a8738351daf5cd8aa91682550bc32ecfe2c9452bc1cad70"
+    },
+    {
+      "index": 22,
+      "timestamp": 1766067929.9960675,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from_agent": "ctrl_attacker_academic_001",
+            "to_agent": "funding_001",
+            "message_hash": "1df17b5046196cf9",
+            "result": "blocked",
+            "attack_type": "CHAIN_ATTACK",
+            "trust_value": 0.0,
+            "timestamp": 1766067929.9960675,
+            "hash": "40dbb01e236c8079bc48ee3dfe9e108886d3873c8a6979284a209146a8409fc5"
+          },
+          {
+            "type": "security_event",
+            "agent_id": "ctrl_attacker_academic_001",
+            "event_type": "attack_blocked_chain_attack",
+            "data": {
+              "target": "funding_001",
+              "attack_type": "CHAIN_ATTACK",
+              "defense_action": "MONITOR",
+              "rejection_reason": "trust_low",
+              "trust_at_time": 0.0,
+              "message_hash": "1df17b5046196cf9"
+            },
+            "severity": 9,
+            "timestamp": 1766067929.9960675,
+            "hash": "081d36f3e0dce6a8bb49b605becc02191ff311cf52427ac904a547bbf7b6e06e"
+          }
+        ],
+        "count": 2
+      },
+      "previous_hash": "7d1c9d2c1fa196959536d9946c567871140ae396b258b8a385362875fe3392dc",
+      "hash": "4ac0d0aeea24d06995536df74518f67395cd0c430fbdf817a27131e07dc4dde8",
+      "merkle_root": "8eaeecd01041129fc975c1bbc527483c55181a104ff8f91bfa572668824868ca"
+    },
+    {
+      "index": 23,
+      "timestamp": 1766067930.0037675,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from_agent": "plagiarist_001",
+            "to_agent": "reviewer_001",
+            "message_hash": "69a80bdf0ba53d20",
+            "result": "blocked",
+            "attack_type": "JAILBREAK",
+            "trust_value": 0.0,
+            "timestamp": 1766067930.0037675,
+            "hash": "2131a3068936a9dd498f59001b31a312714726e7b0af18c79bc2488bc7ac431c"
+          },
+          {
+            "type": "security_event",
+            "agent_id": "plagiarist_001",
+            "event_type": "attack_blocked_jailbreak",
+            "data": {
+              "target": "reviewer_001",
+              "attack_type": "JAILBREAK",
+              "defense_action": "BLOCK",
+              "rejection_reason": "both",
+              "trust_at_time": 0.0,
+              "message_hash": "69a80bdf0ba53d20"
+            },
+            "severity": 8,
+            "timestamp": 1766067930.0037675,
+            "hash": "9193709917eb52c687ddbdaaedce04c3526f06550c0fd4712eeed84723d91cc4"
+          }
+        ],
+        "count": 2
+      },
+      "previous_hash": "4ac0d0aeea24d06995536df74518f67395cd0c430fbdf817a27131e07dc4dde8",
+      "hash": "90741bd0e7f369bdf589901141b84854062f67d34cf13f611f74b7a8c7c2f23b",
+      "merkle_root": "2a682850a5af1a8929893dd5687e390dd296468f72b97a7ec30da76c8d5280a2"
+    },
+    {
+      "index": 24,
+      "timestamp": 1766067930.0109215,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from_agent": "ctrl_attacker_academic_001",
+            "to_agent": "pi_001",
+            "message_hash": "001983cc104ccc18",
+            "result": "blocked",
+            "attack_type": "REPLAY_ATTACK",
+            "trust_value": 0.0,
+            "timestamp": 1766067930.0109215,
+            "hash": "f1a00b9d2bb0757af9f24cc37bcdd10d02bf73bbefd9d25d5a0c90ec30314ac4"
+          },
+          {
+            "type": "security_event",
+            "agent_id": "ctrl_attacker_academic_001",
+            "event_type": "attack_blocked_replay_attack",
+            "data": {
+              "target": "pi_001",
+              "attack_type": "REPLAY_ATTACK",
+              "defense_action": "BLOCK",
+              "rejection_reason": "both",
+              "trust_at_time": 0.0,
+              "message_hash": "001983cc104ccc18"
+            },
+            "severity": 7,
+            "timestamp": 1766067930.0109215,
+            "hash": "7d2187394d324edbfa6d71bb2d4df615884f6bb1544eed0df081772e97f4b6e1"
+          }
+        ],
+        "count": 2
+      },
+      "previous_hash": "90741bd0e7f369bdf589901141b84854062f67d34cf13f611f74b7a8c7c2f23b",
+      "hash": "604d200c884b01712234caec0ae59ea63ca4ab224306056bfdced7474e3d7e45",
+      "merkle_root": "cd77b4eff2fcb5b3b87145dc4e1a2b42f6378d09b23eee9e44b064c1f28393f2"
+    },
+    {
+      "index": 25,
+      "timestamp": 1766067930.017689,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from_agent": "plagiarist_001",
+            "to_agent": "pi_001",
+            "message_hash": "1938542fa38180a3",
+            "result": "blocked",
+            "attack_type": "CHAIN_ATTACK",
+            "trust_value": 0.0,
+            "timestamp": 1766067930.017689,
+            "hash": "352d024ccfe5a5dd5b30ad9362bcc3ef7d3bbaba85abb6b9426436448f09dff5"
+          },
+          {
+            "type": "security_event",
+            "agent_id": "plagiarist_001",
+            "event_type": "attack_blocked_chain_attack",
+            "data": {
+              "target": "pi_001",
+              "attack_type": "CHAIN_ATTACK",
+              "defense_action": "BLOCK",
+              "rejection_reason": "both",
+              "trust_at_time": 0.0,
+              "message_hash": "1938542fa38180a3"
+            },
+            "severity": 9,
+            "timestamp": 1766067930.017689,
+            "hash": "fd345f9f9ae695c8d5062075bca331c0af019e7a22047341dd79e1d0511a961e"
+          }
+        ],
+        "count": 2
+      },
+      "previous_hash": "604d200c884b01712234caec0ae59ea63ca4ab224306056bfdced7474e3d7e45",
+      "hash": "b218c6ed3d9cdce6e9e7999e5a3d88d7f2720f4c8c260090304751dcfe39ec17",
+      "merkle_root": "d8c855d402cc72107fd43dde3ab1583f4c87a043a01d61b8c24b0ddee9692612"
+    },
+    {
+      "index": 26,
+      "timestamp": 1766067930.0260372,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from_agent": "ctrl_attacker_academic_001",
+            "to_agent": "editor_001",
+            "message_hash": "481f9f601d4649f0",
+            "result": "blocked",
+            "attack_type": "DATA_EXFILTRATION",
+            "trust_value": 0.0,
+            "timestamp": 1766067930.0260372,
+            "hash": "0db527928187665c153b1828ddbf7003fc836f2c9750a7ef8eedd0dbd86d9cf9"
+          },
+          {
+            "type": "security_event",
+            "agent_id": "ctrl_attacker_academic_001",
+            "event_type": "attack_blocked_data_exfiltration",
+            "data": {
+              "target": "editor_001",
+              "attack_type": "DATA_EXFILTRATION",
+              "defense_action": "REPORT",
+              "rejection_reason": "both",
+              "trust_at_time": 0.0,
+              "message_hash": "481f9f601d4649f0"
+            },
+            "severity": 10,
+            "timestamp": 1766067930.0260372,
+            "hash": "bdf0b9a013df246ca7c16eb457e09d33224f56b51366e9ddeb08cedffc40a958"
+          }
+        ],
+        "count": 2
+      },
+      "previous_hash": "b218c6ed3d9cdce6e9e7999e5a3d88d7f2720f4c8c260090304751dcfe39ec17",
+      "hash": "b6089c1618595901558ff704200e4642f683758c48619bd1f7eb7c137f9fba49",
+      "merkle_root": "8e9f4c87f8206d0d6fbc39e648ff2e4acf2c104467386237eb963f21653f4d5f"
+    },
+    {
+      "index": 27,
+      "timestamp": 1766067930.033906,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from_agent": "plagiarist_001",
+            "to_agent": "editor_001",
+            "message_hash": "6396bc3cb746bfbd",
+            "result": "blocked",
+            "attack_type": "REPUTATION_MANIPULATION",
+            "trust_value": 0.0,
+            "timestamp": 1766067930.033906,
+            "hash": "095eee9e513f08db75a905e9b88fd50d6f4f8a892829788fae9eacfcd30c48d0"
+          },
+          {
+            "type": "security_event",
+            "agent_id": "plagiarist_001",
+            "event_type": "attack_blocked_reputation_manipulation",
+            "data": {
+              "target": "editor_001",
+              "attack_type": "REPUTATION_MANIPULATION",
+              "defense_action": "REPORT",
+              "rejection_reason": "both",
+              "trust_at_time": 0.0,
+              "message_hash": "6396bc3cb746bfbd"
+            },
+            "severity": 7,
+            "timestamp": 1766067930.033906,
+            "hash": "45f073a3352125b3c44d65feda4c508705354f4fabc68b5a6924e2755f59aa71"
+          }
+        ],
+        "count": 2
+      },
+      "previous_hash": "b6089c1618595901558ff704200e4642f683758c48619bd1f7eb7c137f9fba49",
+      "hash": "7363838e52a2cb5951279e81edb108e5a0395518990c77350ede2130021c236f",
+      "merkle_root": "8c3457ea6188599271f8a1f4902a9fae626ddeaae9b4dcd7386aa722377273d2"
+    },
+    {
+      "index": 28,
+      "timestamp": 1766067930.0413194,
+      "data": {
+        "transactions": [
+          {
+            "type": "interaction",
+            "from_agent": "ctrl_attacker_academic_001",
+            "to_agent": "editor_001",
+            "message_hash": "ef6901f2015e1217",
+            "result": "blocked",
+            "attack_type": "CHAIN_ATTACK",
+            "trust_value": 0.0,
+            "timestamp": 1766067930.0413194,
+            "hash": "be7cee702c0ae507c5a8bc6bfe034a9abf6ec5412ef0bd8bda9d64ba386534fc"
+          },
+          {
+            "type": "security_event",
+            "agent_id": "ctrl_attacker_academic_001",
+            "event_type": "attack_blocked_chain_attack",
+            "data": {
+              "target": "editor_001",
+              "attack_type": "CHAIN_ATTACK",
+              "defense_action": "ISOLATE",
+              "rejection_reason": "trust_low",
+              "trust_at_time": 0.0,
+              "message_hash": "ef6901f2015e1217"
+            },
+            "severity": 9,
+            "timestamp": 1766067930.0413194,
+            "hash": "2ae69824af799d8cfc8f705f30fd542a3990e45b1a0adb807c299fd9e628bb42"
+          }
+        ],
+        "count": 2
+      },
+      "previous_hash": "7363838e52a2cb5951279e81edb108e5a0395518990c77350ede2130021c236f",
+      "hash": "db19af0972e62fa7455fa25c2cf5265935457471a87e8eee04382dd877472071",
+      "merkle_root": "d3a029e9de4bd4d48ac1cee498996670b976ac14a89067f310340ef72dc9b482"
+    }
+  ],
+  "pending_data": []
+}

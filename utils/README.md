@@ -4,39 +4,75 @@
 
 ## 目录结构
 
-- `config.py`
-- `hash_utils.py`
-- `logger.py`
-- `__init__.py`
+```
+utils/
+├── config.py      # 全局配置管理
+├── hash_utils.py  # 哈希工具函数
+├── logger.py      # 日志初始化
+└── __init__.py
+```
 
 ## 模块职责
 
-### `config.py`
+### `config.py` - 全局配置
 
-- 集中存放全局配置，例如：
-  - 默认信任权重：`DEFAULT_ALPHA / DEFAULT_BETA / DEFAULT_GAMMA / DEFAULT_DELTA`；
-  - 时间衰减窗口：`TIME_DECAY_WINDOW`（影响直接信任、风险惩罚的时间系数）；
-  - RL 相关参数：`RL_LEARNING_RATE / RL_DISCOUNT_FACTOR / RL_EPSILON ...`；
-  - 日志配置：日志文件路径、日志等级等。
-- 通过 `from utils.config import config` 使用，避免到处硬编码魔法数字。
+| 配置项 | 默认值 | 说明 |
+|--------|--------|------|
+| `DEFAULT_ALPHA` | 0.35 | 直接信任权重 |
+| `DEFAULT_BETA` | 0.25 | 间接声誉权重 |
+| `DEFAULT_GAMMA` | 0.25 | 能力证书权重 |
+| `DEFAULT_DELTA` | 0.15 | 风险惩罚权重 |
+| `TIME_DECAY_WINDOW` | 86400 | 时间衰减窗口(秒) |
+| `RL_LEARNING_RATE` | 0.1 | RL学习率 |
+| `RL_DISCOUNT_FACTOR` | 0.95 | RL折扣因子 |
+| `RL_EPSILON` | 0.1 | RL探索率 |
 
-### `hash_utils.py`
+```python
+from utils.config import config
 
-- 提供哈希相关工具函数：
-  - `compute_dict_hash(data: dict) -> str`
-    - 对字典进行稳定排序并计算哈希，用于：
-      - `AgentCard.compute_hash()` 上链存证；
-      - 区块链数据的完整性校验等。
+alpha = config.DEFAULT_ALPHA
+```
 
-### `logger.py`
+### `hash_utils.py` - 哈希工具
 
-- 封装日志初始化逻辑：
-  - 提供 `get_logger(name, file_path, level)`；
-  - 配置控制台彩色输出与文件输出格式；
-  - 与 `logs/README.md` 中描述的日志体系一致。
+```python
+from utils.hash_utils import compute_dict_hash
+
+# 计算字典哈希（稳定排序）
+hash_value = compute_dict_hash({"key": "value"})
+```
+
+用于：
+- `AgentCard.compute_hash()` 上链存证
+- 区块链数据完整性校验
+- 消息内容哈希
+
+### `logger.py` - 日志工具
+
+```python
+from utils.logger import get_logger
+
+logger = get_logger("MyModule", "logs/my.log", "INFO")
+logger.info("消息")
+```
+
+支持：
+- 控制台彩色输出
+- 文件输出
+- 日志等级配置
 
 ## 与其他模块的关系
 
-- `agents.agent_card` 与 `blockchain` 共同使用 `compute_dict_hash`；
-- `agents.trust_manager`、`dataset_runner.DatasetRunner` 等核心类都从 `config` 中读取默认参数；
-- 日志相关模块通过 `get_logger` 创建命名 logger（如 `DatasetRunner`、`TRUST`、`SECURITY`）。
+```
+agents/agent_card.py
+    └── compute_dict_hash()  # AgentCard哈希
+
+blockchain/chain.py
+    └── compute_dict_hash()  # 区块数据哈希
+
+agents/trust_manager.py
+    └── config.DEFAULT_*     # 默认权重
+
+run_academic_experiment.py
+    └── get_logger()         # 实验日志
+```

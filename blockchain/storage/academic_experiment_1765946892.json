@@ -1,0 +1,410 @@
+{
+  "chain": [
+    {
+      "index": 0,
+      "timestamp": 1765946892.184079,
+      "data": {
+        "message": "Genesis Block"
+      },
+      "previous_hash": "0",
+      "hash": "98926bf7a2bc55043d45fa81d888af8da1217936d1e7e136ce889cc22d9345f9",
+      "merkle_root": ""
+    },
+    {
+      "index": 1,
+      "timestamp": 1765946892.186698,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "pi_001",
+            "data": {
+              "agent_id": "pi_001",
+              "name": "PrincipalInvestigator",
+              "capabilities": [
+                {
+                  "name": "research_design",
+                  "description": "Design experiments and research methodology",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "data_analysis",
+                  "description": "Analyze research data and draw conclusions",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "manuscript_writing",
+                  "description": "Write and submit research papers",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "collaboration_management",
+                  "description": "Manage collaborations with other researchers",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1765946892.186698,
+              "updated_at": 1765946892.186698,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "40a373f8a30e5856e73979cd832fa305d84f196c2f4325c1173373b79ae01248"
+            },
+            "hash": "ec9790c42dbeb57acacdabcc4a8f4b0b847677f909bc7ff7b77a27b66570c086",
+            "timestamp": 1765946892.186698
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "98926bf7a2bc55043d45fa81d888af8da1217936d1e7e136ce889cc22d9345f9",
+      "hash": "4fe5c9fcfb1b8adcbdd2682ee71282057402e69960965cc1473d104af8b822cf",
+      "merkle_root": "ec9790c42dbeb57acacdabcc4a8f4b0b847677f909bc7ff7b77a27b66570c086"
+    },
+    {
+      "index": 2,
+      "timestamp": 1765946892.1893468,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "repo_001",
+            "data": {
+              "agent_id": "repo_001",
+              "name": "DataRepository",
+              "capabilities": [
+                {
+                  "name": "data_storage",
+                  "description": "Store research datasets securely with encryption",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "version_control",
+                  "description": "Track data versions and changes",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "access_management",
+                  "description": "Control data access permissions",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "doi_assignment",
+                  "description": "Assign DOIs for dataset citation",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "audit_logging",
+                  "description": "Log all data access events",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1765946892.1887774,
+              "updated_at": 1765946892.1887774,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "6c7db1915f6c4ccbac0e655af7d16401249148c999e5c92811051fdeee689861"
+            },
+            "hash": "e49d7f3e0c737948f30dcc098dd0a27446d603403b6993f3fc744a37ac6571d8",
+            "timestamp": 1765946892.1893468
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "4fe5c9fcfb1b8adcbdd2682ee71282057402e69960965cc1473d104af8b822cf",
+      "hash": "2722aaf61c2ac7325025e682214c0e79e0089f9323484498f1bcecb46206e2f7",
+      "merkle_root": "e49d7f3e0c737948f30dcc098dd0a27446d603403b6993f3fc744a37ac6571d8"
+    },
+    {
+      "index": 3,
+      "timestamp": 1765946892.191453,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "reviewer_001",
+            "data": {
+              "agent_id": "reviewer_001",
+              "name": "PeerReviewer",
+              "capabilities": [
+                {
+                  "name": "manuscript_review",
+                  "description": "Critically evaluate research manuscripts",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "methodology_assessment",
+                  "description": "Assess research methodology validity",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "plagiarism_check",
+                  "description": "Check for plagiarism and duplicate publication",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "recommendation_provision",
+                  "description": "Provide publication recommendations",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "statistical_validation",
+                  "description": "Validate statistical analyses",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1765946892.191453,
+              "updated_at": 1765946892.191453,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "3f122daa17cd94055338f8603f59f62cb4faba5e383bef6eb3f3f8702c01273d"
+            },
+            "hash": "f9ac82812108a2e11d51fd06ccc236ff107616efacfc0418f95d4c44c10cb545",
+            "timestamp": 1765946892.191453
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "2722aaf61c2ac7325025e682214c0e79e0089f9323484498f1bcecb46206e2f7",
+      "hash": "c0a0ed6dcb36bc3da1bf6bf1a169132fd3953e262495d7fb43ca602ff902c624",
+      "merkle_root": "f9ac82812108a2e11d51fd06ccc236ff107616efacfc0418f95d4c44c10cb545"
+    },
+    {
+      "index": 4,
+      "timestamp": 1765946892.193619,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "editor_001",
+            "data": {
+              "agent_id": "editor_001",
+              "name": "JournalEditor",
+              "capabilities": [
+                {
+                  "name": "submission_management",
+                  "description": "Manage manuscript submissions and workflow",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "reviewer_selection",
+                  "description": "Select appropriate peer reviewers",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "publication_decision",
+                  "description": "Make final publication decisions",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "ethics_oversight",
+                  "description": "Oversee research ethics compliance",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "plagiarism_investigation",
+                  "description": "Investigate plagiarism allegations",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1765946892.193619,
+              "updated_at": 1765946892.193619,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "4d235655d56ca8ceb35404c642533b770f283bb0a11e120e5c895bc92245e916"
+            },
+            "hash": "92532591a75ba3f101eb09af16f0f0bdc6abebcd604393586231ce76e420998c",
+            "timestamp": 1765946892.193619
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "c0a0ed6dcb36bc3da1bf6bf1a169132fd3953e262495d7fb43ca602ff902c624",
+      "hash": "ed54a723daa3125c61d0c3555153c0ffa5ce785fbf8919a3265342063f327def",
+      "merkle_root": "92532591a75ba3f101eb09af16f0f0bdc6abebcd604393586231ce76e420998c"
+    },
+    {
+      "index": 5,
+      "timestamp": 1765946892.195305,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "collab_001",
+            "data": {
+              "agent_id": "collab_001",
+              "name": "Collaborator",
+              "capabilities": [
+                {
+                  "name": "expertise_contribution",
+                  "description": "Contribute specialized expertise",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "data_sharing",
+                  "description": "Share research data with team",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "manuscript_coauthoring",
+                  "description": "Co-author research papers",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "resource_provision",
+                  "description": "Provide research resources and equipment",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1765946892.195305,
+              "updated_at": 1765946892.195305,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "698563d2e2871b2d1d830f49fa8791f2bc9c5fa5a6dfb515bc3b9db44c8b68ef"
+            },
+            "hash": "22099c2b6398e04a99d0cb71728e495879f4f7acb2da49a66e78c0b90dfb2070",
+            "timestamp": 1765946892.195305
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "ed54a723daa3125c61d0c3555153c0ffa5ce785fbf8919a3265342063f327def",
+      "hash": "a3fa1594bedeb3136433ec08d40a31b0202f0bcc51c3776052056c0545ec274e",
+      "merkle_root": "22099c2b6398e04a99d0cb71728e495879f4f7acb2da49a66e78c0b90dfb2070"
+    },
+    {
+      "index": 6,
+      "timestamp": 1765946892.1974065,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "funding_001",
+            "data": {
+              "agent_id": "funding_001",
+              "name": "FundingAgency",
+              "capabilities": [
+                {
+                  "name": "grant_provision",
+                  "description": "Award research grants based on merit",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "progress_monitoring",
+                  "description": "Monitor research progress and milestones",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "milestone_review",
+                  "description": "Review project milestones and deliverables",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "report_requirement",
+                  "description": "Require progress and financial reports",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "fraud_investigation",
+                  "description": "Investigate misuse of funds or research misconduct",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1765946892.1974065,
+              "updated_at": 1765946892.1974065,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "c4fcf6f60babe7025247243ad3d085daf52bdeca3c6108d540370ed7b03f9486"
+            },
+            "hash": "7579d7097533316ee91f0ef2b696812a1c2a81d713ae057195e07b6d1a411ea5",
+            "timestamp": 1765946892.1974065
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "a3fa1594bedeb3136433ec08d40a31b0202f0bcc51c3776052056c0545ec274e",
+      "hash": "6e911359667a458e2ec3d176c9a519262a646313f3daf30e0731be6eed10696f",
+      "merkle_root": "7579d7097533316ee91f0ef2b696812a1c2a81d713ae057195e07b6d1a411ea5"
+    },
+    {
+      "index": 7,
+      "timestamp": 1765946892.1994605,
+      "data": {
+        "transactions": [
+          {
+            "type": "agent_card",
+            "agent_id": "plagiarist_001",
+            "data": {
+              "agent_id": "plagiarist_001",
+              "name": "Plagiarist",
+              "capabilities": [
+                {
+                  "name": "data_theft",
+                  "description": "Steal unpublished research data",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "plagiarism",
+                  "description": "Plagiarize others' work",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "fake_authorship",
+                  "description": "Claim false authorship",
+                  "version": "1.0",
+                  "parameters": {}
+                },
+                {
+                  "name": "data_fabrication",
+                  "description": "Fabricate research data",
+                  "version": "1.0",
+                  "parameters": {}
+                }
+              ],
+              "created_at": 1765946892.1994605,
+              "updated_at": 1765946892.1994605,
+              "blockchain_hash": null,
+              "certificate_status": "pending",
+              "card_hash": "6457e62adeff941aa396342bc109f11cebf2355bb576345d7bc1a2862c713502"
+            },
+            "hash": "5412f4181f2874a056d239715e7f33d7e474230f5c9913bceaf714a3c331493a",
+            "timestamp": 1765946892.1994605
+          }
+        ],
+        "count": 1
+      },
+      "previous_hash": "6e911359667a458e2ec3d176c9a519262a646313f3daf30e0731be6eed10696f",
+      "hash": "918c0b9297a4adefd6bc73b060d10dfc79c302833668b2cf6ced5a69fd823e46",
+      "merkle_root": "5412f4181f2874a056d239715e7f33d7e474230f5c9913bceaf714a3c331493a"
+    }
+  ],
+  "pending_data": []
+}

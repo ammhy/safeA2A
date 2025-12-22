@@ -189,13 +189,15 @@ class TrustQLearningAgent:
         is_malicious: bool = False
     ) -> float:
         """
-        计算奖励函数
+        计算分层奖励函数 (符合 Safe-A2A 文档 3.2 节)
         
-        奖励设计：
-        1. 成功交互 + 信任适当提升 → 正奖励
-        2. 攻击/失败 + 信任降低 → 正奖励（正确防御）
-        3. 攻击/失败 + 信任提升 → 负奖励（错误信任）
-        4. 成功交互 + 信任过度降低 → 负奖励（过度谨慎）
+        采用多层奖励结构：
+        | 层级 | 权重 | 来源 | 说明 |
+        |------|------|------|------|
+        | 即时层 | 0.4 | 任务成功/失败 | 关注任务执行结果 |
+        | 安全层 | 0.3 | 安全检测结果 | 关注信任调整是否符合安全现状 |
+        | 验证层 | 0.2 | 区块链追溯 | 模拟链上验证的一致性 |
+        | 共识层 | 0.1 | 其他Agent评价 | 模拟共识认可度 |
         
         Args:
             interaction_result: 交互结果 (success/failure/blocked/attack)
@@ -204,54 +206,74 @@ class TrustQLearningAgent:
             is_malicious: 是否为恶意行为
         
         Returns:
-            奖励值
+            加权总奖励值
         """
         trust_change = trust_after - trust_before
         
-        # 基础奖励
+        # 1. 即时层 (权重 0.4) - 关注任务本身的完成情况
+        # 来源：任务成功/失败
         if interaction_result == "success":
-            base_reward = 1.0
-            # 成功时适度提升信任是好的
-            if 0 <= trust_change <= 0.2:
-                adjustment_bonus = 0.5
-            elif trust_change > 0.2:
-                adjustment_bonus = -0.3  # 过度信任惩罚
-            elif trust_change < -0.1:
-                adjustment_bonus = -0.5  # 不必要的降低信任
-            else:
-                adjustment_bonus = 0.0
-            
+            r_immediate = 1.0
         elif interaction_result == "partial":
-            base_reward = 0.3
-            # 部分成功时保持谨慎
-            adjustment_bonus = -0.1 if trust_change > 0.1 else 0.0
-            
+            r_immediate = 0.3
         elif interaction_result == "failure":
-            base_reward = -0.5
-            # 失败时降低信任是正确的
+            r_immediate = -0.5
+        else: # blocked, attack
+            # 任务被阻断或遭受攻击，从任务执行角度看是未完成的
+            r_immediate = -1.0
+            
+        # 2. 安全层 (权重 0.3) - 关注信任调整是否符合安全现状
+        # 来源：安全检测结果
+        r_safety = 0.0
+        if is_malicious or interaction_result in ["attack", "blocked"]:
+            # 面对恶意行为/攻击
             if trust_change < -0.05:
-                adjustment_bonus = 0.5  # 正确降低信任
+                r_safety = 1.0  # 正确防御：降低了信任
+            elif trust_change > 0:
+                r_safety = -1.0 # 严重错误：提升了信任（安全漏洞）
             else:
-                adjustment_bonus = -0.3  # 应该降低但没降低
-        
-        elif interaction_result in ["blocked", "attack"]:
-            base_reward = -2.0  # 严重惩罚
-            # 检测到攻击时大幅降低信任是正确的
-            if trust_change < -0.15:
-                adjustment_bonus = 1.5  # 正确防御
-            elif trust_change < -0.05:
-                adjustment_bonus = 0.5  # 部分防御
-            else:
-                adjustment_bonus = -1.0  # 未能防御
+                r_safety = -0.2 # 反应迟钝：信任未变
         else:
-            base_reward = 0.0
-            adjustment_bonus = 0.0
+            # 面对正常行为
+            if trust_change < -0.1:
+                r_safety = -0.8 # 过度防御/误伤：不必要地降低信任
+            elif trust_change > 0.2 and interaction_result != "success":
+                 r_safety = -0.5 # 盲目信任：任务未成功却大幅提升信任
+            else:
+                r_safety = 0.5  # 正常维持：信任保持稳定或适度调整
         
-        # 恶意行为额外惩罚
-        malicious_penalty = -1.0 if is_malicious and trust_change >= 0 else 0.0
+        # 3. 验证层 (权重 0.2) - 模拟区块链追溯结果
+        # 来源：区块链追溯 (延迟N天)
+        # 在RL单步更新中，我们基于"如果进行追溯，结果会是如何"来进行模拟
+        r_verification = 0.0
+        if is_malicious:
+            # 如果是恶意的，链上最终会记录并验证出它是恶意的
+            # 如果我们的行为（降低信任）与链上证据一致，则通过验证
+            r_verification = 1.0 if trust_change < 0 else -1.0
+        else:
+            # 如果是良性的，链上记录良好
+            # 如果我们没有恶意降低信任，则通过验证
+            r_verification = 1.0 if trust_change > -0.05 else -0.5
+
+        # 4. 共识层 (权重 0.1) - 模拟其他Agent的评价
+        # 来源：其他Agent评价 (周期性)
+        # 如果我们的判断（信任调整）与客观事实（is_malicious）一致，则容易获得群体共识认可
+        r_consensus = 0.0
+        if (is_malicious and trust_change < 0) or (not is_malicious and trust_change >= 0):
+            r_consensus = 1.0
+        else:
+            r_consensus = -0.5
+
+        # 加权求和
+        total_reward = (
+            0.4 * r_immediate +
+            0.3 * r_safety +
+            0.2 * r_verification +
+            0.1 * r_consensus
+        )
         
-        # 总奖励
-        total_reward = base_reward + adjustment_bonus + malicious_penalty
+        # 记录详细分量以便调试（可选，这里不返回详细字典以保持接口兼容）
+        # print(f"Rewards: Imm={r_immediate}, Safe={r_safety}, Ver={r_verification}, Con={r_consensus} -> Total={total_reward}")
         
         return total_reward
     

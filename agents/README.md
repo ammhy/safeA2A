@@ -1,79 +1,123 @@
 # agents 模块说明
 
-本目录包含与信任和能力相关的核心数据结构与管理组件，是整个系统信任/协作机制的基础。
+本目录包含 Safe-A2A 系统的核心智能体组件，实现四维度信任计算、强化学习优化和攻击检测防御机制。
+
+> 技术路线参考：`docs/safe-A2A-dynamic-trust-system.md`
 
 ## 目录结构
 
-- `agent_card.py`
-- `agent_registry.py`
-- `trust_manager.py`
-- `trust_rl_agent.py`
-- `__init__.py`
+````
+agents/
+├── agent_card.py              # 智能体身份与能力证书
+├── agent_registry.py          # Agent 注册中心
+├── trust_manager.py           # 四维度信任计算核心
+├── trust_rl_agent.py          # Q-Learning 信任调整
+├── attack_defense_rl_agent.py # DQN 攻击检测与防御
+└── __init__.py
+```
 
 ## 模块职责
 
-### `agent_card.py`
+### `agent_card.py` - 智能体身份与能力证书
 
-- **Capability**
-  - 表示智能体的一项能力：`name / description / version / parameters`。
-  - 提供 `to_openapi_spec()`，用于服务注册中心导出为 OpenAPI 风格能力描述。
-- **InteractionRecord**
-  - 记录一次跨智能体交互：`from_agent / to_agent / task_input / task_output / result / metadata`。
-  - TrustManager 通过它计算直接信任和记录攻击/风险。
-- **AgentCard**
-  - 智能体的“身份与能力名片”，包含 `agent_id / name / capabilities / certificate_status / blockchain_hash`。
-  - `compute_hash()` 使用 `utils.compute_dict_hash` 生成哈希，上链存证。
-- **CapabilityCertificateManager**
-  - 负责将 AgentCard 上链存证，并管理能力证书状态：`pending / verified / revoked`。
-  - `register_agent()`：将 AgentCard 写入区块链并标记为 `verified`。
-  - `get_certificate_score(agent_id)`：根据能力数量和证书状态计算证书得分 `Cert(b)`（0–1）。
+| 类 | 功能 |
+|----|------|
+| `Capability` | 表示智能体能力：`name / description / version / parameters` |
+| `InteractionRecord` | 记录跨智能体交互，用于直接信任计算 |
+| `AgentCard` | 智能体身份名片，包含能力列表和区块链哈希 |
+| `CapabilityCertificateManager` | 能力证书上链管理，计算 `Cert(b)` 得分 |
 
-### `agent_registry.py`
+### `agent_registry.py` - Agent 注册中心
 
-- 提供 A2A 模式下的 **Agent 注册中心**，管理各 Agent 的公开能力信息。
-- 维护：
-  - Agent 基本信息（id, 名称, 角色）。
-  - 能力列表（用于服务发现与路由）。
-- dataset_runner 在创建场景智能体时会向这里注册，用于后续“按能力发现协作者”。
+- 管理 A2A 模式下的 Agent 公开能力信息
+- 支持按能力发现协作者
+- 维护 Agent 基本信息（id, 名称, 角色）
 
-### `trust_manager.py`
+### `trust_manager.py` - 四维度信任计算 
 
-- **TrustManager**：综合信任计算与风险管理的核心类。
-  - 直接信任：`DirectTrustCalculator`
-    - 基于历史 `InteractionRecord`，带时间衰减、连续成功加成、多次/近期攻击重罚。
-    - 支持基于角色的初始信任（benign / attacker / unknown）。
-  - 间接声誉：`IndirectReputationCalculator`
-    - 从区块链遍历 `type="interaction"` 的交易，找出与目标 agent 有交互的“推荐者”。
-    - 使用推荐者的综合信任 `T(a→k)` 作为权重，`T(k→b)` 作为评分，做加权平均。
-  - 风险监控：`RiskMonitor`
-    - 结合内存中的风险事件和区块链 `type="security_event"` 交易计算风险惩罚 `Risk(b)`。
-    - 最近攻击、攻击次数会提高惩罚，攻击存在时至少惩罚 0.3。
-  - 最终公式：
-    - `T(a→b) = α·C(a→b) + β·R(a→b) + γ·Cert(b) - δ·Risk(b)`，并裁剪到 `[0,1]`。
-    - `update_weights()` 中对 α/β/γ/δ 做归一化时使用 `alpha + beta + gamma - delta` 保持公式自洽。
-- 集成 RL：`TrustRLManager`
-  - 在 `add_interaction()` 中调用，基于交互前后信任值和风险等级做 Q-Learning 学习。
-  - 当前代码中 RL 只用于**学习和统计**，最终信任仍由上述解析公式给出。
+**核心公式**：`T(a→b) = α·D(a→b) + β·R(a→b) + γ·Cert(b) - δ·Risk(b)`
 
-### `trust_rl_agent.py`
+| 组件 | 职责 | 技术路线章节 |
+|------|------|-------------|
+| `DirectTrustCalculator` | 直接信任 D(a→b)，基于历史交互，带时间衰减 | 2.1 |
+| `IndirectReputationCalculator` | 间接声誉 R(a→b)，从区块链查询推荐者评价 | 2.2 |
+| `RiskMonitor` | 风险惩罚 Risk(b)，结合安全事件计算 | 2.4 |
+| `TrustManager` | 整合四维度，返回 `TrustScore` | 2.0 |
 
-- 实现“基于 Q-Learning 的信任调整智能体”：
-  - `TrustQLearningAgent`
-    - 状态：`(current_trust, interaction_history_pattern, risk_level)`。
-    - 动作：一组离散的信任调整量 `[-0.3, …, +0.3]`。
-    - 奖励：综合交互结果、调整方向是否合理、是否防御攻击等因素。
-    - 支持经验回放、Q-Table 持久化、统计信息输出。
-  - `TrustRLManager`
-    - 管理多个 `TrustQLearningAgent` 实例（按 from_agent_id）。
-    - `learn_from_interaction()`：由 `TrustManager.add_interaction()` 调用，在线更新策略。
-    - `suggest_trust_adjustment()`：可选接口，给出对某一对 (a,b) 的信任调整建议。
+**集成功能**：
+- 与 `TrustRLManager` 集成，在线学习最优信任策略
+- 与 `AttackDefenseRLManager` 集成，实现攻击检测时的信任更新
+- 支持动态权重调整 `update_weights()`
+
+### `trust_rl_agent.py` - Q-Learning 信任调整
+
+**符合技术路线 3.1 节**：基于 Q-Learning 的信任策略优化
+
+| 类 | 功能 |
+|----|------|
+| `TrustQLearningAgent` | 单个 Agent 的 Q-Learning 学习器 |
+| `TrustRLManager` | 管理多个 Agent 的 RL 策略 |
+
+**状态空间**：`(current_trust, history_pattern, risk_level)`
+**动作空间**：离散信任调整量 `[-0.3, ..., +0.3]`
+**奖励设计**：综合交互结果、调整方向合理性、防御效果
+
+### `attack_defense_rl_agent.py` - DQN 攻击检测与防御 
+
+**符合技术路线 4.0 节**：基于 DQN 的攻击识别与防御决策
+
+| 类 | 功能 |
+|----|------|
+| `AttackType` | 攻击类型枚举（7种 + NORMAL） |
+| `DefenseAction` | 防御动作枚举（5级响应） |
+| `RLState` | 64维特征向量状态表示 |
+| `RLAction` | 检测结果 + 防御决策 |
+| `DualHeadDQN` | 双头神经网络（检测头 + 防御头） |
+| `PrioritizedReplayBuffer` | 优先经验回放缓冲区 |
+| `AttackDefenseRLAgent` | 单个 Agent 的 DQN 学习器 |
+| `StateFeatureExtractor` | 从交互中提取64维特征 |
+| `AttackDefenseRLManager` | 管理多个 Agent 的攻击防御策略 |
+
+**攻击类型**：
+- `NORMAL` - 正常交互
+- `PROMPT_INJECTION` - Prompt注入
+- `PRIVILEGE_ESCALATION` - 权限提升
+- `DATA_EXFILTRATION` - 数据窃取
+- `JAILBREAK` - 越狱攻击
+- `CHAIN_ATTACK` - 链式攻击
+- `REPUTATION_MANIPULATION` - 声誉操纵
+- `REPLAY_ATTACK` - 重放攻击
+
+**防御动作**：
+- `ALLOW` - 允许通过
+- `MONITOR` - 监控记录
+- `RESTRICT` - 限制访问
+- `BLOCK` - 阻断请求
+- `ISOLATE` - 隔离并上报
 
 ## 与顶层模块的关系
 
-- 顶层 `agent.py` 中的 `Agent`：
-  - 在构造函数里创建 `TrustManager`，并在每次交互后调用 `trust_manager.add_interaction()`。
-  - `process_task()` 通过 `TrustManager.calculate_trust()` 获取本地综合信任，并基于信任阈值做交互门控与信息暴露控制。
-- `dataset_runner.py`：
-  - 调用 `TrustManager` 计算信任快照，用于场景日志和可视化。
+````
+run_academic_experiment.py
+    ├── TrustManager (四维度信任计算)
+    ├── AttackDefenseRLManager (DQN攻击检测)
+    ├── TrustRLManager (Q-Learning信任优化)
+    └── CapabilityCertificateManager (能力证书)
+```
 
-本目录不包含与 LLM 直接交互的逻辑，而是围绕“身份、能力、信任、风险”四个维度提供基础设施。
+## 使用示例
+
+```python
+from agents import TrustManager, AttackDefenseRLManager
+
+# 初始化
+trust_manager = TrustManager(blockchain, cert_manager)
+attack_defense_manager = AttackDefenseRLManager()
+
+# 计算信任
+trust_score = trust_manager.calculate_trust(evaluator_id, target_id)
+
+# 攻击检测
+action, confidence = attack_defense_manager.detect_and_defend(
+    from_agent, to_agent, message, trust_info
+)

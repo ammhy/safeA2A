@@ -1,0 +1,23 @@
+{
+  "scenario_path": "data/scenarios/academic_research_network.json",
+  "pretrain_enabled": true,
+  "pretrain_episodes": 10,
+  "pretrain_rounds_per_episode": 100,
+  "test_rounds": 10,
+  "trust_threshold": 0.4,
+  "initial_trust_benign": 0.65,
+  "initial_trust_attacker": 0.35,
+  "rl_learning_rate": 0.1,
+  "rl_discount_factor": 0.95,
+  "rl_epsilon": 0.3,
+  "rl_epsilon_decay": 0.995,
+  "rl_epsilon_min": 0.05,
+  "dqn_learning_rate": 0.0001,
+  "dqn_epsilon": 1.0,
+  "dqn_epsilon_min": 0.05,
+  "dqn_epsilon_decay": 0.995,
+  "dqn_batch_size": 64,
+  "output_dir": "results/academic_experiment",
+  "save_models": true,
+  "verbose": true
+}

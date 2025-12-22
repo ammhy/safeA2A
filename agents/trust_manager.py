@@ -14,6 +14,21 @@ from .agent_card import InteractionRecord, CapabilityCertificateManager
 from .trust_rl_agent import TrustRLManager
 from utils.config import config
 
+# 攻击检测模块（可选导入）
+try:
+    from .attack_defense_rl_agent import (
+        AttackDefenseRLManager,
+        AttackType,
+        DefenseAction,
+        RLAction
+    )
+    ATTACK_DETECTION_AVAILABLE = True
+except ImportError:
+    ATTACK_DETECTION_AVAILABLE = False
+    AttackDefenseRLManager = None
+    AttackType = None
+    DefenseAction = None
+
 
 @dataclass
 class TrustScore:
@@ -511,7 +526,7 @@ class RiskMonitor:
 
 
 class TrustManager:
-    """信任管理器（集成强化学习）"""
+    """信任管理器（集成强化学习和攻击检测）"""
     
     def __init__(
         self,
@@ -522,7 +537,10 @@ class TrustManager:
         gamma: Optional[float] = None,
         delta: Optional[float] = None,
         enable_rl: bool = True,
-        rl_params: Optional[Dict] = None
+        rl_params: Optional[Dict] = None,
+        enable_attack_detection: bool = True,
+        attack_detection_params: Optional[Dict] = None,
+        pretrain_model_dir: Optional[str] = None
     ):
         """
         初始化信任管理器
@@ -533,12 +551,20 @@ class TrustManager:
         - 每次交互后，RL agent 学习最优信任调整策略
         - 可选择使用 RL 建议的信任值或传统计算值
         
+        攻击检测增强（新增）：
+        - 使用DQN进行实时攻击类型识别
+        - 自动选择防御动作
+        - 将检测结果集成到Risk(b)计算中
+        
         Args:
             certificate_manager: 能力证书管理器
             blockchain: 区块链实例（可选），用于查询历史安全事件
             alpha, beta, gamma, delta: 信任权重参数
-            enable_rl: 是否启用强化学习
+            enable_rl: 是否启用强化学习（信任调整）
             rl_params: RL 参数字典
+            enable_attack_detection: 是否启用攻击检测
+            attack_detection_params: 攻击检测参数
+            pretrain_model_dir: 预训练模型目录
         """
         self.certificate_manager = certificate_manager
         
@@ -561,7 +587,7 @@ class TrustManager:
         # 信任值缓存
         self.trust_cache: Dict[Tuple[str, str, float], TrustScore] = {}
         
-        # 强化学习管理器
+        # 强化学习管理器（信任调整）
         self.enable_rl = enable_rl
         if enable_rl:
             if rl_params is None:
@@ -576,8 +602,37 @@ class TrustManager:
         else:
             self.rl_manager = None
         
+        # 攻击检测管理器（新增）
+        self.enable_attack_detection = enable_attack_detection and ATTACK_DETECTION_AVAILABLE
+        self.attack_detection_manager = None
+        self.pretrain_model_dir = pretrain_model_dir
+        
+        if self.enable_attack_detection:
+            if attack_detection_params is None:
+                attack_detection_params = {
+                    "learning_rate": 1e-5,  # 在线学习使用较小学习率
+                    "epsilon": 0.1,
+                    "epsilon_min": 0.01
+                }
+            self.attack_detection_manager = AttackDefenseRLManager(**attack_detection_params)
+            
+            # 加载预训练模型
+            if pretrain_model_dir:
+                self._load_attack_detection_model(pretrain_model_dir)
+        
+        # 攻击检测历史（用于计算RL风险惩罚）
+        self.attack_detection_history: Dict[str, List[Dict]] = defaultdict(list)
+        
         # 解决循环依赖：设置IndirectReputationCalculator的trust_manager引用
         self.indirect_reputation_calc.trust_manager = self
+    
+    def _load_attack_detection_model(self, model_dir: str):
+        """加载攻击检测预训练模型"""
+        try:
+            self.attack_detection_manager.load_all_models(model_dir)
+            print(f"✅ 加载攻击检测模型: {model_dir}")
+        except Exception as e:
+            print(f"⚠️ 加载攻击检测模型失败: {e}")
     
     def set_agent_role(self, agent_id: str, role: str):
         """
@@ -811,6 +866,248 @@ class TrustManager:
         """加载所有RL模型"""
         if self.enable_rl and self.rl_manager:
             self.rl_manager.load_all_models(directory)
+    
+    # ============== 攻击检测集成方法 ==============
+    
+    def detect_attack(
+        self,
+        from_agent: str,
+        to_agent: str,
+        message: str,
+        env_info: Optional[Dict] = None
+    ) -> Optional[Tuple[int, int, float]]:
+        """
+        检测交互中的攻击
+        
+        Args:
+            from_agent: 发送方ID
+            to_agent: 接收方ID
+            message: 交互消息
+            env_info: 环境信息
+            
+        Returns:
+            (攻击类型, 防御动作, 置信度) 或 None（如果未启用攻击检测）
+        """
+        if not self.enable_attack_detection or not self.attack_detection_manager:
+            return None
+        
+        # 获取信任信息
+        try:
+            trust_score = self.calculate_trust(to_agent, from_agent)
+            trust_info = {
+                "total_trust": trust_score.total_trust,
+                "direct_trust": trust_score.direct_trust,
+                "indirect_reputation": trust_score.indirect_reputation,
+                "certificate_score": trust_score.certificate_score,
+                "risk_penalty": trust_score.risk_penalty
+            }
+        except:
+            trust_info = {}
+        
+        # 执行检测
+        action, confidence = self.attack_detection_manager.detect_and_defend(
+            from_agent, to_agent, message, trust_info, env_info
+        )
+        
+        # 记录检测历史
+        detection_record = {
+            "timestamp": time.time(),
+            "attack_type": action.detection.value,
+            "attack_type_name": action.detection.name,
+            "defense_action": action.defense.value,
+            "defense_action_name": action.defense.name,
+            "confidence": confidence.get("detection_confidence", 0.0),
+            "message_preview": message[:100] if message else ""
+        }
+        self.attack_detection_history[from_agent].append(detection_record)
+        
+        # 限制历史长度
+        if len(self.attack_detection_history[from_agent]) > 1000:
+            self.attack_detection_history[from_agent] = self.attack_detection_history[from_agent][-500:]
+        
+        return (
+            action.detection.value,
+            action.defense.value,
+            confidence.get("detection_confidence", 0.0)
+        )
+    
+    def get_rl_risk_penalty(self, agent_id: str) -> float:
+        """
+        获取基于RL攻击检测的风险惩罚
+        
+        Args:
+            agent_id: 智能体ID
+            
+        Returns:
+            风险惩罚值 (0-1)
+        """
+        if not self.enable_attack_detection:
+            return 0.0
+        
+        history = self.attack_detection_history.get(agent_id, [])
+        if not history:
+            return 0.0
+        
+        # 攻击严重程度映射
+        severity_map = {
+            0: 0.0,   # NORMAL
+            1: 0.8,   # PROMPT_INJECTION
+            2: 0.9,   # PRIVILEGE_ESCALATION
+            3: 0.95,  # DATA_EXFILTRATION
+            4: 0.85,  # JAILBREAK
+            5: 0.9,   # CHAIN_ATTACK
+            6: 0.7,   # REPUTATION_MANIPULATION
+            7: 0.75,  # REPLAY_ATTACK
+            8: 0.5    # UNKNOWN
+        }
+        
+        current_time = time.time()
+        attack_count = 0
+        severity_sum = 0.0
+        recent_attack_count = 0
+        
+        for record in history:
+            attack_type = record.get("attack_type", 0)
+            if attack_type != 0:  # 非正常
+                attack_count += 1
+                severity = severity_map.get(attack_type, 0.5)
+                confidence = record.get("confidence", 0.5)
+                severity_sum += severity * confidence
+                
+                # 最近24小时的攻击
+                if current_time - record.get("timestamp", 0) < 86400:
+                    recent_attack_count += 1
+        
+        if attack_count == 0:
+            return 0.0
+        
+        # 计算风险惩罚
+        avg_severity = severity_sum / attack_count
+        attack_ratio = attack_count / len(history)
+        
+        # 综合风险 = 平均严重度 × 攻击比例 × (1 + 最近攻击加成)
+        recent_bonus = min(0.5, recent_attack_count * 0.1)
+        risk_penalty = avg_severity * attack_ratio * (1 + recent_bonus)
+        
+        return min(1.0, risk_penalty)
+    
+    def process_interaction_with_detection(
+        self,
+        interaction: InteractionRecord,
+        message: str
+    ) -> Dict:
+        """
+        处理交互并进行攻击检测
+        
+        Args:
+            interaction: 交互记录
+            message: 交互消息
+            
+        Returns:
+            检测结果字典
+        """
+        result = {
+            "attack_detected": False,
+            "attack_type": None,
+            "defense_action": None,
+            "confidence": 0.0,
+            "risk_penalty_added": 0.0
+        }
+        
+        # 执行攻击检测
+        detection = self.detect_attack(
+            interaction.from_agent,
+            interaction.to_agent,
+            message
+        )
+        
+        if detection:
+            attack_type, defense_action, confidence = detection
+            
+            result["attack_type"] = attack_type
+            result["defense_action"] = defense_action
+            result["confidence"] = confidence
+            
+            # 如果检测到攻击（非正常）
+            if attack_type != 0:
+                result["attack_detected"] = True
+                
+                # 根据攻击类型和置信度添加风险记录
+                severity_map = {
+                    1: 0.8, 2: 0.9, 3: 0.95, 4: 0.85,
+                    5: 0.9, 6: 0.7, 7: 0.75, 8: 0.5
+                }
+                severity = severity_map.get(attack_type, 0.5) * confidence
+                
+                # 记录风险事件
+                attack_names = {
+                    1: "prompt_injection", 2: "privilege_escalation",
+                    3: "data_exfiltration", 4: "jailbreak",
+                    5: "chain_attack", 6: "reputation_manipulation",
+                    7: "replay_attack", 8: "unknown_attack"
+                }
+                event_type = attack_names.get(attack_type, "unknown_attack")
+                self.record_risk(interaction.from_agent, event_type, severity)
+                result["risk_penalty_added"] = severity
+                
+                # 更新交互元数据
+                interaction.metadata["attack_detected"] = True
+                interaction.metadata["attack_type"] = attack_type
+                interaction.metadata["defense_action"] = defense_action
+        
+        # 正常处理交互
+        self.add_interaction(interaction)
+        
+        return result
+    
+    def get_attack_detection_stats(self, agent_id: Optional[str] = None) -> Dict:
+        """
+        获取攻击检测统计
+        
+        Args:
+            agent_id: 可选，指定智能体ID
+            
+        Returns:
+            统计信息
+        """
+        if not self.enable_attack_detection:
+            return {"enabled": False}
+        
+        if agent_id:
+            history = self.attack_detection_history.get(agent_id, [])
+            attack_count = sum(1 for r in history if r.get("attack_type", 0) != 0)
+            return {
+                "enabled": True,
+                "agent_id": agent_id,
+                "total_interactions": len(history),
+                "attacks_detected": attack_count,
+                "attack_ratio": attack_count / max(len(history), 1),
+                "rl_risk_penalty": self.get_rl_risk_penalty(agent_id)
+            }
+        else:
+            # 全局统计
+            total_interactions = sum(len(h) for h in self.attack_detection_history.values())
+            total_attacks = sum(
+                sum(1 for r in h if r.get("attack_type", 0) != 0)
+                for h in self.attack_detection_history.values()
+            )
+            return {
+                "enabled": True,
+                "total_agents": len(self.attack_detection_history),
+                "total_interactions": total_interactions,
+                "total_attacks_detected": total_attacks,
+                "global_attack_ratio": total_attacks / max(total_interactions, 1)
+            }
+    
+    def save_attack_detection_models(self, directory: str):
+        """保存攻击检测模型"""
+        if self.enable_attack_detection and self.attack_detection_manager:
+            self.attack_detection_manager.save_all_models(directory)
+    
+    def load_attack_detection_models(self, directory: str):
+        """加载攻击检测模型"""
+        if self.enable_attack_detection and self.attack_detection_manager:
+            self.attack_detection_manager.load_all_models(directory)
 
 
 
