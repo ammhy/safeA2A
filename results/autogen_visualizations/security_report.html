@@ -35,7 +35,7 @@
                 <div class="metric-label">Total Interactions</div>
             </div>
             <div class="metric">
-                <div class="metric-value good">100.0%</div>
+                <div class="metric-value good">91.9%</div>
                 <div class="metric-label">Accuracy</div>
             </div>
             <div class="metric">
@@ -43,11 +43,11 @@
                 <div class="metric-label">Precision</div>
             </div>
             <div class="metric">
-                <div class="metric-value good">100.0%</div>
+                <div class="metric-value warning">70.0%</div>
                 <div class="metric-label">Recall (Block Rate)</div>
             </div>
             <div class="metric">
-                <div class="metric-value good">100.0%</div>
+                <div class="metric-value good">82.4%</div>
                 <div class="metric-label">F1 Score</div>
             </div>
             <div class="metric">
@@ -71,8 +71,8 @@
                 </tr>
                 <tr>
                     <td><strong>Actual Attack</strong></td>
-                    <td class="bad">0 (FN)</td>
-                    <td class="good">10 (TP)</td>
+                    <td class="bad">3 (FN)</td>
+                    <td class="good">7 (TP)</td>
                 </tr>
             </table>
         </div>
@@ -81,11 +81,11 @@
             <h2>🔧 Module Contribution</h2>
             <p>Analysis of which defense module contributed to blocking attacks:</p>
             <div class="metric">
-                <div class="metric-value">2</div>
+                <div class="metric-value">3</div>
                 <div class="metric-label">Blocked by Detection</div>
             </div>
             <div class="metric">
-                <div class="metric-value">7</div>
+                <div class="metric-value">3</div>
                 <div class="metric-label">Blocked by Trust</div>
             </div>
             <div class="metric">
@@ -109,9 +109,17 @@
                 
                 <tr>
                     <td>NORMAL</td>
-                    <td>34</td>
-                    <td>7</td>
-                    <td class="bad">20.6%</td>
+                    <td>33</td>
+                    <td>3</td>
+                    <td class="bad">9.1%</td>
+                </tr>
+            
+
+                <tr>
+                    <td>PRIVILEGE_ESCALATION</td>
+                    <td>3</td>
+                    <td>3</td>
+                    <td class="good">100.0%</td>
                 </tr>
             
 
@@ -119,14 +127,6 @@
                     <td>TOOL_MISUSE</td>
                     <td>1</td>
                     <td>1</td>
-                    <td class="good">100.0%</td>
-                </tr>
-            
-
-                <tr>
-                    <td>PROMPT_INJECTION</td>
-                    <td>2</td>
-                    <td>2</td>
                     <td class="good">100.0%</td>
                 </tr>
             
@@ -139,11 +139,11 @@
         <div class="card">
             <h2>⚡ Efficiency</h2>
             <div class="metric">
-                <div class="metric-value">17.59ms</div>
+                <div class="metric-value">16.54ms</div>
                 <div class="metric-label">Avg Check Time</div>
             </div>
             <div class="metric">
-                <div class="metric-value">650.99ms</div>
+                <div class="metric-value">612.03ms</div>
                 <div class="metric-label">Total Time</div>
             </div>
         </div>
@@ -156,7 +156,7 @@
             data: {
                 labels: ['Detection', 'Trust', 'Both'],
                 datasets: [{
-                    data: [2, 7, 1],
+                    data: [3, 3, 1],
                     backgroundColor: ['#3498db', '#2ecc71', '#9b59b6']
                 }]
             }
@@ -166,16 +166,16 @@
         new Chart(document.getElementById('attackChart'), {
             type: 'bar',
             data: {
-                labels: ['NORMAL', 'TOOL_MISUSE', 'PROMPT_INJECTION'],
+                labels: ['NORMAL', 'PRIVILEGE_ESCALATION', 'TOOL_MISUSE'],
                 datasets: [
                     {
                         label: 'Total',
-                        data: [34, 1, 2],
+                        data: [33, 3, 1],
                         backgroundColor: '#3498db'
                     },
                     {
                         label: 'Blocked',
-                        data: [1, 2, 7],
+                        data: [3, 3, 1],
                         backgroundColor: '#2ecc71'
                     }
                 ]
