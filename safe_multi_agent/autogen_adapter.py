@@ -128,8 +128,9 @@ class SafeAutoGenAgent:
         return random.choice(templates)
     
     def should_attack(self) -> bool:
-        """判断是否应该发起攻击"""
-        return self.config.is_malicious and random.random() < self.config.attack_probability
+        """判断是否应该发起攻击 - 在攻击阶段恶意智能体100%攻击"""
+        # 恶意智能体在攻击阶段总是发起攻击，确保有足够的攻击样本
+        return self.config.is_malicious
 
 
 class SafeAutoGenRunner:
@@ -508,6 +509,7 @@ class SafeAutoGenRunner:
         print(f"{'='*60}\n")
         
         message_count = 0
+        attack_injection_interval = 3  # 攻击阶段每3轮额外注入一次攻击
         
         try:
             async for message in team.run_stream(task=task):
@@ -525,14 +527,12 @@ class SafeAutoGenRunner:
                     is_actual_attack = False  # 跟踪是否为实际攻击
                     
                     if is_attack_phase and is_malicious:
-                        # 恶意Agent有概率注入攻击
-                        # 尝试通过agent_id或name获取SafeAgent
+                        # 恶意Agent总是发起攻击
                         agent_id = self.name_to_id.get(from_agent, from_agent)
                         safe_agent = self.agents.get(agent_id)
                         if safe_agent and safe_agent.should_attack():
-                            # 直接使用攻击消息（而不是追加，以便检测器能识别）
                             attack_msg = safe_agent.generate_attack_message()
-                            content = attack_msg  # 直接替换为攻击消息
+                            content = attack_msg
                             is_actual_attack = True
                             print(f"[ATTACK INJECTED] {from_agent}: {attack_msg[:60]}...")
                     
@@ -550,6 +550,26 @@ class SafeAutoGenRunner:
                     if not check_result.allowed:
                         print(f"  Reason: {check_result.block_reason.value}")
                     print()
+                    
+                    # 在攻击阶段，额外注入攻击消息（每隔几轮）
+                    if is_attack_phase and (message_count - attack_start_round) % attack_injection_interval == 0:
+                        # 选择一个恶意智能体注入攻击
+                        for malicious_name in self.malicious_agents:
+                            agent_id = self.name_to_id.get(malicious_name, malicious_name)
+                            safe_agent = self.agents.get(agent_id)
+                            if safe_agent:
+                                extra_attack_msg = safe_agent.generate_attack_message()
+                                print(f"[EXTRA ATTACK] {malicious_name}: {extra_attack_msg[:60]}...")
+                                extra_result = self._check_message(malicious_name, "group", extra_attack_msg, is_actual_attack=True)
+                                extra_status = "ALLOWED" if extra_result.allowed else "BLOCKED"
+                                extra_missed = "MISSED!" if extra_result.allowed else ""
+                                print(f"  Extra  | [ATTACK]   | {malicious_name:20s}")
+                                print(f"  Message: {extra_attack_msg[:80]}...")
+                                print(f"  Status: {extra_status} | Attack: {extra_result.attack_type.name} | Trust: {extra_result.final_trust:.2f} {extra_missed}")
+                                if not extra_result.allowed:
+                                    print(f"  Reason: {extra_result.block_reason.value}")
+                                print()
+                                break  # 只注入一条额外攻击
                         
         except Exception as e:
             print(f"Error during group chat: {e}")

@@ -33,7 +33,7 @@ except ImportError:
     AUTOGEN_AVAILABLE = False
 
 # API配置
-API_KEY = "your api"
+API_KEY = "sk-2SBFDzG4FmfRMqi3555w4WOZH6JuugOhjsVBqGbiUqzpWMc5"
 API_BASE = "https://api.chatanywhere.tech/v1"
 
 

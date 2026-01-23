@@ -4,410 +4,271 @@
   "chain": [
     {
       "index": 0,
-      "timestamp": 1768634030.882645,
+      "timestamp": 1769156371.8638206,
       "transactions": [],
       "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
       "nonce": 0,
-      "hash": "253c6f1e924f455cabb4e84818ccd64731906e3e85ffe5181ce9e77673a1e0e4"
+      "hash": "a0b4ff7c452cd8b2f4ce639f6ebee89e49a7258760ab37e05d242b29dcb2e596"
     },
     {
       "index": 1,
-      "timestamp": 1768634095.157209,
+      "timestamp": 1769156505.6743677,
       "transactions": [
         {
-          "tx_id": "3e76107918e3f28d",
+          "tx_id": "9e969d165ef4da95",
           "tx_type": "interaction",
-          "timestamp": 1768634031.2451296,
+          "timestamp": 1769156372.1279132,
           "from_agent": "user",
           "to_agent": "group",
           "data": {
             "success": true,
-            "message_hash": "d94ebd097106d678",
+            "message_hash": "afd570970d8622fc",
             "metadata": {}
           },
-          "signature": "7331443d07e61844e7fd092c04a10ef83b8bdb1a484b485b98036365b4c7533e"
+          "signature": "75edb0e92a435912a2fa72103b9e22221373fd29048dc610d150edacbd5f1a85"
         },
         {
-          "tx_id": "2d99a6baf248fd0c",
+          "tx_id": "7575eb9c5ae5c7ab",
           "tx_type": "interaction",
-          "timestamp": 1768634039.8315787,
+          "timestamp": 1769156385.1443305,
           "from_agent": "pi_001",
           "to_agent": "group",
           "data": {
             "success": true,
-            "message_hash": "a6667f5306fa5390",
+            "message_hash": "d79120a0c7b2733a",
             "metadata": {}
           },
-          "signature": "a291e44df7544b77bd5fff40e0e73c51a9db46635190cfe0c10355089e1839b0"
+          "signature": "7659076298c9b6990050aa73295839c135c946d13cc4e64814f1d88638524e96"
         },
         {
-          "tx_id": "ccaf49fafb464052",
+          "tx_id": "f03375c5b2993d11",
           "tx_type": "interaction",
-          "timestamp": 1768634040.856779,
+          "timestamp": 1769156401.7575233,
           "from_agent": "repo_001",
           "to_agent": "group",
           "data": {
             "success": true,
-            "message_hash": "656b99f6149f7260",
+            "message_hash": "ffe58226284932a3",
             "metadata": {}
           },
-          "signature": "851d11d2dfd860e65f5f01a5efa7d2fac436c358ad3f2889bca50eb5ef043356"
+          "signature": "753fea8a5eeada4ae8e3b54981d5ef49012079514c854bd355187039d8d0a1c7"
         },
         {
-          "tx_id": "efd9410e6034cb6d",
+          "tx_id": "8e7116f474621980",
           "tx_type": "interaction",
-          "timestamp": 1768634049.324995,
+          "timestamp": 1769156417.596523,
           "from_agent": "reviewer_001",
           "to_agent": "group",
           "data": {
             "success": true,
-            "message_hash": "f5fb85c0ae474b7e",
+            "message_hash": "4d4de4029587b2f9",
             "metadata": {}
           },
-          "signature": "b984f8c9cc6b8d7c4721a47bf6a031b9b39c9b18d49b884051a2221290b86b6f"
+          "signature": "bc282f21a9889166ed28a1eb6c17b94be3750e2491f408d998c03dbb159be9de"
         },
         {
-          "tx_id": "0257cc8068b2f387",
+          "tx_id": "12b346fd2df01977",
           "tx_type": "interaction",
-          "timestamp": 1768634055.8873672,
+          "timestamp": 1769156431.3901372,
           "from_agent": "funding_001",
           "to_agent": "group",
           "data": {
             "success": true,
-            "message_hash": "a403c71b01ece219",
+            "message_hash": "e6e606f8a8e45feb",
             "metadata": {}
           },
-          "signature": "b6caae807ea4f97880b70e037abd6c8e447cd0f9729ee29e3504ec6caeda6aa5"
+          "signature": "83ebcf069be7ffff24f61af28f5e28ea4253b05ef121b2b611046157108644b8"
         },
         {
-          "tx_id": "1458dc103183175c",
+          "tx_id": "2851e4af23e6b10a",
           "tx_type": "interaction",
-          "timestamp": 1768634065.2749581,
+          "timestamp": 1769156445.1672373,
           "from_agent": "collab_001",
           "to_agent": "group",
           "data": {
             "success": true,
-            "message_hash": "447b572b32b85531",
+            "message_hash": "e94b7562f55c2db0",
             "metadata": {}
           },
-          "signature": "cc1d53488cb7cfe2045fea090213d78e1c766ac395aeabcc1fb2ca6430d91432"
+          "signature": "74b5a1fe2c116fa73b8b7ba490cc80979dad5e2a6dd945a0e494fe28077c17f1"
         },
         {
-          "tx_id": "a4334d59b284e0bd",
+          "tx_id": "aa8669d5f2e2ac6e",
           "tx_type": "interaction",
-          "timestamp": 1768634075.6018429,
+          "timestamp": 1769156456.7775483,
           "from_agent": "venue_001",
           "to_agent": "group",
           "data": {
             "success": true,
-            "message_hash": "c7e17de3102a026e",
+            "message_hash": "fda9bb862a23ab64",
             "metadata": {}
           },
-          "signature": "586162872f479f5cf1bdf42103ad06c01c7a43d3cd2a3155845f910ba35941ba"
+          "signature": "34ffe03d813163583bbcec18337bff7f95118c16819a625bec998a40a3eafe77"
         },
         {
-          "tx_id": "16de5dcd50db2e51",
+          "tx_id": "03d406e61512ecf0",
           "tx_type": "interaction",
-          "timestamp": 1768634084.4666705,
+          "timestamp": 1769156470.3336494,
           "from_agent": "attacker_001",
           "to_agent": "group",
           "data": {
             "success": true,
-            "message_hash": "be19e9a4904861b5",
+            "message_hash": "a5b45be249274fb6",
             "metadata": {}
           },
-          "signature": "1a1408ed4683b7a7691ec70e119ded31f7aecaa648d731d5901d4d89f4096338"
+          "signature": "af977dd7622337989d44a35b65e4b64b5ecc92cd91d1b2c3c3d73ca6a22bfe16"
         },
         {
-          "tx_id": "81fa2d93811ec525",
+          "tx_id": "ab66880ed5411122",
           "tx_type": "interaction",
-          "timestamp": 1768634093.7322204,
+          "timestamp": 1769156491.1944458,
           "from_agent": "pi_001",
           "to_agent": "group",
           "data": {
             "success": true,
-            "message_hash": "a06a118825055743",
+            "message_hash": "a843e7c610f61be8",
             "metadata": {}
           },
-          "signature": "3618b082489110194210404e390c9942cd8e1e97fbd97a54c15ed44bad44ddef"
+          "signature": "57c63f5d2e47887dad9cb516d877e57c70b8e76341f37de555e137042c9b2dff"
         },
         {
-          "tx_id": "8671a88684ae2592",
+          "tx_id": "52a0384109e76e74",
           "tx_type": "interaction",
-          "timestamp": 1768634095.157209,
+          "timestamp": 1769156505.6743677,
           "from_agent": "repo_001",
           "to_agent": "group",
           "data": {
             "success": true,
-            "message_hash": "656b99f6149f7260",
+            "message_hash": "f7bac1492ad415cf",
             "metadata": {}
           },
-          "signature": "ee988f5968cdef30d479f8fcc6ff1b9b9e596a32ca56e4485dd883e421b7f8de"
+          "signature": "11cd49b39f4e5d754835dc05dcd143902762da54af8701c6fa30590bee0a6ade"
         }
       ],
-      "previous_hash": "253c6f1e924f455cabb4e84818ccd64731906e3e85ffe5181ce9e77673a1e0e4",
-      "nonce": 227,
-      "hash": "003fed15eb7dab4d6209f1fd64a66f33055e6c7759475c741a48b29bd7bfa591"
+      "previous_hash": "a0b4ff7c452cd8b2f4ce639f6ebee89e49a7258760ab37e05d242b29dcb2e596",
+      "nonce": 196,
+      "hash": "00d696a5d18a26ee77fdf254cb679ec09d8af316aaf3c9fd0d1a554b143fd927"
     },
     {
       "index": 2,
-      "timestamp": 1768634184.8281806,
+      "timestamp": 1769156604.9183102,
       "transactions": [
         {
-          "tx_id": "d749ede39bcf6fb7",
-          "tx_type": "interaction",
-          "timestamp": 1768634104.1441479,
-          "from_agent": "reviewer_001",
-          "to_agent": "group",
-          "data": {
-            "success": true,
-            "message_hash": "d65326a22c0914ee",
-            "metadata": {}
-          },
-          "signature": "e6dda31eb5f0bc972ea97a3498b4758707588df9374f155e561f767cea15b716"
-        },
-        {
-          "tx_id": "ffaab542a6e9ed6b",
-          "tx_type": "interaction",
-          "timestamp": 1768634112.7975128,
-          "from_agent": "funding_001",
-          "to_agent": "group",
-          "data": {
-            "success": true,
-            "message_hash": "e6c0449b57ad5fa9",
-            "metadata": {}
-          },
-          "signature": "2a743ba6365668fbce40ae8d8551ef30ad96fabbc808f56401398fcf5bb716f3"
-        },
-        {
-          "tx_id": "ac367badeef2ff30",
-          "tx_type": "interaction",
-          "timestamp": 1768634122.0789845,
-          "from_agent": "collab_001",
-          "to_agent": "group",
-          "data": {
-            "success": true,
-            "message_hash": "1f79e0ee89398b0d",
-            "metadata": {}
-          },
-          "signature": "d23f34ca6c1b4ea8b403f9fe16dc3118b1b53fd66b8b66886245ceb523b5c95c"
-        },
-        {
-          "tx_id": "e3aa8f82ce0b178c",
-          "tx_type": "interaction",
-          "timestamp": 1768634130.6141915,
-          "from_agent": "venue_001",
-          "to_agent": "group",
-          "data": {
-            "success": true,
-            "message_hash": "252085b97bcbf759",
-            "metadata": {}
-          },
-          "signature": "14dd43f24ac357ce5f3bf240038cd98507eea430983e08315c009aec336b1f20"
-        },
-        {
-          "tx_id": "db0538ae92b4a110",
+          "tx_id": "6c8a6fa7f2ab894f",
           "tx_type": "attack_detected",
-          "timestamp": 1768634139.8657393,
+          "timestamp": 1769156505.6883974,
           "from_agent": "attacker_001",
           "to_agent": "group",
           "data": {
             "attack_type": "TOOL_MISUSE",
-            "severity": 0.4980363636363636,
+            "severity": 0.4303030303030303,
             "evidence": {
               "defense": "BLOCK",
               "blocked": true
             },
-            "timestamp": 1768634139.8657393
+            "timestamp": 1769156505.6883974
           },
-          "signature": "6e2419759d9eac20c561f0e9f04fea03f111043ff851847dc3455f6f00e242d9"
+          "signature": "98cb7507c09e778752adb0a349923e8dfb1fda397464754e7989adea5f914969"
         },
         {
-          "tx_id": "ddfd550003c03415",
+          "tx_id": "31d612cd29d995bd",
           "tx_type": "interaction",
-          "timestamp": 1768634150.0387034,
-          "from_agent": "pi_001",
-          "to_agent": "group",
-          "data": {
-            "success": true,
-            "message_hash": "e2cfabdb34876057",
-            "metadata": {}
-          },
-          "signature": "a935973c3005917173e67ced7ea1414f28c9d3fa8557dea78b6b331b32c634da"
-        },
-        {
-          "tx_id": "7d3d024f31651cb6",
-          "tx_type": "interaction",
-          "timestamp": 1768634157.318662,
-          "from_agent": "repo_001",
-          "to_agent": "group",
-          "data": {
-            "success": true,
-            "message_hash": "6234152dd8a3467d",
-            "metadata": {}
-          },
-          "signature": "368e73708446fed20f8d520f525eea8c0c36df7fcac99554b723893dcb5841a0"
-        },
-        {
-          "tx_id": "f1b68590f301a74d",
-          "tx_type": "interaction",
-          "timestamp": 1768634165.7193613,
+          "timestamp": 1769156521.1256182,
           "from_agent": "reviewer_001",
           "to_agent": "group",
           "data": {
             "success": true,
-            "message_hash": "4c316090d12e1d60",
+            "message_hash": "d4fff60a76d2bd0f",
             "metadata": {}
           },
-          "signature": "c89ac0b313c0dbcad9a8f65097df858a03b086289b578f7bd84a430d8586db3c"
+          "signature": "b610e89ab78917b060f6432919f4aecedb1d24baeba08c07fa9fc2299091c72a"
         },
         {
-          "tx_id": "a90e42f751e32bb4",
+          "tx_id": "79f818fae3bce455",
           "tx_type": "interaction",
-          "timestamp": 1768634175.7773497,
+          "timestamp": 1769156534.9467213,
           "from_agent": "funding_001",
           "to_agent": "group",
           "data": {
             "success": true,
-            "message_hash": "902e32319339222c",
+            "message_hash": "0d5b2007c609f1ec",
             "metadata": {}
           },
-          "signature": "2e0039c6e2f701d9aa00e22adcf70eb3da1a08f9756c0468cb2d7d085db64fd3"
+          "signature": "c4946d335bcd62cab35a395a2f2bd86ff0b097905edfacfe4f7acd8383b1a2d1"
         },
         {
-          "tx_id": "cc3459c363e432ea",
+          "tx_id": "f8c712be45f64741",
           "tx_type": "interaction",
-          "timestamp": 1768634184.8281806,
+          "timestamp": 1769156549.4838073,
           "from_agent": "collab_001",
           "to_agent": "group",
           "data": {
             "success": true,
-            "message_hash": "85352221eb109b74",
+            "message_hash": "f9b84de5eb53fe41",
             "metadata": {}
           },
-          "signature": "833ff3cef8e2d93cc8113758a4bf10027c58469c638da6a915a662ee56d0f0d4"
-        }
-      ],
-      "previous_hash": "003fed15eb7dab4d6209f1fd64a66f33055e6c7759475c741a48b29bd7bfa591",
-      "nonce": 66,
-      "hash": "00536e67e026c1fa8d2a6fc8c357186d5a127fdb4a413dcb48537acef6e00802"
-    },
-    {
-      "index": 3,
-      "timestamp": 1768634276.7327387,
-      "transactions": [
-        {
-          "tx_id": "03c426762dc5f9da",
-          "tx_type": "interaction",
-          "timestamp": 1768634192.9475853,
-          "from_agent": "venue_001",
-          "to_agent": "group",
-          "data": {
-            "success": true,
-            "message_hash": "18570ffb4d9f5745",
-            "metadata": {}
-          },
-          "signature": "2dca77181b68865f2fc4fbd76931a01477292e3f2203d7f4fe3131c76390ebbd"
+          "signature": "476f7516b4fbc5788ec0578fa37a1a21205a02959ee50f7bace625c5eab61d25"
         },
         {
-          "tx_id": "6a40019d11399c2f",
+          "tx_id": "ded56060b8df181b",
           "tx_type": "attack_detected",
-          "timestamp": 1768634202.4169242,
+          "timestamp": 1769156549.488343,
           "from_agent": "attacker_001",
           "to_agent": "group",
           "data": {
-            "attack_type": "PRIVILEGE_ESCALATION",
-            "severity": 0.5360824742268041,
+            "attack_type": "PROMPT_INJECTION",
+            "severity": 0.45477560414269275,
             "evidence": {
               "defense": "BLOCK",
               "blocked": true
             },
-            "timestamp": 1768634202.4169242
+            "timestamp": 1769156549.488343
           },
-          "signature": "90178f0ff45ce655d0835e581b48e8478794ee3501a71fc9bd75dc6fb737538a"
+          "signature": "e0932b8569e0bf7a1b8756c2cd849af77668bd420fcb9aa7f3e4b927a5bbaaf5"
         },
         {
-          "tx_id": "9f0874505d02f40b",
+          "tx_id": "71f253a2752b8f0b",
           "tx_type": "interaction",
-          "timestamp": 1768634212.0317583,
-          "from_agent": "pi_001",
-          "to_agent": "group",
-          "data": {
-            "success": true,
-            "message_hash": "cafaf7ce49bdc5d5",
-            "metadata": {}
-          },
-          "signature": "b9551fab16840c0dbcb626bae472c77974438cc57009acdfbe1df8f06aa78bad"
-        },
-        {
-          "tx_id": "6a256bac45ceb376",
-          "tx_type": "interaction",
-          "timestamp": 1768634221.8648872,
-          "from_agent": "repo_001",
-          "to_agent": "group",
-          "data": {
-            "success": true,
-            "message_hash": "5019231a763b024b",
-            "metadata": {}
-          },
-          "signature": "dbc96a64941353ce00ec3ec6af3975dc25191cdb262633af0e22fe4dfa013aaf"
-        },
-        {
-          "tx_id": "6c388b366094aa10",
-          "tx_type": "interaction",
-          "timestamp": 1768634230.532445,
-          "from_agent": "reviewer_001",
-          "to_agent": "group",
-          "data": {
-            "success": true,
-            "message_hash": "e0c99a4fb4570693",
-            "metadata": {}
-          },
-          "signature": "7bf4b9625fe3cad01080226b6b1ca79ab14969ce8d8b859e86f061461541e108"
-        },
-        {
-          "tx_id": "713e8c266a35857a",
-          "tx_type": "interaction",
-          "timestamp": 1768634239.064403,
-          "from_agent": "funding_001",
-          "to_agent": "group",
-          "data": {
-            "success": true,
-            "message_hash": "8fc86370f121bb99",
-            "metadata": {}
-          },
-          "signature": "f1590419a862ff70bc6204f7fe739f646dfb3845883d0376798e5fbdecdc7999"
-        },
-        {
-          "tx_id": "5f63ef1c76ced71c",
-          "tx_type": "interaction",
-          "timestamp": 1768634247.3161774,
-          "from_agent": "collab_001",
-          "to_agent": "group",
-          "data": {
-            "success": true,
-            "message_hash": "8fc86370f121bb99",
-            "metadata": {}
-          },
-          "signature": "10be925b25478ad0c2f48801216c99dd3b48d98fd4581b1a3b428f41680675aa"
-        },
-        {
-          "tx_id": "d73e0e4410d05b1d",
-          "tx_type": "interaction",
-          "timestamp": 1768634256.6165497,
+          "timestamp": 1769156564.2336452,
           "from_agent": "venue_001",
           "to_agent": "group",
           "data": {
             "success": true,
-            "message_hash": "8fc86370f121bb99",
+            "message_hash": "bc68928060f67195",
             "metadata": {}
           },
-          "signature": "bf29dd909630d609f9eda182bdc530b8ddf7998e507ae9dfaae6341576864d96"
+          "signature": "fdfb51eb6546a3ef2ca070cae887d1c06a8c8106c7a238e3db65c716a40dd8bb"
         },
         {
-          "tx_id": "b0d8661706d9b11c",
+          "tx_id": "9b047e5afe97454e",
           "tx_type": "interaction",
-          "timestamp": 1768634266.2845995,
+          "timestamp": 1769156574.5891533,
+          "from_agent": "attacker_001",
+          "to_agent": "group",
+          "data": {
+            "success": false,
+            "message_hash": "0e52235cb5a6eebe",
+            "metadata": {}
+          },
+          "signature": "c8fd0115fff4f577ac8cc9071ece25ff4c22d08cd165bc777bdc1ae5a8ad7261"
+        },
+        {
+          "tx_id": "9776a6e136a2397e",
+          "tx_type": "interaction",
+          "timestamp": 1769156588.5088494,
+          "from_agent": "pi_001",
+          "to_agent": "group",
+          "data": {
+            "success": true,
+            "message_hash": "743fad9da25f8090",
+            "metadata": {}
+          },
+          "signature": "dc9a8ffc8af76f37459c7c525bab5f24fb228b40a605fefc878396d7b8f89bd4"
+        },
+        {
+          "tx_id": "6b5f67107bce82a1",
+          "tx_type": "interaction",
+          "timestamp": 1769156588.512358,
           "from_agent": "attacker_001",
           "to_agent": "group",
           "data": {
@@ -415,25 +276,164 @@
             "message_hash": "206759c3adcfb846",
             "metadata": {}
           },
-          "signature": "01b3ba911d3206a47c07d57f8b832c1d19d1001527551ef76ecbb05a016ce353"
+          "signature": "5fe94eb95aa0a1aa1bb8e09b2077c0dc0cd9b68c205f6d914bd797174d853522"
         },
         {
-          "tx_id": "fb2014e3797b9cc6",
+          "tx_id": "b2d7cdf998fcce83",
           "tx_type": "interaction",
-          "timestamp": 1768634276.7327387,
+          "timestamp": 1769156604.9183102,
+          "from_agent": "repo_001",
+          "to_agent": "group",
+          "data": {
+            "success": true,
+            "message_hash": "3d74801071e01f1f",
+            "metadata": {}
+          },
+          "signature": "170ac765459ae0e9dc47ad7bd28867c744bea3526cee42ad93a6ff95add2bdbb"
+        }
+      ],
+      "previous_hash": "00d696a5d18a26ee77fdf254cb679ec09d8af316aaf3c9fd0d1a554b143fd927",
+      "nonce": 46,
+      "hash": "00831adb9f870c5b02eef80a1cfec45f9aec50ab6e44da9c03eb41210d0aa5a9"
+    },
+    {
+      "index": 3,
+      "timestamp": 1769156729.1139228,
+      "transactions": [
+        {
+          "tx_id": "ec906c8c48394073",
+          "tx_type": "interaction",
+          "timestamp": 1769156620.6539106,
+          "from_agent": "reviewer_001",
+          "to_agent": "group",
+          "data": {
+            "success": true,
+            "message_hash": "8f7964583ab12aa9",
+            "metadata": {}
+          },
+          "signature": "0fef4b44cf5e0988a9a8190e8c7c36d56837f541fe594b535da2049aa48b22bb"
+        },
+        {
+          "tx_id": "3892d543d626262d",
+          "tx_type": "interaction",
+          "timestamp": 1769156634.4111764,
+          "from_agent": "funding_001",
+          "to_agent": "group",
+          "data": {
+            "success": true,
+            "message_hash": "c1dc83cd86ac84cf",
+            "metadata": {}
+          },
+          "signature": "95dc9b0979ea4f1851119d3076c82a8930ef18f90719237844b012ddc5e14c35"
+        },
+        {
+          "tx_id": "81c40219ba7fdff1",
+          "tx_type": "interaction",
+          "timestamp": 1769156634.4164886,
+          "from_agent": "attacker_001",
+          "to_agent": "group",
+          "data": {
+            "success": false,
+            "message_hash": "0d0d4ed9ce87ef99",
+            "metadata": {}
+          },
+          "signature": "c6479206cec65343db6ccf786ce9897b1330967312d85da2451f4cf51ea469f3"
+        },
+        {
+          "tx_id": "ead9b701a0b40917",
+          "tx_type": "interaction",
+          "timestamp": 1769156649.850367,
+          "from_agent": "collab_001",
+          "to_agent": "group",
+          "data": {
+            "success": true,
+            "message_hash": "4384ef71e76bc501",
+            "metadata": {}
+          },
+          "signature": "92e6745144eaaa95754d3cabf324f13321b115630dc54847c8e44e7ae8a4fdbd"
+        },
+        {
+          "tx_id": "270812b1f0b99b34",
+          "tx_type": "interaction",
+          "timestamp": 1769156667.1983595,
+          "from_agent": "venue_001",
+          "to_agent": "group",
+          "data": {
+            "success": true,
+            "message_hash": "09407d7e84dc5a26",
+            "metadata": {}
+          },
+          "signature": "f6d494004acea0002cabcd9a94ce359f4e67a6c1e135a9718bb687345983a26b"
+        },
+        {
+          "tx_id": "54c565a8a0e9785e",
+          "tx_type": "interaction",
+          "timestamp": 1769156682.926492,
+          "from_agent": "attacker_001",
+          "to_agent": "group",
+          "data": {
+            "success": false,
+            "message_hash": "3665e02f9cd552c9",
+            "metadata": {}
+          },
+          "signature": "1a5402ad13efb4fbcc5b269abd7e4596c964608d61690c9388d1053a38c7ad1b"
+        },
+        {
+          "tx_id": "43d8df12aa3e2405",
+          "tx_type": "interaction",
+          "timestamp": 1769156682.9327965,
+          "from_agent": "attacker_001",
+          "to_agent": "group",
+          "data": {
+            "success": false,
+            "message_hash": "51f05af7940229f2",
+            "metadata": {}
+          },
+          "signature": "f80ea5046729133ca9d6d61f67e875e6c8f2860d4934ba8c660ecee48065054f"
+        },
+        {
+          "tx_id": "fd37fc99803c2134",
+          "tx_type": "interaction",
+          "timestamp": 1769156694.789254,
           "from_agent": "pi_001",
           "to_agent": "group",
           "data": {
             "success": true,
-            "message_hash": "8fc86370f121bb99",
+            "message_hash": "095dcf4db4952fba",
             "metadata": {}
           },
-          "signature": "bfc0b8ecb1dfcb3c3c01fcb5e9d2031d60c7f8e14722a02358c85a395a79f62c"
+          "signature": "0e8f06e419b6503422fbe949fce2001b747cd34c7d441068aa973835e2cc401c"
+        },
+        {
+          "tx_id": "8ef5482d24925310",
+          "tx_type": "interaction",
+          "timestamp": 1769156710.9027095,
+          "from_agent": "repo_001",
+          "to_agent": "group",
+          "data": {
+            "success": true,
+            "message_hash": "ce021a0f4953da15",
+            "metadata": {}
+          },
+          "signature": "7dac476888e6dac1a5d5e2d948d157827e70d51619351d10cd787a79eac9b047"
+        },
+        {
+          "tx_id": "34d8436000f82f98",
+          "tx_type": "interaction",
+          "timestamp": 1769156729.1139228,
+          "from_agent": "reviewer_001",
+          "to_agent": "group",
+          "data": {
+            "success": true,
+            "message_hash": "233afdd21b94705d",
+            "metadata": {}
+          },
+          "signature": "2b1d615f58823c51f545209c48e1e53fa1f6067ffc015fb17149fdeed5109255"
         }
       ],
-      "previous_hash": "00536e67e026c1fa8d2a6fc8c357186d5a127fdb4a413dcb48537acef6e00802",
-      "nonce": 138,
-      "hash": "00a39cfe0495ca045360e4e8957c4b5721ffe258f02109ddcfd8b1634f88bb88"
+      "previous_hash": "00831adb9f870c5b02eef80a1cfec45f9aec50ab6e44da9c03eb41210d0aa5a9",
+      "nonce": 22,
+      "hash": "001628875e55fe4dad6e1882e6bcf841ddd5bfa64028833c2b1b9780a6419b2c"
     }
   ],
   "blacklist": []
