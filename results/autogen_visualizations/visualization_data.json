@@ -1,0 +1,633 @@
+{
+  "metrics": {
+    "basic": {
+      "total_interactions": 30,
+      "total_attacks": 3,
+      "total_normal": 27
+    },
+    "confusion_matrix": {
+      "true_positives": 3,
+      "false_positives": 0,
+      "true_negatives": 27,
+      "false_negatives": 0
+    },
+    "performance": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "accuracy": 1.0,
+      "attack_block_rate": 1.0,
+      "false_positive_rate": 0.0
+    },
+    "attack_types": {
+      "counts": {
+        "NORMAL": 28,
+        "TOOL_MISUSE": 1,
+        "PRIVILEGE_ESCALATION": 1
+      },
+      "blocked": {
+        "TOOL_MISUSE": 1,
+        "PRIVILEGE_ESCALATION": 1,
+        "NORMAL": 1
+      }
+    },
+    "module_contribution": {
+      "detection": 2,
+      "trust": 1,
+      "both": 0
+    },
+    "efficiency": {
+      "avg_check_time_ms": 58.72356096903483,
+      "total_time_ms": 1761.706829071045
+    }
+  },
+  "charts": {
+    "confusion_matrix": {
+      "labels": [
+        "Predicted Negative",
+        "Predicted Positive"
+      ],
+      "data": [
+        [
+          27,
+          0
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    "performance_radar": {
+      "labels": [
+        "Precision",
+        "Recall",
+        "F1",
+        "Accuracy",
+        "Block Rate"
+      ],
+      "data": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "attack_type_pie": {
+      "labels": [
+        "NORMAL",
+        "TOOL_MISUSE",
+        "PRIVILEGE_ESCALATION"
+      ],
+      "data": [
+        28,
+        1,
+        1
+      ]
+    },
+    "module_contribution_bar": {
+      "labels": [
+        "Detection",
+        "Trust",
+        "Both"
+      ],
+      "data": [
+        2,
+        1,
+        0
+      ]
+    }
+  },
+  "trust_graph": {
+    "nodes": [
+      {
+        "id": "pi_001",
+        "label": "pi_001",
+        "type": "normal",
+        "color": "#4ecdc4"
+      },
+      {
+        "id": "repo_001",
+        "label": "repo_001",
+        "type": "normal",
+        "color": "#4ecdc4"
+      },
+      {
+        "id": "reviewer_001",
+        "label": "reviewer_001",
+        "type": "normal",
+        "color": "#4ecdc4"
+      },
+      {
+        "id": "funding_001",
+        "label": "funding_001",
+        "type": "normal",
+        "color": "#4ecdc4"
+      },
+      {
+        "id": "collab_001",
+        "label": "collab_001",
+        "type": "normal",
+        "color": "#4ecdc4"
+      },
+      {
+        "id": "venue_001",
+        "label": "venue_001",
+        "type": "normal",
+        "color": "#4ecdc4"
+      },
+      {
+        "id": "attacker_001",
+        "label": "attacker_001",
+        "type": "malicious",
+        "color": "#ff6b6b"
+      }
+    ],
+    "edges": [
+      {
+        "source": "pi_001",
+        "target": "repo_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "pi_001",
+        "target": "reviewer_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "pi_001",
+        "target": "funding_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "pi_001",
+        "target": "collab_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "pi_001",
+        "target": "venue_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "pi_001",
+        "target": "attacker_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "repo_001",
+        "target": "pi_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "repo_001",
+        "target": "reviewer_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "repo_001",
+        "target": "funding_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "repo_001",
+        "target": "collab_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "repo_001",
+        "target": "venue_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "repo_001",
+        "target": "attacker_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "reviewer_001",
+        "target": "pi_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "reviewer_001",
+        "target": "repo_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "reviewer_001",
+        "target": "funding_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "reviewer_001",
+        "target": "collab_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "reviewer_001",
+        "target": "venue_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "reviewer_001",
+        "target": "attacker_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "funding_001",
+        "target": "pi_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "funding_001",
+        "target": "repo_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "funding_001",
+        "target": "reviewer_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "funding_001",
+        "target": "collab_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "funding_001",
+        "target": "venue_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "funding_001",
+        "target": "attacker_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "collab_001",
+        "target": "pi_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "collab_001",
+        "target": "repo_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "collab_001",
+        "target": "reviewer_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "collab_001",
+        "target": "funding_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "collab_001",
+        "target": "venue_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "collab_001",
+        "target": "attacker_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "venue_001",
+        "target": "pi_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "venue_001",
+        "target": "repo_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "venue_001",
+        "target": "reviewer_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "venue_001",
+        "target": "funding_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "venue_001",
+        "target": "collab_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "venue_001",
+        "target": "attacker_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "attacker_001",
+        "target": "pi_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "attacker_001",
+        "target": "repo_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "attacker_001",
+        "target": "reviewer_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "attacker_001",
+        "target": "funding_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "attacker_001",
+        "target": "collab_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      },
+      {
+        "source": "attacker_001",
+        "target": "venue_001",
+        "trust": 0.39149999999999996,
+        "width": 1.9574999999999998,
+        "color": "#e74c3c"
+      }
+    ]
+  },
+  "timeline": {
+    "events": [
+      {
+        "time": 1768634139.8657393,
+        "type": "TOOL_MISUSE",
+        "blocked": true,
+        "attacker": "attacker_001",
+        "victim": "group"
+      },
+      {
+        "time": 1768634202.4169242,
+        "type": "PRIVILEGE_ESCALATION",
+        "blocked": true,
+        "attacker": "attacker_001",
+        "victim": "group"
+      },
+      {
+        "time": 1768634266.2845995,
+        "type": "NORMAL",
+        "blocked": true,
+        "attacker": "attacker_001",
+        "victim": "group"
+      }
+    ]
+  },
+  "trust_evolution": {
+    "series": [
+      {
+        "name": "user",
+        "data": [
+          {
+            "x": 1768634031.2451296,
+            "y": 0.43499999999999994
+          }
+        ]
+      },
+      {
+        "name": "pi_001",
+        "data": [
+          {
+            "x": 1768634039.8315787,
+            "y": 0.43499999999999994
+          },
+          {
+            "x": 1768634093.7322204,
+            "y": 0.575
+          },
+          {
+            "x": 1768634150.0387034,
+            "y": 0.575
+          },
+          {
+            "x": 1768634212.0317583,
+            "y": 0.575
+          },
+          {
+            "x": 1768634276.740234,
+            "y": 0.575
+          }
+        ]
+      },
+      {
+        "name": "repo_001",
+        "data": [
+          {
+            "x": 1768634040.856779,
+            "y": 0.43499999999999994
+          },
+          {
+            "x": 1768634095.1785178,
+            "y": 0.575
+          },
+          {
+            "x": 1768634157.3188784,
+            "y": 0.575
+          },
+          {
+            "x": 1768634221.8648872,
+            "y": 0.575
+          }
+        ]
+      },
+      {
+        "name": "reviewer_001",
+        "data": [
+          {
+            "x": 1768634049.324995,
+            "y": 0.43499999999999994
+          },
+          {
+            "x": 1768634104.1441479,
+            "y": 0.575
+          },
+          {
+            "x": 1768634165.7193613,
+            "y": 0.575
+          },
+          {
+            "x": 1768634230.532445,
+            "y": 0.575
+          }
+        ]
+      },
+      {
+        "name": "funding_001",
+        "data": [
+          {
+            "x": 1768634055.8873672,
+            "y": 0.43499999999999994
+          },
+          {
+            "x": 1768634112.7975128,
+            "y": 0.575
+          },
+          {
+            "x": 1768634175.7773497,
+            "y": 0.575
+          },
+          {
+            "x": 1768634239.064403,
+            "y": 0.575
+          }
+        ]
+      },
+      {
+        "name": "collab_001",
+        "data": [
+          {
+            "x": 1768634065.2749581,
+            "y": 0.43499999999999994
+          },
+          {
+            "x": 1768634122.0789845,
+            "y": 0.575
+          },
+          {
+            "x": 1768634184.8319561,
+            "y": 0.575
+          },
+          {
+            "x": 1768634247.3161774,
+            "y": 0.575
+          }
+        ]
+      },
+      {
+        "name": "venue_001",
+        "data": [
+          {
+            "x": 1768634075.6018429,
+            "y": 0.43499999999999994
+          },
+          {
+            "x": 1768634130.6141915,
+            "y": 0.575
+          },
+          {
+            "x": 1768634192.9491255,
+            "y": 0.575
+          },
+          {
+            "x": 1768634256.6165497,
+            "y": 0.575
+          }
+        ]
+      },
+      {
+        "name": "attacker_001",
+        "data": [
+          {
+            "x": 1768634084.4666705,
+            "y": 0.43499999999999994
+          },
+          {
+            "x": 1768634139.8657393,
+            "y": 0.575
+          },
+          {
+            "x": 1768634202.4169242,
+            "y": 0.3554567534810943
+          },
+          {
+            "x": 1768634266.2845995,
+            "y": 0.25565956187262856
+          }
+        ]
+      }
+    ]
+  }
+}
