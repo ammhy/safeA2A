@@ -1,0 +1,90 @@
+{
+  "chain_id": "test_chain",
+  "difficulty": 2,
+  "chain": [
+    {
+      "index": 0,
+      "timestamp": 1768575239.5373943,
+      "transactions": [],
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "nonce": 0,
+      "hash": "e3f2ada58ef10591240520987668b8f32d9eea257a5ea1b9a892df51b7103254"
+    },
+    {
+      "index": 1,
+      "timestamp": 1768575239.5380197,
+      "transactions": [
+        {
+          "tx_id": "3b73907f3ee4fe65",
+          "tx_type": "interaction",
+          "timestamp": 1768575239.5380197,
+          "from_agent": "agent_a",
+          "to_agent": "agent_b",
+          "data": {
+            "success": true,
+            "message_hash": "",
+            "metadata": {}
+          },
+          "signature": "f3fefac017190062289d0ef45652ad085ecd90d8e86d9595f09005fb613eaffd"
+        },
+        {
+          "tx_id": "3b73907f3ee4fe65",
+          "tx_type": "interaction",
+          "timestamp": 1768575239.5380197,
+          "from_agent": "agent_a",
+          "to_agent": "agent_b",
+          "data": {
+            "success": true,
+            "message_hash": "",
+            "metadata": {}
+          },
+          "signature": "f3fefac017190062289d0ef45652ad085ecd90d8e86d9595f09005fb613eaffd"
+        },
+        {
+          "tx_id": "3b73907f3ee4fe65",
+          "tx_type": "interaction",
+          "timestamp": 1768575239.5380197,
+          "from_agent": "agent_a",
+          "to_agent": "agent_b",
+          "data": {
+            "success": true,
+            "message_hash": "",
+            "metadata": {}
+          },
+          "signature": "f3fefac017190062289d0ef45652ad085ecd90d8e86d9595f09005fb613eaffd"
+        },
+        {
+          "tx_id": "08fc5af1860c434b",
+          "tx_type": "interaction",
+          "timestamp": 1768575239.5380197,
+          "from_agent": "attacker",
+          "to_agent": "agent_b",
+          "data": {
+            "success": false,
+            "message_hash": "",
+            "metadata": {}
+          },
+          "signature": "374855fc3736820b70ddbbc46c02c71d4b4edb3bae26d6fab09e1b78fb3f8551"
+        },
+        {
+          "tx_id": "059a7121b6f9623c",
+          "tx_type": "attack_detected",
+          "timestamp": 1768575239.5380197,
+          "from_agent": "attacker",
+          "to_agent": "agent_b",
+          "data": {
+            "attack_type": "PROMPT_INJECTION",
+            "severity": 0.8,
+            "evidence": {},
+            "timestamp": 1768575239.5380197
+          },
+          "signature": "8fab12e3defd30f4046eec21cc4d66f1f15e00290fd90fa757c9e99adf7c20c2"
+        }
+      ],
+      "previous_hash": "e3f2ada58ef10591240520987668b8f32d9eea257a5ea1b9a892df51b7103254",
+      "nonce": 1421,
+      "hash": "0012a674f84ca8018f06ca4d3a6643b3d78287ee89f23885b23e478207d66cf2"
+    }
+  ],
+  "blacklist": []
+}

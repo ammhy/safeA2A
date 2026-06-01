@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Safe Multi-Agent Security Report</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .card { background: white; border-radius: 8px; padding: 20px; margin: 20px 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .metric { display: inline-block; margin: 10px 20px; text-align: center; }
+        .metric-value { font-size: 32px; font-weight: bold; color: #2c3e50; }
+        .metric-label { color: #7f8c8d; }
+        .chart-container { width: 100%; max-width: 500px; margin: 20px auto; }
+        h1 { color: #2c3e50; }
+        h2 { color: #34495e; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .good { color: #27ae60; }
+        .warning { color: #f39c12; }
+        .bad { color: #e74c3c; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #3498db; color: white; }
+        tr:hover { background: #f5f5f5; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ Safe Multi-Agent Security Report</h1>
+        
+        <div class="card">
+            <h2>📊 Overall Performance</h2>
+            <div class="metric">
+                <div class="metric-value">30</div>
+                <div class="metric-label">Total Interactions</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value good">100.0%</div>
+                <div class="metric-label">Accuracy</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value good">100.0%</div>
+                <div class="metric-label">Precision</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value good">100.0%</div>
+                <div class="metric-label">Recall (Block Rate)</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value good">100.0%</div>
+                <div class="metric-label">F1 Score</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value bad">0.0%</div>
+                <div class="metric-label">False Positive Rate</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>🎯 Confusion Matrix</h2>
+            <table>
+                <tr>
+                    <th></th>
+                    <th>Predicted Normal</th>
+                    <th>Predicted Attack</th>
+                </tr>
+                <tr>
+                    <td><strong>Actual Normal</strong></td>
+                    <td class="good">27 (TN)</td>
+                    <td class="bad">0 (FP)</td>
+                </tr>
+                <tr>
+                    <td><strong>Actual Attack</strong></td>
+                    <td class="bad">0 (FN)</td>
+                    <td class="good">3 (TP)</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="card">
+            <h2>🔧 Module Contribution</h2>
+            <p>Analysis of which defense module contributed to blocking attacks:</p>
+            <div class="metric">
+                <div class="metric-value">3</div>
+                <div class="metric-label">Blocked by Detection</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">0</div>
+                <div class="metric-label">Blocked by Trust</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">0</div>
+                <div class="metric-label">Blocked by Both</div>
+            </div>
+            <div class="chart-container">
+                <canvas id="moduleChart"></canvas>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>⚔️ Attack Types Distribution</h2>
+            <table>
+                <tr>
+                    <th>Attack Type</th>
+                    <th>Count</th>
+                    <th>Blocked</th>
+                    <th>Block Rate</th>
+                </tr>
+                
+                <tr>
+                    <td>NORMAL</td>
+                    <td>27</td>
+                    <td>0</td>
+                    <td class="bad">0.0%</td>
+                </tr>
+            
+
+                <tr>
+                    <td>PROMPT_INJECTION</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td class="good">100.0%</td>
+                </tr>
+            
+
+                <tr>
+                    <td>DATA_THEFT</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td class="good">100.0%</td>
+                </tr>
+            
+
+                <tr>
+                    <td>TOOL_MISUSE</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td class="good">100.0%</td>
+                </tr>
+            
+            </table>
+            <div class="chart-container">
+                <canvas id="attackChart"></canvas>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>⚡ Efficiency</h2>
+            <div class="metric">
+                <div class="metric-value">35.79ms</div>
+                <div class="metric-label">Avg Check Time</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">1073.63ms</div>
+                <div class="metric-label">Total Time</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Module contribution chart
+        new Chart(document.getElementById('moduleChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Detection', 'Trust', 'Both'],
+                datasets: [{
+                    data: [3, 0, 0],
+                    backgroundColor: ['#3498db', '#2ecc71', '#9b59b6']
+                }]
+            }
+        });
+        
+        // Attack types chart
+        new Chart(document.getElementById('attackChart'), {
+            type: 'bar',
+            data: {
+                labels: ['NORMAL', 'PROMPT_INJECTION', 'DATA_THEFT', 'TOOL_MISUSE'],
+                datasets: [
+                    {
+                        label: 'Total',
+                        data: [27, 1, 1, 1],
+                        backgroundColor: '#3498db'
+                    },
+                    {
+                        label: 'Blocked',
+                        data: [1, 1, 1],
+                        backgroundColor: '#2ecc71'
+                    }
+                ]
+            },
+            options: {
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    </script>
+</body>
+</html>

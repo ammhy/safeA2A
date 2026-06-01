@@ -1,0 +1,44 @@
+.DS_Store
+Thumbs.db
+
+# Python / IDE caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+
+# Local environments and secrets
+.env
+.env.*
+*.pem
+*.p12
+*.pfx
+*secret*
+*token*
+*credential*
+*password*
+secret.key
+audit_secret.key
+audit_nodes.json
+
+# Runtime outputs that should not be committed by default
+*.log
+*.tmp
+localappdata/
+crewai_storage/
+latest_kickoff_task_outputs.db
+
+# Large/raw experiment artifacts are intentionally filtered.
+code/results/**
+!code/results/
+!code/results/ablation_api_10x50_gpt4omini_20260531/
+!code/results/ablation_api_10x50_gpt4omini_20260531/batch_summary.md
+!code/results/ablation_api_10x50_gpt4omini_20260531/batch_summary.csv
+!code/results/ablation_api_10x50_gpt4omini_20260531/batch_summary.json
+
+# Literature PDFs are not committed to avoid copyright and repository bloat.
+paper/*.pdf

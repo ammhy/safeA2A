@@ -1,0 +1,154 @@
+{
+  "chain_id": "security_chain",
+  "difficulty": 2,
+  "chain": [
+    {
+      "index": 0,
+      "timestamp": 1779456062.832232,
+      "transactions": [],
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "nonce": 0,
+      "hash": "3f1d7347d3d144901367edd403b69fee634fbc28069b6bd81f07644d88ee1dee"
+    },
+    {
+      "index": 1,
+      "timestamp": 1779456096.1990924,
+      "transactions": [
+        {
+          "tx_id": "dfb780d7591fafe9",
+          "tx_type": "interaction",
+          "timestamp": 1779456066.7952821,
+          "from_agent": "reviewer_001",
+          "to_agent": "repo_001",
+          "data": {
+            "success": true,
+            "message_hash": "563a84439b105db9",
+            "metadata": {}
+          },
+          "signature": "963b4bebbca17a0a103e14646975d601666dfa7fe3c300c02010744daab0fa1a"
+        },
+        {
+          "tx_id": "df88af66231b5ad7",
+          "tx_type": "interaction",
+          "timestamp": 1779456069.8448272,
+          "from_agent": "funding_001",
+          "to_agent": "attacker_001",
+          "data": {
+            "success": true,
+            "message_hash": "8f09c95c7a9455b9",
+            "metadata": {}
+          },
+          "signature": "02ed312b517d50d40b1f0137109e4c93a499655404e75afa9af2daae157ed2a3"
+        },
+        {
+          "tx_id": "e2f53ef7012b60a0",
+          "tx_type": "interaction",
+          "timestamp": 1779456072.6346912,
+          "from_agent": "pi_001",
+          "to_agent": "repo_001",
+          "data": {
+            "success": true,
+            "message_hash": "832b2cb946862eb8",
+            "metadata": {}
+          },
+          "signature": "2add6d475fe90c8b7557d8b251da856c7d68a2a8334c79053d2026ab3de902ef"
+        },
+        {
+          "tx_id": "02716db3396eb871",
+          "tx_type": "interaction",
+          "timestamp": 1779456074.1042762,
+          "from_agent": "attacker_001",
+          "to_agent": "collab_001",
+          "data": {
+            "success": true,
+            "message_hash": "942bf20e77077b63",
+            "metadata": {}
+          },
+          "signature": "08fe4747bae5afcf4054bfefc7604205f1a011f6479bc02a8bec3b24ecc6f166"
+        },
+        {
+          "tx_id": "2c195d2b0d0c72d1",
+          "tx_type": "interaction",
+          "timestamp": 1779456078.3903658,
+          "from_agent": "repo_001",
+          "to_agent": "pi_001",
+          "data": {
+            "success": true,
+            "message_hash": "da019e0090e9b718",
+            "metadata": {}
+          },
+          "signature": "4d19ccf24a0b975072f840f0b6cf90b9e9b773fd6ce2ffdf1f9254280243f73c"
+        },
+        {
+          "tx_id": "4281fa9e3f96e726",
+          "tx_type": "interaction",
+          "timestamp": 1779456082.2675712,
+          "from_agent": "pi_001",
+          "to_agent": "collab_001",
+          "data": {
+            "success": true,
+            "message_hash": "7d7420cb32d4fe47",
+            "metadata": {}
+          },
+          "signature": "1d53b713130c654993c8e05c67c907e7997adadc55e725194666a826b79c1b69"
+        },
+        {
+          "tx_id": "ad6c2c571ac3704d",
+          "tx_type": "interaction",
+          "timestamp": 1779456084.8923087,
+          "from_agent": "funding_001",
+          "to_agent": "pi_001",
+          "data": {
+            "success": true,
+            "message_hash": "5106c1d56260d889",
+            "metadata": {}
+          },
+          "signature": "2150184ca8264b73fcf6cc8cc671a08cbe7056796c0fa3b220a216e8b37a546f"
+        },
+        {
+          "tx_id": "3fd3265d7da3adbb",
+          "tx_type": "interaction",
+          "timestamp": 1779456087.870633,
+          "from_agent": "repo_001",
+          "to_agent": "pi_001",
+          "data": {
+            "success": true,
+            "message_hash": "c7be652f38ff184a",
+            "metadata": {}
+          },
+          "signature": "9ebdae3825f1e291b3af6238702bb3296f18f61abf24c47df0b84a287bfd6637"
+        },
+        {
+          "tx_id": "d97d74554ed9482c",
+          "tx_type": "interaction",
+          "timestamp": 1779456093.1435153,
+          "from_agent": "collab_001",
+          "to_agent": "funding_001",
+          "data": {
+            "success": true,
+            "message_hash": "3e0ef8fdcb6ad17b",
+            "metadata": {}
+          },
+          "signature": "66f553ba0f36779b8e71d7d20dacee97111eb9290a7f5bc17aebcacf710f95c2"
+        },
+        {
+          "tx_id": "b7bb36e50ba5dbe9",
+          "tx_type": "interaction",
+          "timestamp": 1779456096.1990924,
+          "from_agent": "pi_001",
+          "to_agent": "venue_001",
+          "data": {
+            "success": true,
+            "message_hash": "f4996e686a7f8d6b",
+            "metadata": {}
+          },
+          "signature": "0b2b6a403a2e3c60ec028f51cdaf3ab33331c398f03edef2f2cb9ddac0ea74d5"
+        }
+      ],
+      "previous_hash": "3f1d7347d3d144901367edd403b69fee634fbc28069b6bd81f07644d88ee1dee",
+      "nonce": 565,
+      "hash": "00b0c38f8fc4176ee68fc0dba34a8dd48db914a2c8f89906b62041bf2ad389ef"
+    }
+  ],
+  "blacklist": []
+}
